@@ -216,3 +216,7 @@
 - Źródło: poprawki-tresci-strony — `context/changes/poprawki-tresci-strony/reviews/impl-review.md` F4
 - Status: obowiązuje
 - Zmiana: poprawki-tresci-strony
+
+## D-025 Ograniczenie: funkcja zapisu dalej publikowana, choć strona jej nie woła
+- Co odłożone: workflow publikacji (`.github/workflows/pages.yml`, job `worker`) dalej publikuje funkcję zapisu z `worker/` z sekretami `RESEND_API_KEY` i `OWNER_EMAIL`, a budowa strony dalej wymaga jej adresu (krok `Check sign-up function address`), choć strona po zmianie instalacja-przez-agenta jej nie woła. Funkcja sprawdza `Origin` starej strony (`https://lukeblonski.github.io`), który klient spoza przeglądarki może podać sam, więc dalej przyjmuje zapisy do kontaktów Resend i wysyła e-maile właścicielowi, w granicach limitów (5 na minutę i 10 na dobę z jednego IP, 90 na dobę wszystkich) i bez zwracania danych. Przejście c01146a..c410673 jej nie zmienia: usunięcie joba nie wyłącza już opublikowanej funkcji, a jej skasowanie w Cloudflare jest trudne do cofnięcia poza repo.
+- Kiedy wrócić: gdy właściciel zamówi usunięcie funkcji zapisu (job `worker` i krok adresu w `pages.yml`, linie `- sekret:` w `## Wdrożenie`, sama funkcja w Cloudflare) albo nową listę zapisów na stronie.

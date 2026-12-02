@@ -175,18 +175,18 @@ Sprawdzenie bezpieczeństwa, danych, kopii i odłożonych spraw całego zakresu 
 
 #### Automated
 
-- [x] 1.1 Testy skryptu przejścia przechodzą
-- [x] 1.2 Testy skryptu na żywo z atrapą Resend dalej przechodzą
-- [x] 1.3 Typy, budowa, testy `repo` i gitleaks przechodzą
+- [x] 1.1 Testy skryptu przejścia przechodzą — 261351a
+- [x] 1.2 Testy skryptu na żywo z atrapą Resend dalej przechodzą — 261351a
+- [x] 1.3 Typy, budowa, testy `repo` i gitleaks przechodzą — 261351a
 
 ### Phase 2: Sprawdzenie zakresu i przejscie.md
 
 #### Automated
 
-- [ ] 2.1 Każda z czterech części `przejscie.md` ma dokładnie jedną linię `- wynik: przeszło`
-- [ ] 2.2 Rejestr nie ma otwartej sprawy bezpieczeństwa
-- [ ] 2.3 Typy, budowa, testy `repo` i gitleaks przechodzą
-- [ ] 2.4 Testy kroków scenariusza w przeglądarce przechodzą
+- [x] 2.1 Każda z czterech części `przejscie.md` ma dokładnie jedną linię `- wynik: przeszło`
+- [x] 2.2 Rejestr nie ma otwartej sprawy bezpieczeństwa
+- [x] 2.3 Typy, budowa, testy `repo` i gitleaks przechodzą
+- [x] 2.4 Testy kroków scenariusza w przeglądarce przechodzą
 
 #### Manual
 
