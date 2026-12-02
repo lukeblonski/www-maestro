@@ -183,10 +183,10 @@ Sprawdzenie bezpieczeństwa, danych, kopii i odłożonych spraw całego zakresu 
 
 #### Automated
 
-- [x] 2.1 Każda z czterech części `przejscie.md` ma dokładnie jedną linię `- wynik: przeszło`
-- [x] 2.2 Rejestr nie ma otwartej sprawy bezpieczeństwa
-- [x] 2.3 Typy, budowa, testy `repo` i gitleaks przechodzą
-- [x] 2.4 Testy kroków scenariusza w przeglądarce przechodzą
+- [x] 2.1 Każda z czterech części `przejscie.md` ma dokładnie jedną linię `- wynik: przeszło` — 5dd87e5
+- [x] 2.2 Rejestr nie ma otwartej sprawy bezpieczeństwa — 5dd87e5
+- [x] 2.3 Typy, budowa, testy `repo` i gitleaks przechodzą — 5dd87e5
+- [x] 2.4 Testy kroków scenariusza w przeglądarce przechodzą — 5dd87e5
 
 #### Manual
 
