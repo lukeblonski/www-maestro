@@ -1,16 +1,15 @@
-// Podaje zbudowane out/ tak jak GitHub Pages: tylko pod /www-maestro/, reszta to 404.
+// Podaje zbudowane out/ tak jak GitHub Pages pod domeną: od adresu głównego /, brakujące pliki to 404.
 // Uruchamia go `webServer` z playwright.config.ts. Bez zależności.
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, resolve, sep } from "node:path";
 
-const PREFIKS = "/www-maestro";
 const port = Number(process.env.E2E_PORT ?? 3100);
 const katalog = resolve(process.cwd(), "out");
 
 if (!existsSync(join(katalog, "index.html"))) {
   console.error(
-    "Brak out/index.html. Zbuduj stronę: NEXT_PUBLIC_BASE_PATH=/www-maestro npm run build",
+    "Brak out/index.html. Zbuduj stronę: npm run build",
   );
   process.exit(1);
 }
@@ -22,6 +21,7 @@ const TYPY = {
   ".mjs": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
+  ".md": "text/markdown; charset=utf-8",
   ".svg": "image/svg+xml",
   ".ttf": "font/ttf",
   ".woff": "font/woff",
@@ -57,16 +57,7 @@ const serwer = createServer((zadanie, odpowiedz) => {
     nieZnaleziono(odpowiedz);
     return;
   }
-  if (sciezka === PREFIKS) {
-    odpowiedz.writeHead(301, { location: `${PREFIKS}/` });
-    odpowiedz.end();
-    return;
-  }
-  if (!sciezka.startsWith(`${PREFIKS}/`)) {
-    nieZnaleziono(odpowiedz);
-    return;
-  }
-  const plik = plikDla(sciezka.slice(PREFIKS.length));
+  const plik = plikDla(sciezka);
   if (!plik) {
     nieZnaleziono(odpowiedz);
     return;
@@ -82,5 +73,5 @@ const serwer = createServer((zadanie, odpowiedz) => {
 });
 
 serwer.listen(port, "127.0.0.1", () => {
-  console.log(`Strona z out/ pod http://127.0.0.1:${port}${PREFIKS}/`);
+  console.log(`Strona z out/ pod http://127.0.0.1:${port}/`);
 });

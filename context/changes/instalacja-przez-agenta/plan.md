@@ -263,6 +263,11 @@ Sześć sprawdzeń na żywo bez prefiksu, opisy w `CLAUDE.md`, README i `VERIFIC
 
 > Append-only. One entry per departure from the plan, written in the same commit as the phase. See `references/progress-format.md`.
 
+- **PC1 (Phase 1)**: Krok 14 sprawdza fonty i obraz hero pod /_next/static/media/ (np. /_next/static/media/hero-lines.<hash>.webp), a nie pod /fonts/… i /hero-lines.webp
+  - **Why**: app/globals.css wskazuje fonty i obraz hero przez url("../public/…"), więc budowa kładzie je pod /_next/static/media/; zamiar planu (zasoby spod /, bez /www-maestro) bez zmian
+  - **Criteria**: I6
+  - **Files**: `tests/e2e/zasoby.spec.ts`
+
 ## Progress
 
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles. See `references/progress-format.md`.
@@ -271,10 +276,10 @@ Sześć sprawdzeń na żywo bez prefiksu, opisy w `CLAUDE.md`, README i `VERIFIC
 
 #### Automated
 
-- [ ] 1.1 Krok 14 przechodzi na obu ekranach
-- [ ] 1.2 Plik instrukcji równy plikowi laboratorium
-- [ ] 1.3 Kopia workflow różni się jedną linią prefiksu
-- [ ] 1.4 Polecenie sprawdzające przechodzi
+- [x] 1.1 Krok 14 przechodzi na obu ekranach
+- [x] 1.2 Plik instrukcji równy plikowi laboratorium
+- [x] 1.3 Kopia workflow różni się jedną linią prefiksu
+- [x] 1.4 Polecenie sprawdzające przechodzi
 
 ### Phase 2: Przycisk „Install maestro” zamiast formularza
 

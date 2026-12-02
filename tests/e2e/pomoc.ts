@@ -1,10 +1,9 @@
 import { expect, type ConsoleMessage, type Page, type Request, type Response } from "@playwright/test";
 
-// Wspólne otwarcie strony dla testów kroków 1–14: adres pod prefiksem publikacji
+// Wspólne otwarcie strony dla testów kroków 1–14: adres główny publikacji
 // i zapis tego, co przeglądarka zrobiła od pierwszego żądania.
 
-export const PREFIKS = "/www-maestro";
-export const ADRES_STRONY = `${PREFIKS}/`;
+export const ADRES_STRONY = "/";
 
 export type Zapis = {
   konsola: ConsoleMessage[];
@@ -25,7 +24,7 @@ export function zapisuj(page: Page): Zapis {
   return zapis;
 }
 
-/** Otwiera stronę pod `/www-maestro/` z zapisem od pierwszego żądania. */
+/** Otwiera stronę pod `/` z zapisem od pierwszego żądania. */
 export async function otworzStrone(page: Page): Promise<{ odpowiedz: Response | null; zapis: Zapis }> {
   const zapis = zapisuj(page);
   const odpowiedz = await page.goto(ADRES_STRONY);

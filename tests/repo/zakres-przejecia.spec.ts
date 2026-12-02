@@ -4,8 +4,8 @@ import { resolve } from "node:path";
 import { expect, test } from "@playwright/test";
 
 // Krok 16 scenariusza PRD, bez przeglądarki: kod strony, konfiguracja budowy i workflow
-// publikacji są takie jak w commicie właściciela (poza plikami zmian z PLIKI_ZMIAN i
-// PLIKI_PRZEBUDOWY), a package.json różni się tylko wpisami testów.
+// publikacji są takie jak w commicie właściciela (poza plikami zmian z PLIKI_ZMIAN,
+// PLIKI_PRZEBUDOWY i PLIKI_INSTALACJI), a package.json różni się tylko wpisami testów.
 
 const KORZEN = resolve(__dirname, "..", "..");
 const BAZA = "5e4dcac";
@@ -40,7 +40,10 @@ const PLIKI_PRZEBUDOWY = [
   "public/fonts",
   "public/hero-lines.webp",
 ];
-const WYJATKI = [...PLIKI_ZMIAN, ...PLIKI_PRZEBUDOWY].map((plik) => `:(exclude)${plik}`);
+// Pliki zmiany instalacja-przez-agenta (instrukcje dla agenta skopiowane z laboratorium):
+// mogą się różnić od bazy, ale nie muszą.
+const PLIKI_INSTALACJI = ["public/setup.md"];
+const WYJATKI = [...PLIKI_ZMIAN, ...PLIKI_PRZEBUDOWY, ...PLIKI_INSTALACJI].map((plik) => `:(exclude)${plik}`);
 const WPISY_TESTOW: Record<string, string[]> = {
   scripts: ["test", "test:e2e", "verify"],
   devDependencies: ["@playwright/test"],

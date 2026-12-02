@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// Testy kroków 1–14 scenariusza PRD w przeglądarce, na stronie zbudowanej z
-// NEXT_PUBLIC_BASE_PATH=/www-maestro i podanej z out/ pod /www-maestro/.
+// Testy kroków 1–14 scenariusza PRD w przeglądarce, na stronie zbudowanej bez prefiksu
+// i podanej z out/ pod adresem głównym /.
 // Uruchamia je `npm run test:e2e` (lokalnie w obrazie Dockera Playwright, w CI wprost).
 const port = Number(process.env.E2E_PORT ?? 3100);
 const baseURL = `http://127.0.0.1:${port}`;
@@ -32,7 +32,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "node scripts/serwer-statyczny.mjs",
-    url: `${baseURL}/www-maestro/`,
+    url: `${baseURL}/`,
     reuseExistingServer: false,
   },
 });

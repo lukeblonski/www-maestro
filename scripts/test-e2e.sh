@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Testy kroków 1–14 w przeglądarce, a potem test „krok 15” na komputerze:
 #   npm run test:e2e [-- <argumenty Playwright, np. --grep "krok 6\b">]
-# Strona jest budowana na komputerze z NEXT_PUBLIC_BASE_PATH=/www-maestro. Lokalnie testy
+# Strona jest budowana na komputerze bez prefiksu, pod adres główny. Lokalnie testy
 # przeglądarki idą w obrazie Dockera Playwright bez sieci (komputer fabryki nie ma bibliotek
 # systemowych przeglądarki), w CI (zmienna CI) wprost, po instalacji Chromium.
 set -euo pipefail
@@ -33,9 +33,9 @@ if [ "$testy_przegladarki" -eq 0 ] && [ "$testy_readme" -eq 0 ]; then
 fi
 
 if [ "$testy_przegladarki" -gt 0 ]; then
-  echo "Budowa strony z prefiksem /www-maestro…"
+  echo "Budowa strony bez prefiksu…"
   # Adres funkcji zapisu to atrapa: ten sam adres przechwytują testy (ADRES_FUNKCJI w tests/e2e/pomoc.ts).
-  NEXT_PUBLIC_BASE_PATH=/www-maestro NEXT_PUBLIC_WAITLIST_URL=https://zapis.atrapa.invalid/ NEXT_TELEMETRY_DISABLED=1 npm run build
+  NEXT_PUBLIC_WAITLIST_URL=https://zapis.atrapa.invalid/ NEXT_TELEMETRY_DISABLED=1 npm run build
 
   if [ -n "${CI:-}" ]; then
     npx playwright install --with-deps chromium
