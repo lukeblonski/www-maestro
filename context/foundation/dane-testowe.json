@@ -1,0 +1,3 @@
+{
+  "uwaga": "Strona to same pliki statyczne bez danych. Sprawdzenia na żywo strony czytają tylko jej HTML i /setup.md; funkcja zapisu (worker/) i jej klucze z ## Dostępy nie są używane przez wersję próbną ani przez te sprawdzenia."
+}

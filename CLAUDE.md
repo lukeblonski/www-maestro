@@ -25,6 +25,8 @@ Testy kroków 1–14 scenariusza z `tests/e2e/` w Chromium, na stronie zbudowane
 
 `npm run dev`
 
+- dane testowe: context/foundation/dane-testowe.json · zmienna: DANE_TESTOWE
+
 Serwer deweloperski Next słucha tylko na `127.0.0.1`, na porcie ze zmiennej `PORT` (domyślnie 3000), np. `PORT=3001 npm run dev`. `next dev` przepisuje `next-env.d.ts`, więc po zatrzymaniu serwera przywróć plik: `git checkout -- next-env.d.ts`.
 
 ## Sprawdzenie na żywo
