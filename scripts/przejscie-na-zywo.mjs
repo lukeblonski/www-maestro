@@ -117,7 +117,7 @@ function sekrety() {
     if (brak) throw new Error(brak);
     if (nazwa === LINIA_ADRESU) {
       const male = wartosc.toLowerCase();
-      lista.push([rodzaj, [...new Set([male, encodeURIComponent(male)])], true]);
+      lista.push([rodzaj, [...new Set([male, encodeURIComponent(male).toLowerCase()])], true]);
     } else {
       lista.push([rodzaj, [wartosc], false]);
     }
