@@ -309,5 +309,5 @@ Sześć sprawdzeń na żywo bez prefiksu, opisy w `CLAUDE.md`, README i `VERIFIC
 
 #### Manual
 
-- [ ] 4.3 Luke mówi „tak” na publikację strony z przyciskiem „Install maestro”; do tego gałąź się nie scala.
-- [ ] 4.4 Po „tak” sesja główna ustawia domenę runmaestro.si w GitHub Pages z certyfikatem i „Enforce HTTPS”, tuż przed scaleniem.
+- [x] 4.3 Luke mówi „tak” na publikację strony z przyciskiem „Install maestro”; do tego gałąź się nie scala. — 9e5b98e
+- [x] 4.4 Po „tak” sesja główna ustawia domenę runmaestro.si w GitHub Pages z certyfikatem i „Enforce HTTPS”, tuż przed scaleniem. — 9e5b98e
