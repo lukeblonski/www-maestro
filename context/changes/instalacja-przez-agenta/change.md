@@ -1,7 +1,7 @@
 ---
 change_id: instalacja-przez-agenta
 title: Strona pod runmaestro.si z przyciskiem Install maestro i setup.md
-status: implemented
+status: impl_reviewed
 created: 2026-12-02
 updated: 2026-12-02
 archived_at: null
@@ -148,6 +148,17 @@ archived_at: null
 - F3 — Krok 4 counts hidden elements, and the panel in the header has a link and a button (WARNING, Phase 2 — 4. Testy, krok 4): AUTO-FIX (normalne używanie): Obecny test kroku 4 liczy przyciski i linki w nagłówku z `includeHidden: true`, a plan wstawia do HTML panel ukryty atrybutem `hidden`, więc test z „jednym przyciskiem” policzy dwa przyciski i dwa linki i nie przejdzie, jeśli plan nie powie, jak liczyć. · commit fae01d5
 - F4 — `poHydracji` does not say which of the three buttons it waits for (OBSERVATION, Phase 2 — 4. Testy): AUTO-SKIP (styl): To uwaga o dokładności opisu `poHydracji`: React hydratuje całą stronę naraz (brak granic Suspense), więc czekanie na którykolwiek z trzech przycisków „Install maestro” działa tak samo, a uwaga nie wskazuje błędu.
 - F5 — `setup-md` looks for `/www-maestro` in HTML with the scripts removed (OBSERVATION, Phase 4 — 1. Skrypt sprawdzenia na żywo): AUTO-SKIP (przypadek szczególny): `oczysc` usuwa tylko elementy `<script>`, `<style>` i komentarze, a zostawia `<link href>`, więc zwykła budowa z prefiksem i tak pokaże `/www-maestro/_next/` w linkach do stylów i sprawdzenie `setup-md` ją wykryje; prefiks tylko w `<script src>` to przypadek wymyślony spoza „Chroni przed” (zmiana nie opisuje modelu zagrożenia, przyjęto „przypadkowy błąd agenta, nie celowe obejście”).
+
+### context/changes/instalacja-przez-agenta/reviews/impl-review.md
+
+- F1 — Komentarz w test-e2e.sh o przechwytywaniu adresu atrapy (OBSERVATION, scripts/test-e2e.sh:37): AUTO-SKIP (styl): Komentarz w `scripts/test-e2e.sh:37` wskazuje usunięte `ADRES_FUNKCJI` i nie zmienia ani budowy, ani testów, więc to nieaktualny opis, a nie błąd przy normalnym używaniu (zmiana nie opisuje modelu zagrożenia, przyjęto „przypadkowy błąd agenta, nie celowe obejście”).
+- F2 — Nieużywany CSS usuniętego formularza (OBSERVATION, app/globals.css:39, 117–125, 134, 174–175): AUTO-SKIP (styl): Reguły CSS formularza nie mają już użytkownika i nic nie robią na stronie, a nie są kodem dodanym przez zmianę (plan, kontrakt P2.3, celowo zostawił „bez zmian innych reguł”), więc to sprzątanie martwego kodu bez skutku dla odwiedzającego.
+- F3 — DESIGN.md opisuje stary nagłówek i formularz (OBSERVATION, DESIGN.md:105, 107, 156, 162): AUTO-SKIP (styl): `DESIGN.md` opisuje stary nagłówek i formularz, a nie wpływa na zbudowaną stronę ani na żadne kryterium I1–I12, więc to nieaktualny opis.
+- F4 — PRD i plan testów opisują tryb `/www-maestro` i formularz (OBSERVATION, context/foundation/prd.md:104 i in.): AUTO-SKIP (styl): Zdanie PRD o kroku 14 („do S-05 z prefiksem… od S-06 bez prefiksu”, linia 103) jest już zaktualizowane, a linia 104, test-plan i stack-assessment to opisy testów i stosu bez skutku dla budowy, testów ani publikacji.
+- F5 — Wpisy ograniczeń i README wskazują usunięty formularz (OBSERVATION, context/foundation/limitations.md D-001, D-015, D-020; README.md:84): AUTO-SKIP (styl): Wpisy D-001, D-015 i D-020 oraz README:84 opisują lukę formularza, którego już nie ma, więc są nieaktualnym opisem bez błędu przy normalnym używaniu, a strona nie zbiera już danych.
+- F6 — Komentarz funkcji zapisu cytuje usunięty plik (OBSERVATION, worker/index.ts:19): AUTO-SKIP (styl): Komentarz w `worker/index.ts:19` cytuje usunięty plik i nie zmienia działania funkcji zapisu, a Ograniczenia zmiany zamrażają `worker/`.
+- F7 — Brak reakcji, gdy kopiowanie promptu się nie uda (OBSERVATION, components/interactive.tsx:113–120): AUTO-SKIP (przypadek szczególny): Opcja „Copy setup prompt” służy do wklejenia w Claude Desktop, więc w zwykłej przeglądarce na komputerze, pod HTTPS i po kliknięciu, `navigator.clipboard.writeText` się udaje; odmowa zdarza się tylko przy zablokowanym uprawnieniu albo w przeglądarce wbudowanej w inną aplikację, czego nie opisuje ani scenariusz, ani „Chroni przed” (zmiana nie ma tej sekcji).
+- F8 — Drugie kliknięcie „Copy setup prompt” nie restartuje 2 s (OBSERVATION, components/interactive.tsx:107–111): AUTO-SKIP (przypadek szczególny): Scenariusz i I4 opisują jedno kliknięcie z ptaszkiem na „około 2 s”, a zwykły podwójny klik (odstęp ułamka sekundy) dalej daje około 2 s; widoczne skrócenie zdarza się tylko przy drugim kliknięciu w odstępie 1–2 s.
 
 ## Interwencje
 
