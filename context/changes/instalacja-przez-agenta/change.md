@@ -1,7 +1,7 @@
 ---
 change_id: instalacja-przez-agenta
 title: Strona pod runmaestro.si z przyciskiem Install maestro i setup.md
-status: implemented
+status: planned
 created: 2026-12-02
 updated: 2026-12-02
 archived_at: null
@@ -129,6 +129,10 @@ archived_at: null
 - rodzaj: inne · krok: plan · pytanie: czy sprawdzenie setup-md i krok 14 patrzą na typ treści /setup.md (technika) · rekomendacja: porównują treść odpowiedzi z public/setup.md, nie nagłówek content-type, bo typu na GitHub Pages nie sprawdzono w źródle · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: zakres · krok: plan-review · pytanie: Opis: Po zbudowaniu Factory sprawdza stronę osobno dla każdego kroku scenariusza. Wynik sprawdzenia porównuje z opisem wyniku zapisanym przy tym kroku. Krok 4 (przycisk „Install maestro” w nagłówku) i krok 10 (przycisk z dwiema opcjami i linkiem do claude.ai) używają tego samego sprawdzenia przycisku. Mają jednak dwa różne opisy wyniku, a sprawdzenie zawsze zwraca jeden. Dlatego jeden z tych kroków zawsze wyszedłby jako „nie przeszło”, nawet przy dobrze działającej stronie, i zmiana nie doszłaby do scalenia. To mój błąd w opisie zmiany. Sama strona i przycisk działają tak, jak prosiłeś. Rekomendacja: jeden wspólny opis wyniku dla kroków 4 i 10. Strona podaje trzy przyciski „Install maestro” (nagłówek, hero, sekcja na dole) i obie opcje. Link „Start in Claude.ai” ma pełny adres claude.ai z promptem i otwiera się w nowej karcie, a formularza e-mail nie ma. Nic z tego, co strona robi, się nie zmienia. Sprawdzane jest to samo, tylko jednym opisem. Ryzyko jest żadne. Druga możliwość to osobne, trzecie sprawdzenie dla nagłówka: więcej pracy, a na stronie nic więcej nie zyskasz. Pytanie: Czy kroki 4 i 10 mają mieć jeden wspólny opis wyniku sprawdzenia przycisku? (odpowiedź człowieka: „Tak, jeden wspólny opis wyniku dla kroków 4 i 10, jak w rekomendacji.”) · rekomendacja: jeden wspólny opis wyniku dla kroków 4 i 10 · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 3 pytaj mnie (zmiana kryteriów akceptacji; wpis przeglądu planu, który zatrzymał krok: 4 pytaj mnie (wpis, który zatrzymał krok))
 - rodzaj: eskalacja · krok: intent · pytanie: akceptacja opisu zmiany instalacja-przez-agenta: opis zmiany przyjęty 2.12 (linia akceptacji wyżej) różni się od obecnego tylko stanem końcowym sprawdzenia przycisk-instalacji w krokach 4 i 10 (jeden wspólny opis wyniku); o tę różnicę człowiek był pytany w kroku plan-review: „Czy kroki 4 i 10 mają mieć jeden wspólny opis wyniku sprawdzenia przycisku?” (odpowiedź człowieka: „Tak, jeden wspólny opis wyniku dla kroków 4 i 10, jak w rekomendacji.”) · rekomendacja: akceptacja · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 3 pytaj mnie (zmiana kryteriów akceptacji)
+
+- rodzaj: kryterium · krok: plan · pytanie: czy zmienić polecenie I11, które po wpisaniu workflow przez autopilota (222c363) daje 0 linii różnicy zamiast 2 (technika) · rekomendacja: polecenie I11 bez zmian, bo kryterium dowiedzione na 401599e przed wpisaniem pliku chronionego, a workflow różni się od main jedną linią prefiksu; zmiana polecenia byłaby zmianą kryterium · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan · pytanie: czy uruchomić ponownie npm run test:e2e na obecnym commicie (technika) · rekomendacja: nie, wiersz 4.1 zostaje na a4b2ec4, bo od niego kod strony, testy i skrypty się nie zmieniły · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: plan · pytanie: czy ta zmiana sprawdza, że claude.ai wstawia prompt z parametru q (technika) · rekomendacja: nie, sprawdzi to przebieg na żywo pozycji laboratorium S-90 po publikacji; zmiana sprawdza adres linku · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Zgody
 

@@ -14,6 +14,8 @@ Stan kodu i lista miejsc z prefiksem, formularzem i starymi tekstami są w `rese
 - Workflow publikacji przekazuje budowie `NEXT_PUBLIC_WAITLIST_URL` (`.github/workflows/pages.yml:49`) i sprawdza go krokiem „Check sign-up function address”; to zostaje (I11: różnica tylko w prefiksie), więc kod strony musi nie używać tej zmiennej, a nie liczyć na jej brak.
 - `.claude/locked-tests` nie istnieje; zapisuje go autopilot.
 
+Trzeci przebieg łańcucha (`research.md`, po dodaniu danych testowych): fazy 1–4 są zbudowane (`401599e`, `f570787`, `2c6da68`, `a4b2ec4`). Od `a4b2ec4` poza `context/changes/` zmieniły się tylko `CLAUDE.md` (linia „- dane testowe: …” w `## Uruchomienie lokalne`, bez `/www-maestro`), `context/foundation/dane-testowe.json` (nikt go nie czyta) i `.github/workflows/pages.yml` (wpisany przez autopilota z `chronione/` w `222c363`; względem `main` jedna zamieniona linia 47 `NEXT_PUBLIC_BASE_PATH: /www-maestro` → `""`). Plan nie ma nowej pracy; otwarte zostają tylko wiersze `#### Manual` 4.3–4.4.
+
 ## Desired End State
 
 `npm ci && npm run verify` i `npm run test:e2e` przechodzą na stronie zbudowanej bez prefiksu; `/setup.md` jest bajt w bajt równy plikowi laboratorium; kopia `pages.yml` w `chronione/` różni się od obecnej jedną linią prefiksu; `scripts/strona-na-zywo.mjs` zna sześć sprawdzeń bez prefiksu; scalenie czeka na „tak” Luke'a i domenę w GitHub Pages (wiersze `#### Manual` fazy 4).
@@ -44,6 +46,9 @@ Stan kodu i lista miejsc z prefiksem, formularzem i starymi tekstami są w `rese
 | Atrapa funkcji w testach e2e | `ADRES_FUNKCJI` i `atrapaFunkcji` znikają z `tests/e2e/pomoc.ts`; `scripts/test-e2e.sh` dalej buduje z adresem atrapy | Testy nie mają już czego przechwytywać, a budowa zostaje jak w publikacji; krok 11 łapie każde żądanie poza adres strony. |
 | Odczyt `public/setup.md` w `setup-md` | Skrypt czyta `public/setup.md` z katalogu roboczego (autopilot uruchamia go na commicie zmiany) | Po publikacji skrypt niczego nie uruchamia, a plik w checkoucie to „`public/setup.md` z commitu”. |
 | Krok 12 (ograniczony ruch) | Bez zmian testu | Globalna reguła `prefers-reduced-motion` (`app/globals.css:137`) obejmuje panel, a scenariusz nie ma kroku ruchu przycisku. |
+| I11 po wpisaniu workflow przez autopilota (ryzyko z `research.md`) | Polecenie I11 i wiersz 1.3 bez zmian: I11 jest dowiedzione na `401599e` (wiersz 1.3 i `reviews/impl-review.md` — kod 0), zanim autopilot wpisał kopię w `222c363`; dziś kopia i workflow są równe z założenia, a zakres zmiany workflow pokazuje `diff` z `git show main:.github/workflows/pages.yml` (jedna linia prefiksu) | Zmiana polecenia byłaby zmianą kryterium akceptacji (bramka 1), a kryterium opisuje stan przed wpisaniem pliku chronionego, który się nie zmienił; żaden skrypt łańcucha (`validate_change.py` woła tylko `git`) nie uruchamia poleceń kryteriów ponownie. |
+| `npm run test:e2e` na obecnym commicie (Open Question `research.md`) | Wiersz 4.1 zostaje zaznaczony na `a4b2ec4`, bez ponownego przebiegu w planie | Od `a4b2ec4` kod strony, testy e2e i skrypty się nie zmieniły (`git diff --stat a4b2ec4..HEAD` poza `context/changes/`: `CLAUDE.md`, `dane-testowe.json`, workflow), a nowa linia `CLAUDE.md` nie ma `/www-maestro`, który czyta krok 14. |
+| Czy claude.ai wstawia prompt z `q` (Open Question `research.md`) | Poza zakresem tej zmiany | `change.md` (tabela problemów) zamyka to „nie zbuduję” — sprawdzi przebieg na żywo pozycji laboratorium S-90 po publikacji; ta zmiana sprawdza adres linku (I4). |
 
 ## What We're NOT Doing
 
