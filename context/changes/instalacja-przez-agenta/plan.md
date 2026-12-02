@@ -165,7 +165,7 @@ Nagłówek, hero i sekcja na dole mają przycisk „Install maestro” z opcjami
 
 **File**: `tests/e2e/pomoc.ts`, `tests/e2e/sekcje-i-uklad.spec.ts`, `tests/e2e/interakcje.spec.ts`, `tests/e2e/motyw-siec-dostepnosc.spec.ts`, `tests/repo/zbudowana-strona.spec.ts`
 
-**Intent**: `poHydracji` czeka na hydrację przycisku „Install maestro”, `ADRES_FUNKCJI` i `atrapaFunkcji` znikają. Krok 2: brak linków „Join the first release”, kotwice `#waitlist` i `#first-release` istnieją. Krok 4: w nagłówku logo i jeden przycisk „Install maestro”, bez innej nawigacji i bez ról menu. Krok 10 (nowy test w miejscu testu formularza): trzy przyciski, każdy rozwija obie opcje z opisem, schowek ma dokładnie prompt, ptaszek z „Prompt copied” znika po ~2 s, link ma adres z kroku 10 `change.md`, `target="_blank"` i `rel` z `noopener`, na stronie nie ma `form` ani `input[type=email]`. Krok 5: interakcja przez „Install maestro” i „Copy setup prompt” zamiast formularza. Krok 11 bez zmian logiki. Krok 13: mierzy opcje panelu i „Prompt copied” zamiast placeholdera i komunikatów. „Zbudowana strona”: `out/` bez adresu atrapy (Decyzje planu). Referencje do usuniętych pól `content` w innych testach (np. krok 1) dostają tymczasowo dosłowny tekst, żeby `npm run typecheck` przechodził.
+**Intent**: `poHydracji` czeka na hydrację przycisku „Install maestro”, `ADRES_FUNKCJI` i `atrapaFunkcji` znikają. Krok 2: brak linków „Join the first release”, kotwice `#waitlist` i `#first-release` istnieją. Krok 4: w nagłówku logo i jeden przycisk „Install maestro”, bez innej nawigacji i bez ról menu — linki i przyciski w `banner` liczone przy zamkniętym panelu bez `includeHidden` (1 link — logo, 1 przycisk „Install maestro”; ukryty panel ma link i przycisk, które `includeHidden: true` by policzył), po rozwinięciu dochodzą „Copy setup prompt” i „Start in Claude.ai”; sprawdzenie ról `navigation`/`menu`/`menubar` zostaje z `includeHidden: true` (plan-review F3). Krok 10 (nowy test w miejscu testu formularza): trzy przyciski, każdy rozwija obie opcje z opisem, schowek ma dokładnie prompt, ptaszek z „Prompt copied” znika po ~2 s, link ma adres z kroku 10 `change.md`, `target="_blank"` i `rel` z `noopener`, na stronie nie ma `form` ani `input[type=email]`. Krok 5: interakcja przez „Install maestro” i „Copy setup prompt” zamiast formularza. Krok 11 bez zmian logiki. Krok 13: mierzy opcje panelu i „Prompt copied” zamiast placeholdera i komunikatów. „Zbudowana strona”: `out/` bez adresu atrapy (Decyzje planu). Referencje do usuniętych pól `content` w innych testach (np. krok 1) dostają tymczasowo dosłowny tekst, żeby `npm run typecheck` przechodził.
 
 **Contract**: Tytuły testów zaczynają się od „krok N — ” z tym samym numerem; tytuł „zbudowana strona — bez adresu Resend i nazwy klucza” bez zmian.
 
@@ -238,6 +238,14 @@ Sześć sprawdzeń na żywo bez prefiksu, opisy w `CLAUDE.md`, README i `VERIFIC
 **Intent**: `## Verify`, `## Testy w CI` i opis skryptu w `## Sprawdzenie na żywo` bez prefiksu, z „zbudowaną stroną” bez adresu atrapy w `out/`, bez `ADRES_FUNKCJI`, z krokiem 16 dopuszczającym pliki instalacja-przez-agenta; w `## Sprawdzenie na żywo` linie `przycisk-instalacji` i `setup-md` z `node scripts/strona-na-zywo.mjs`. README: `## Testy` bez prefiksu, `## Gdzie wprowadzać zmiany` z przyciskiem i `public/setup.md` zamiast `WaitlistForm` i `lib/waitlist.ts`, `## Lista oczekujących` mówi, że strona nie ma formularza, a funkcja zapisu zostaje w repo i workflow. `VERIFICATION.md`: kroki 2, 4, 5, 9 (11 pytań), 10, 13 i 14 jak w testach.
 
 **Contract**: `## Wdrożenie` w `CLAUDE.md` bez zmian; linia `zapis-na-liste` w `## Sprawdzenie na żywo` zostaje; README zachowuje bloki `## Uruchomienie lokalne` i `## Testy`, które czyta krok 15.
+
+#### 3. Krok 14 sprawdza pliki projektu bez prefiksu budowy
+
+**File**: `tests/e2e/zasoby.spec.ts`
+
+**Intent**: Druga połowa I6 (plan-review F2): test kroku 14 czyta z repo (w kontenerze `/work`, ścieżka od `__dirname`) `package.json`, `playwright.config.ts`, `scripts/strona-na-zywo.mjs`, `README.md`, `VERIFICATION.md` i `CLAUDE.md` i wymaga, by żaden nie używał `/www-maestro` jako prefiksu budowy: `NEXT_PUBLIC_BASE_PATH` z `/www-maestro`, stała prefiksu `"/www-maestro"`, adres strony z `/www-maestro/`. Wzór pomija ścieżki sekretów z `## Dostępy` (`.secrets/www-maestro/`, `CLAUDE.md:47-49`). Dopiero w tej fazie, bo dokumenty i skrypt zmieniają się tutaj.
+
+**Contract**: Tytuł testu dalej zaczyna się od „krok 14 — ”; pełny `npm run test:e2e` (4.1) go uruchamia.
 
 ### Success Criteria:
 
