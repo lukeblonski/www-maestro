@@ -136,6 +136,7 @@ archived_at: null
 ## Zatrzymania autopilota
 
 - czas: 2026-12-02 21:06 · krok: start · powód: polecenie python3 /home/factory/fabryka/skills/intent/scripts/check_intent.py context/changes/instalacja-przez-agenta/change.md; git symbolic-ref --short -q HEAD; git rev-parse --verify -q refs/heads/main; test ! -e context/changes/instalacja-przez-agenta/research.md zakończyło się kodem 1: / Warun… · zrobiono: — · skutek: —
+- czas: 2026-12-02 21:22 · krok: plan-review · powód: w ## Wymaga Twojej decyzji przybyły wpisy: - **context/changes/instalacja-przez-agenta/reviews/plan-review.md F1 — Steps 4 and 10 share `przycisk-instalacji` with two different final states**; Reguła: bramka 1 · zrobiono: — · skutek: —
 
 ## Decyzje triage
 
