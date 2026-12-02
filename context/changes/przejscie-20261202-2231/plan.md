@@ -190,4 +190,4 @@ Sprawdzenie bezpieczeństwa, danych, kopii i odłożonych spraw całego zakresu 
 
 #### Manual
 
-- [ ] 2.5 Sesja główna dopisuje w `## Wdrożenie` linie `- przeniesienie: brak` i `- porównanie: brak` za zgodą człowieka
+- [x] 2.5 Sesja główna dopisuje w `## Wdrożenie` linie `- przeniesienie: brak` i `- porównanie: brak` za zgodą człowieka — d65a559
