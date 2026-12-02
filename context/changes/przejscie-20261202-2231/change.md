@@ -1,7 +1,7 @@
 ---
 change_id: przejscie-20261202-2231
 title: Przejście na produkcję
-status: planned
+status: plan_reviewed
 created: 2026-12-02
 updated: 2026-12-02
 archived_at: null
@@ -78,3 +78,13 @@ archived_at: null
 ## Zatrzymania autopilota
 
 - czas: 2026-12-02 22:40 · krok: plan · powód: odmowa uprawnień: Bash: sed -n 5860-5900p scripts/autopilot.py; echo ----; sed -n 6330-6420p scripts/autopilot.py · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
+
+## Decyzje triage
+
+### reviews/plan-review.md
+
+- F1 — Polecenie kryterium 2.2 `sprawy_bezpieczenstwa.py --repo` kończy się kodem 2 (CRITICAL, Phase 2 — Success Criteria 2.2): AUTO-FIX (normalne używanie): Polecenie `sprawy_bezpieczenstwa.py --repo` bez wartości kończy się kodem 2, więc kryterium 2.2 nie przejdzie przy zwykłym wykonaniu planu, a dowód w `## Odłożone sprawy` byłby wynikiem błędu użycia; `--repo .` mieści się w intencji i niczego w niej nie zmienia. · commit 4f8febb
+- F2 — Test porównuje `stan_koncowy` z `change.md`, który po archiwizacji znika z `context/changes/` (CRITICAL, Phase 1 — Changes Required 3): AUTO-FIX (normalne używanie): Po `/archive` katalog `context/changes/przejscie-20261202-2231/` znika, więc test czytający `change.md` sprawi, że `npm run verify` nie przejdzie w każdej kolejnej zmianie; stałe skopiowane znak w znak, jak `STANY` w `strona-na-zywo.mjs`, zostawiają zgodność `stan_koncowy` z krokami 1 i 4 scenariusza. · commit 4f8febb
+- F3 — `po-publikacji` bez czekania trafi na starą stronę bez `/setup.md` i zatrzyma wdrożenie (WARNING, Decyzje planu / Phase 1 — Changes Required 1): AUTO-FIX (normalne używanie): Przy „Wdrażamy” (krok 1 scenariusza) autopilot uruchamia sprawdzenie zaraz po publikacji, a produkcja z opóźnieniem GitHub Pages daje 404 dla `/setup.md`, więc sprawdzenie bez czekania da „nie przeszło” i zatrzyma wdrożenie z wersją już na produkcji; czekanie jak w `strona-na-zywo.mjs` z natychmiastowym „nie przeszło” przy sekrecie albo pliku prywatnym z 200 mieści się w intencji i nie osłabia sprawdzenia. · commit 4f8febb
+- F4 — Dopisanie dwóch linii do `## Wdrożenie` w trakcie przebiegu zatrzyma `przygotowanie-wdrozenia` (WARNING, Phase 2 — Manual Verification 2.5): AUTO-FIX (normalne używanie): Wiersz ręczny 2.5 jest zwykłą ścieżką planu, a dopisanie linii do `## Wdrożenie` po starcie autopilota zatrzyma `przygotowanie-wdrozenia` o zgodę; poprawka tylko opisuje w planie to oczekiwane zatrzymanie i drogę dalej (zgoda człowieka i `--przyjmij`), bez zmiany sekcji ani kryteriów. · commit 4f8febb
+- F5 — Decyzja z góry „każde sprawdzenie ze scenariusza dostaje polecenie” a brak poleceń dla kroków 2 i 3 (OBSERVATION, Decyzje planu): AUTO-SKIP (styl): Uwaga dotyczy tylko opisu: bramka działa, bo kroki 2 i 3 dostają „nie dotyczy” mechanizmem `no_data`, a brak zdania łączącego to z decyzją z góry nie jest błędem ani złamanym kryterium.
