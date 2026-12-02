@@ -299,8 +299,8 @@ Sześć sprawdzeń na żywo bez prefiksu, opisy w `CLAUDE.md`, README i `VERIFIC
 
 #### Automated
 
-- [x] 4.1 Pełny zestaw testów przechodzi
-- [x] 4.2 Polecenie sprawdzające przechodzi, a zmiana dotyka tylko plików z planu
+- [x] 4.1 Pełny zestaw testów przechodzi — a4b2ec4
+- [x] 4.2 Polecenie sprawdzające przechodzi, a zmiana dotyka tylko plików z planu — a4b2ec4
 
 #### Manual
 
