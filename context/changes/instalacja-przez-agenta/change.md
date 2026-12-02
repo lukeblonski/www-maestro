@@ -1,7 +1,7 @@
 ---
 change_id: instalacja-przez-agenta
 title: Strona pod runmaestro.si z przyciskiem Install maestro i setup.md
-status: preparing
+status: planned
 created: 2026-12-02
 updated: 2026-12-02
 archived_at: null
@@ -121,6 +121,12 @@ archived_at: null
 ## Pytania do człowieka
 
 - rodzaj: eskalacja · krok: intent · pytanie: akceptacja opisu zmiany instalacja-przez-agenta: akceptacja pozycji laboratorium S-90 `instalacja-przez-agenta` (szkic v7 z sekcją „Co się zmieni” dla strony www-maestro: domena runmaestro.si bez prefiksu w budowie, testach i sprawdzeniu na żywo, setup.md, przycisk „Install maestro” z dwiema opcjami zamiast listy oczekujących, teksty, adres w ## Wdrożenie; publikacja po osobnym „tak”), przekazana przez Maestro 2026-12-02 razem z prośbą o tę zmianę (odpowiedź człowieka: «Akceptuję i buduj, razem ze zmianą strony w www-maestro (zmiana adresu w sekcji wdrożenia na https://runmaestro.si/). Publikację strony z przyciskiem zatwierdzę osobnym „tak”, także jeśli pomiar i przegląd bezpieczeństwa nie będą jeszcze gotowe.») · rekomendacja: akceptacja · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 20 pytaj mnie (akceptacja opisu produktu i pozycji roadmapy z prośby człowieka)
+- rodzaj: inne · krok: plan · pytanie: jakie zdanie dopisać do odpowiedzi FAQ „What will it cost?” o cenie serwera (widoczne) · rekomendacja: na końcu odpowiedzi „Before you pay for the server, Claude shows you its price now and after the first billing period.”, a pogrubione „We don’t charge you anything for maestro.” zostaje ostatnie · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan · pytanie: jak pisać nazwę poza zdaniami: kolumna porównania, etykieta „Why …”, etykiety dostępności, tytuł karty (widoczne) · rekomendacja: z małej „maestro” w kolumnie, w „Why maestro”, w logo i nazwie aplikacji; z dużej tylko na początku zdania, nagłówka, tytułu karty i etykiety („Maestro — You bring the idea. Maestro builds it.”, „Maestro compared with prompt-to-app builders”) · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan · pytanie: gdzie stoi zdanie „Maestro takes everything AI does better off your plate” (widoczne) · rekomendacja: zastępuje początek leadu rozdziału „Your partner”: „Maestro takes everything AI does better off your plate, so you can focus on what only humans do best.” · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan · pytanie: jak zamyka się rozwinięty przycisk „Install maestro” (widoczne) · rekomendacja: ponownym kliknięciem przycisku albo klawiszem Escape, bez zamykania kliknięciem obok · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: plan · pytanie: czy usunąć nieużywany formularz zapisu WaitlistForm i lib/waitlist.ts (technika) · rekomendacja: usunąć oba; worker/, jego testy i job w workflow zostają · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: inne · krok: plan · pytanie: czy sprawdzenie setup-md i krok 14 patrzą na typ treści /setup.md (technika) · rekomendacja: porównują treść odpowiedzi z public/setup.md, nie nagłówek content-type, bo typu na GitHub Pages nie sprawdzono w źródle · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Zgody
 
