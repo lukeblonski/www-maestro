@@ -1,7 +1,7 @@
 ---
 change_id: przejscie-20261202-2231
 title: Przejście na produkcję
-status: preparing
+status: planned
 created: 2026-12-02
 updated: 2026-12-02
 archived_at: null
@@ -68,3 +68,9 @@ archived_at: null
 ## Interwencje
 
 ## Wymaga Twojej decyzji
+
+## Pytania do człowieka
+
+- rodzaj: inne · krok: plan · pytanie: Którą z odłożonych spraw (D-001, D-004, D-014) bramka przejścia uzna za otwartą sprawę bezpieczeństwa? (widoczne) · rekomendacja: żadną; sprawy_bezpieczenstwa.py --repo daje 0 wpisów bezpieczeństwa i 0 otwartych spraw, bo żaden wpis nie ma linii Kategoria, Termin ani reguły bezpieczeństwa, a wynik idzie jako dowód do części Odłożone sprawy w przejscie.md · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: kryterium · krok: plan · pytanie: Kto dopisuje pola przeniesienie i porównanie, których P2 wymaga w ## Wdrożenie, skoro krok agenta tej sekcji nie zmienia? (widoczne) · rekomendacja: sesja główna wierszem ręcznym planu, za zgodą człowieka wymaganą regułą ## Wdrożenie, z wartością brak, która nie zmienia działania autopilota (aplikacja dalej bez danych do kopii) · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: plan · pytanie: Czy przejście usuwa z pages.yml publikację funkcji zapisu, której strona już nie woła? (widoczne) · rekomendacja: nie; usunięcie joba nie wyłącza opublikowanej funkcji, jej skasowanie w Cloudflare byłoby trudne do cofnięcia, a funkcja ma limity i niczego nie zwraca; opis w przejscie.md i nowy wpis D-025 w rejestrze bez terminu przed produkcją · wybór: rekomendacja · rozstrzygnął: agent
