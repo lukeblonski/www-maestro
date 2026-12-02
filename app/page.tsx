@@ -1,6 +1,6 @@
 import { PRODUCT_NAME, content as c } from "@/lib/content";
 import { Brand, BrandMark } from "@/components/brand";
-import { ChapterIndex, FAQ, WaitlistForm } from "@/components/interactive";
+import { ChapterIndex, FAQ, InstallButton } from "@/components/interactive";
 
 // Page layout from the accepted mockup (context/changes/przebudowa-strony/makieta/makieta.html).
 export default function Home() {
@@ -15,9 +15,7 @@ export default function Home() {
           <a className="brand-link" href="#top" aria-label={c.ui.brandHome}>
             <Brand />
           </a>
-          <a className="btn" href="#waitlist">
-            {c.hero.primary}
-          </a>
+          <InstallButton align="end" />
         </div>
       </header>
 
@@ -29,9 +27,7 @@ export default function Home() {
           </h1>
           <p className="lead">{c.hero.lead}</p>
           <div className="hero-actions">
-            <a className="btn" href="#waitlist">
-              {c.hero.primary}
-            </a>
+            <InstallButton />
             <a className="btn btn-line" href="#why">
               {c.hero.secondary}
             </a>
@@ -131,7 +127,9 @@ export default function Home() {
         <div className="close-in pad">
           <h2>{c.waitlist.title}</h2>
           <p className="lead">{c.waitlist.description}</p>
-          <WaitlistForm />
+          <div className="close-actions">
+            <InstallButton />
+          </div>
           <p className="word" aria-hidden="true">
             {PRODUCT_NAME.toLowerCase()}
           </p>

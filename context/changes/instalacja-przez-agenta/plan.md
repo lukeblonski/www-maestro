@@ -285,8 +285,8 @@ Sześć sprawdzeń na żywo bez prefiksu, opisy w `CLAUDE.md`, README i `VERIFIC
 
 #### Automated
 
-- [ ] 2.1 Kroki przycisku, nagłówka, linków, motywu, żądań i kontrastu przechodzą na obu ekranach
-- [ ] 2.2 Polecenie sprawdzające przechodzi
+- [x] 2.1 Kroki przycisku, nagłówka, linków, motywu, żądań i kontrastu przechodzą na obu ekranach
+- [x] 2.2 Polecenie sprawdzające przechodzi
 
 ### Phase 3: Teksty strony
 

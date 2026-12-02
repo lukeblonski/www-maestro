@@ -197,27 +197,24 @@ test("krok 2 — linki # prowadzą do istniejących sekcji", async ({ page }) =>
   expect(bezCelu.liczba, "liczba linków #").toBeGreaterThan(0);
   expect(bezCelu.bezCelu, "linki # bez celu").toEqual([]);
 
-  const zapis = page.getByRole("link", { name: dokladnie(c.hero.primary), includeHidden: true });
-  await expect(zapis, `dokładnie dwa linki „${c.hero.primary}”`).toHaveCount(2);
-  for (let i = 0; i < 2; i++) await expect(zapis.nth(i)).toHaveAttribute("href", "#waitlist");
+  // Bez linków „Join the first release”; kotwice końca strony zostają.
+  await expect(
+    page.getByRole("link", { name: "Join the first release", includeHidden: true }),
+    "linki „Join the first release”",
+  ).toHaveCount(0);
   await expect(page.locator("#top").getByRole("link", { name: dokladnie(c.hero.secondary) })).toHaveAttribute(
     "href",
     "#why",
   );
   await expect(page.locator("#how-it-works"), "#how-it-works istnieje").toHaveCount(1);
+  await expect(page.locator("#waitlist"), "#waitlist istnieje").toHaveCount(1);
   await expect(page.locator("#first-release"), "#first-release istnieje").toHaveCount(1);
 
-  const przejscia = [
-    { nazwa: c.hero.primary, cel: "#waitlist" },
-    { nazwa: c.hero.secondary, cel: "#why" },
-  ];
-  for (const { nazwa, cel } of przejscia) {
-    await otworzStrone(page);
-    const sekcja = page.locator(cel);
-    await expect(sekcja, `${cel} przed kliknięciem poza widokiem`).not.toBeInViewport();
-    await page.locator("#top").getByRole("link", { name: dokladnie(nazwa) }).click();
-    await expect(sekcja, `${cel} w widoku po kliknięciu „${nazwa}”`).toBeInViewport();
-  }
+  await otworzStrone(page);
+  const sekcja = page.locator("#why");
+  await expect(sekcja, "#why przed kliknięciem poza widokiem").not.toBeInViewport();
+  await page.locator("#top").getByRole("link", { name: dokladnie(c.hero.secondary) }).click();
+  await expect(sekcja, `#why w widoku po kliknięciu „${c.hero.secondary}”`).toBeInViewport();
 });
 
 test("krok 3 — brak poziomego przewijania, porównanie w dwóch kolumnach albo blokach", async ({ page }, testInfo) => {
@@ -280,22 +277,35 @@ test("krok 3 — brak poziomego przewijania, porównanie w dwóch kolumnach albo
   }
 });
 
-test("krok 4 — nagłówek z logo i zapisem, bez innej nawigacji", async ({ page }) => {
+test("krok 4 — nagłówek z logo i przyciskiem Install maestro, bez innej nawigacji", async ({ page }) => {
   await otworzStrone(page);
+  await poHydracji(page);
 
   const naglowek = page.getByRole("banner");
   await expect(naglowek).toHaveCount(1);
-  const linki = naglowek.getByRole("link", { includeHidden: true });
-  await expect(linki, "dwa linki w nagłówku").toHaveCount(2);
+
+  // Przy zamkniętym panelu widać tylko logo i przycisk „Install maestro”.
+  const linki = naglowek.getByRole("link");
+  const przyciski = naglowek.getByRole("button");
+  await expect(linki, "jeden link w nagłówku").toHaveCount(1);
+  await expect(przyciski, "jeden przycisk w nagłówku").toHaveCount(1);
 
   const logo = naglowek.getByRole("link", { name: dokladnie(c.ui.brandHome) });
   await expect(logo).toBeVisible();
   await expect(logo).toHaveAttribute("href", "#top");
-  const cta = naglowek.getByRole("link", { name: dokladnie(c.hero.primary) });
-  await expect(cta).toBeVisible();
-  await expect(cta).toHaveAttribute("href", "#waitlist");
+  const instaluj = naglowek.getByRole("button", { name: dokladnie("Install maestro") });
+  await expect(instaluj).toBeVisible();
+  await expect(instaluj).toHaveAttribute("aria-expanded", "false");
+  await expect(instaluj).toHaveAttribute("aria-controls", /\S/);
 
-  await expect(naglowek.getByRole("button", { includeHidden: true }), "przyciski w nagłówku").toHaveCount(0);
+  // Po rozwinięciu dochodzą obie opcje.
+  await instaluj.click();
+  await expect(instaluj).toHaveAttribute("aria-expanded", "true");
+  await expect(przyciski, "przyciski w nagłówku po rozwinięciu").toHaveCount(2);
+  await expect(naglowek.getByRole("button", { name: dokladnie("Copy setup prompt") })).toBeVisible();
+  await expect(linki, "linki w nagłówku po rozwinięciu").toHaveCount(2);
+  await expect(naglowek.getByRole("link", { name: dokladnie("Start in Claude.ai") })).toBeVisible();
+
   for (const rola of ["navigation", "menu", "menubar"] as const) {
     await expect(naglowek.getByRole(rola, { includeHidden: true }), `rola ${rola} w nagłówku`).toHaveCount(0);
   }

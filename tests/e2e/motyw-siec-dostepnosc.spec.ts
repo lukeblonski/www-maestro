@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { content as c } from "../../lib/content";
-import { atrapaFunkcji, dokladnie, otworzStrone, poFontach, poHydracji, przewinDoKonca } from "./pomoc";
+import { dokladnie, otworzStrone, poFontach, poHydracji, przewinDoKonca } from "./pomoc";
 
 // Klucz, pod którym stara strona zapisywała wybrany motyw. Nowa strona go nie czyta ani nie zapisuje.
 const KLUCZ_MOTYWU = "maestro-theme";
@@ -8,7 +8,8 @@ const KLUCZ_MOTYWU = "maestro-theme";
 const SCHEMATY_SYSTEMU = ["light", "dark"] as const;
 type Schemat = (typeof SCHEMATY_SYSTEMU)[number];
 
-test("krok 5 — jeden jasny motyw i nic w pamięci przeglądarki", async ({ page }) => {
+test("krok 5 — jeden jasny motyw i nic w pamięci przeglądarki", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   // Przed każdym załadowaniem: zapisany kiedyś ciemny motyw, potem podsłuch zapisów i odczytów pamięci.
   await page.addInitScript((klucz) => {
     const okno = window as unknown as { __zapisyPamieci: string[]; __odczytyPamieci: string[] };
@@ -28,7 +29,6 @@ test("krok 5 — jeden jasny motyw i nic w pamięci przeglądarki", async ({ pag
       return odczytaj.call(this, k);
     };
   }, KLUCZ_MOTYWU);
-  const atrapa = await atrapaFunkcji(page);
 
   for (const system of SCHEMATY_SYSTEMU) {
     await page.emulateMedia({ colorScheme: system });
@@ -46,15 +46,15 @@ test("krok 5 — jeden jasny motyw i nic w pamięci przeglądarki", async ({ pag
       motyw: null,
     });
 
-    // Przewinięcie, otwarcie pytania FAQ i wysyłka formularza do atrapy.
+    // Przewinięcie, otwarcie pytania FAQ i skopiowanie promptu przyciskiem „Install maestro”.
     await przewinDoKonca(page);
     const pytanie = page.locator("#faq details").first();
     await pytanie.locator("summary").click();
     await expect(pytanie).toHaveAttribute("open");
-    const formularz = page.locator("#waitlist");
-    await formularz.getByLabel(c.waitlist.label).fill("osoba@example.com");
-    await formularz.getByRole("button", { name: c.waitlist.button }).click();
-    await expect(formularz.getByRole("status")).toHaveText(dokladnie(c.waitlist.success));
+    const koniec = page.locator("#waitlist");
+    await koniec.getByRole("button", { name: dokladnie("Install maestro") }).click();
+    await koniec.getByRole("button", { name: dokladnie("Copy setup prompt") }).click();
+    await expect(koniec.getByRole("status")).toHaveText(dokladnie("Prompt copied"));
 
     const pamiec = await page.evaluate(() => {
       const okno = window as unknown as { __zapisyPamieci: string[]; __odczytyPamieci: string[] };
@@ -65,7 +65,7 @@ test("krok 5 — jeden jasny motyw i nic w pamięci przeglądarki", async ({ pag
         ciasteczka: document.cookie,
       };
     });
-    expect(pamiec, `pamięć przeglądarki po przewinięciu, FAQ i zapisie (system ${system})`).toEqual({
+    expect(pamiec, `pamięć przeglądarki po przewinięciu, FAQ i kopiowaniu promptu (system ${system})`).toEqual({
       zapisy: [],
       odczyty: [],
       session: 0,
@@ -73,7 +73,6 @@ test("krok 5 — jeden jasny motyw i nic w pamięci przeglądarki", async ({ pag
     });
     expect(await page.context().cookies(), "ciasteczka kontekstu").toEqual([]);
   }
-  expect(atrapa.zadania.length, "wysyłki formularza doszły do atrapy").toBe(SCHEMATY_SYSTEMU.length);
 });
 
 test("krok 11 — wszystkie żądania idą pod adres strony", async ({ page }) => {
@@ -206,9 +205,12 @@ async function zmierzKontrast(page: Page, selektor: string, system: Schemat, pse
 const TEKSTY_STRONY =
   "h1, h2, h2 span, h3, p, summary, label, a, button:not([disabled]), [role=columnheader], [role=rowheader], [role=cell], .soon";
 
-test("krok 13 — kontrast co najmniej 4.5:1 przy systemowym motywie jasnym i ciemnym", async ({ page }, testInfo) => {
+test("krok 13 — kontrast co najmniej 4.5:1 przy systemowym motywie jasnym i ciemnym", async ({
+  page,
+  context,
+}, testInfo) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   const problemy: string[] = [];
-  const atrapa = await atrapaFunkcji(page);
   for (const system of SCHEMATY_SYSTEMU) {
     await page.emulateMedia({ colorScheme: system, reducedMotion: "reduce" });
     await otworzStrone(page);
@@ -233,32 +235,16 @@ test("krok 13 — kontrast co najmniej 4.5:1 przy systemowym motywie jasnym i ci
       await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     }
 
-    const formularz = page.locator("#waitlist");
-    const pole = formularz.getByLabel(c.waitlist.label);
-    const wyslij = formularz.getByRole("button", { name: c.waitlist.button });
-    const status = formularz.locator("#waitlist-status");
-
-    // Placeholder pustego pola bez fokusu, na tle #waitlist.
-    await expect(pole).toHaveValue("");
-    await expect(pole).not.toBeFocused();
-    problemy.push(...(await zmierzKontrast(page, "#waitlist-email", system, "::placeholder")));
-
-    await wyslij.click();
-    await expect(status, "komunikat po błędnej wysyłce").not.toBeEmpty();
-    await expect(pole).toHaveAttribute("aria-invalid", "true");
-    problemy.push(...(await zmierzKontrast(page, "#waitlist-status", system)));
-
-    // Komunikat zapisano i komunikat niepowodzenia po odpowiedziach atrapy funkcji zapisu.
-    await pole.fill("osoba@example.com");
-    atrapa.ustaw("sukces");
-    await wyslij.click();
-    await expect(status, "komunikat zapisano po odpowiedzi sukcesu").toHaveText(dokladnie(c.waitlist.success));
-    problemy.push(...(await zmierzKontrast(page, "#waitlist-status", system)));
-
-    atrapa.ustaw("blad");
-    await wyslij.click();
-    await expect(status, "komunikat niepowodzenia po odpowiedzi błędu").toHaveText(dokladnie(c.waitlist.failure));
-    problemy.push(...(await zmierzKontrast(page, "#waitlist-status", system)));
+    // Opcje panelu „Install maestro” na końcu strony i „Prompt copied” po kopiowaniu.
+    const koniec = page.locator("#waitlist");
+    await koniec.getByRole("button", { name: dokladnie("Install maestro") }).click();
+    await expect(koniec.getByRole("button", { name: dokladnie("Copy setup prompt") })).toBeVisible();
+    problemy.push(
+      ...(await zmierzKontrast(page, "#waitlist .install-panel button, #waitlist .install-panel a, #waitlist .install-panel p", system)),
+    );
+    await koniec.getByRole("button", { name: dokladnie("Copy setup prompt") }).click();
+    await expect(koniec.getByRole("status"), "„Prompt copied” po kopiowaniu").toHaveText(dokladnie("Prompt copied"));
+    problemy.push(...(await zmierzKontrast(page, "#waitlist [role=status]", system)));
   }
   expect(problemy, "elementy z kontrastem poniżej 4.5:1").toEqual([]);
 });

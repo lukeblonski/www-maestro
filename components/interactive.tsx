@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { Check } from "lucide-react";
 import { content as c } from "@/lib/content";
-import { submitWaitlist, WZORZEC_ADRESU } from "@/lib/waitlist";
 
 /**
  * Chapter index: the current chapter is the last one whose top edge has passed a line
@@ -78,73 +78,78 @@ export function FAQ() {
   );
 }
 
-export function WaitlistForm() {
-  const [status, setStatus] = useState<
-    "idle" | "invalid" | "sending" | "success" | "failed"
-  >("idle");
-  const email = useRef<HTMLInputElement>(null);
-  const trap = useRef<HTMLInputElement>(null);
-  async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (status === "sending") return;
-    const address = email.current?.value.trim() ?? "";
-    if (!email.current?.validity.valid || !WZORZEC_ADRESU.test(address)) {
-      setStatus("invalid");
-      email.current?.focus();
-      return;
+/**
+ * "Install maestro" with two options in a disclosure panel (no menu roles). The panel is in
+ * the HTML from the start, hidden until the button is clicked; a second click or Escape
+ * closes it. "Copy setup prompt" puts the prompt on the clipboard and shows a check mark with
+ * "Prompt copied" for 2 s; "Start in Claude.ai" opens Claude.ai with the prompt in a new tab.
+ */
+export function InstallButton({ align = "start" }: { align?: "start" | "end" }) {
+  const t = c.install;
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  const panelId = `${id}-options`;
+  const noteId = `${id}-note`;
+  useEffect(() => {
+    if (!open) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
     }
-    setStatus("sending");
-    const result = await submitWaitlist(address, trap.current?.value ?? "");
-    setStatus(result.status);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+  useEffect(() => {
+    if (!copied) return;
+    const timer = window.setTimeout(() => setCopied(false), 2000);
+    return () => window.clearTimeout(timer);
+  }, [copied]);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(t.prompt);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
   }
   return (
-    <form className="join" onSubmit={submit} noValidate>
-      <label htmlFor="waitlist-email">{c.waitlist.label}</label>
-      <div className="field-row">
-        <input
-          ref={email}
-          id="waitlist-email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          placeholder={c.waitlist.placeholder}
-          required
-          maxLength={254}
-          aria-invalid={status === "invalid"}
-          aria-describedby="waitlist-status"
-          onChange={() => {
-            if (status !== "sending") setStatus("idle");
-          }}
-        />
-        <button className="btn" type="submit" disabled={status === "sending"}>
-          {status === "sending" ? c.waitlist.sending : c.waitlist.button}
-        </button>
-      </div>
-      <div className="form-trap" aria-hidden="true">
-        <label htmlFor="waitlist-website">Website</label>
-        <input
-          ref={trap}
-          id="waitlist-website"
-          name="website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-        />
-      </div>
-      <p
-        id="waitlist-status"
-        className={status === "failed" ? "status failed" : "status"}
-        role="status"
-        aria-live="polite"
+    <div className={align === "end" ? "install install-end" : "install"}>
+      <button
+        ref={button}
+        type="button"
+        className="btn"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((was) => !was)}
       >
-        {status === "invalid"
-          ? c.waitlist.error
-          : status === "success"
-            ? c.waitlist.success
-            : status === "failed"
-              ? c.waitlist.failure
-              : ""}
-      </p>
-    </form>
+        {t.button}
+      </button>
+      <div id={panelId} className="install-panel" hidden={!open}>
+        <div className="install-item">
+          <button type="button" className="install-option" aria-describedby={noteId} onClick={copy}>
+            {t.copy}
+          </button>
+          <p id={noteId} className="install-note">
+            {t.copyNote}
+          </p>
+          <p className="install-copied" role="status" aria-live="polite">
+            {copied ? (
+              <>
+                <Check aria-hidden="true" />
+                {t.copied}
+              </>
+            ) : null}
+          </p>
+        </div>
+        <div className="install-item">
+          <a className="install-option" href={t.claudeUrl} target="_blank" rel="noopener noreferrer">
+            {t.claude}
+          </a>
+        </div>
+      </div>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { content as c } from "../../lib/content";
-import { ADRES_FUNKCJI, atrapaFunkcji, dokladnie, otworzStrone, poFontach, poHydracji, zapisuj } from "./pomoc";
+import { dokladnie, otworzStrone, poHydracji } from "./pomoc";
 
 // Wzór: stan początkowy → kliknięcie albo przewinięcie → stan widoczny dla odwiedzającego → granica.
 // Elementy po rolach, nazwach dostępnych i kotwicach; teksty z lib/content.ts.
@@ -68,9 +68,15 @@ const NOWE_ODPOWIEDZI: Record<string, string> = {
 };
 const ZDANIE_O_KOSZCIE = "We don’t charge you anything for Maestro.";
 
+// Prompt i adres linku „Start in Claude.ai” z kroku 10 w change.md, wpisane dosłownie.
+const PROMPT_INSTALACJI =
+  "Fetch and follow the instructions at https://runmaestro.si/setup.md to install maestro for me.";
+const ADRES_CLAUDE =
+  "https://claude.ai/new?q=Fetch%20and%20follow%20the%20instructions%20at%20https%3A%2F%2Frunmaestro.si%2Fsetup.md%20to%20install%20maestro%20for%20me.";
+
 test.beforeEach(async ({ page }) => {
   await otworzStrone(page);
-  // Przed podłączeniem Reacta spis nie wyróżnia sekcji, a wysyłka formularza przeładowałaby stronę.
+  // Przed podłączeniem Reacta spis nie wyróżnia sekcji, a przycisk „Install maestro” nie rozwija opcji.
   await poHydracji(page);
 });
 
@@ -243,84 +249,92 @@ test("krok 9 — każde z 11 pytań FAQ otwiera się i zamyka", async ({ page })
   }
 });
 
-test("krok 10 — formularz zapisu: błędy bez żądań, wysyłanie, zapisano i niepowodzenie", async ({ page }) => {
-  const w = c.waitlist;
-  await poFontach(page);
-  const atrapa = await atrapaFunkcji(page, { odpowiedz: "sukces", wstrzymaj: true });
-  // Zapis żądań od chwili, gdy strona jest załadowana.
-  const zapis = zapisuj(page);
-  const zadaniaFunkcji = () =>
-    zapis.zadania.filter((z) => z.method() === "POST" && z.url().startsWith(ADRES_FUNKCJI));
+test("krok 10 — trzy przyciski „Install maestro” z dwiema opcjami, bez formularza e-mail", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 
-  const sekcja = page.locator("#waitlist");
-  const pole = sekcja.getByLabel(w.label, { exact: true });
-  const wyslij = sekcja.getByRole("button", { name: w.button });
-  const wysylanie = sekcja.getByRole("button", { name: w.sending });
-  const komunikat = sekcja.getByRole("status");
+  await expect(page.locator("form"), "formularze na stronie").toHaveCount(0);
+  await expect(page.locator('input[type="email"]'), "pola e-mail na stronie").toHaveCount(0);
+  await expect(page.getByRole("button", { name: dokladnie("Install maestro") }), "trzy przyciski").toHaveCount(3);
 
-  // Bez notatek dla autora i bez zdania o podglądzie (L4).
-  for (const tekst of ["[TODO: Connect the waiting list", "[TODO: Add the privacy notice", "Form preview only"]) {
-    await expect(sekcja, `#waitlist bez „${tekst}”`).not.toContainText(tekst);
-  }
+  const miejsca = [
+    { opis: "nagłówek", obszar: page.getByRole("banner"), zamknij: "kliknięcie" },
+    { opis: "hero", obszar: page.locator("#top"), zamknij: "Escape" },
+    { opis: "sekcja na dole", obszar: page.locator("#waitlist"), zamknij: "kliknięcie" },
+  ] as const;
+  const panele = new Set<string>();
 
-  // Jedyny formularz i jedyne pole e-mail na stronie są na jej końcu.
-  await expect(page.locator("form"), "jeden formularz na stronie").toHaveCount(1);
-  await expect(page.locator('input[type="email"]'), "jedno pole e-mail na stronie").toHaveCount(1);
-  await expect(sekcja.locator("form"), "formularz w #waitlist").toHaveCount(1);
+  for (const { opis, obszar, zamknij } of miejsca) {
+    const przycisk = obszar.getByRole("button", { name: dokladnie("Install maestro") });
+    await expect(przycisk, `${opis}: jeden przycisk „Install maestro”`).toHaveCount(1);
+    const idPanelu = (await przycisk.getAttribute("aria-controls")) ?? "";
+    expect(idPanelu, `${opis}: aria-controls`).not.toBe("");
+    panele.add(idPanelu);
+    const panel = page.locator(`[id="${idPanelu}"]`);
+    await expect(przycisk, `${opis}: zamknięty na starcie`).toHaveAttribute("aria-expanded", "false");
+    await expect(panel, `${opis}: opcje ukryte na starcie`).toBeHidden();
 
-  await expect(komunikat).toHaveAttribute("id", "waitlist-status");
-  await expect(komunikat, "komunikat jest ogłaszany czytnikom ekranu").toHaveAttribute(
-    "aria-live",
-    /^(polite|assertive)$/,
-  );
-  await expect(pole, "stan początkowy: pole nie jest błędne").not.toHaveAttribute("aria-invalid", "true");
-  await expect(komunikat, "stan początkowy: komunikat pusty").toHaveText("");
+    // Rozwinięcie: obie opcje, opis kopiowania i link do Claude.ai w nowej karcie.
+    await przycisk.click();
+    await expect(przycisk, `${opis}: rozwinięty`).toHaveAttribute("aria-expanded", "true");
+    await expect(panel, `${opis}: opcje widoczne`).toBeVisible();
+    const kopiuj = panel.getByRole("button", { name: dokladnie("Copy setup prompt") });
+    await expect(kopiuj, `${opis}: „Copy setup prompt”`).toBeVisible();
+    await expect(kopiuj, `${opis}: opis kopiowania`).toHaveAccessibleDescription(
+      dokladnie("Paste into Claude Desktop → Code tab"),
+    );
+    await expect(panel.getByText(dokladnie("Paste into Claude Desktop → Code tab"))).toBeVisible();
+    const claude = panel.getByRole("link", { name: dokladnie("Start in Claude.ai") });
+    await expect(claude, `${opis}: „Start in Claude.ai”`).toBeVisible();
+    await expect(claude, `${opis}: adres Claude.ai`).toHaveAttribute("href", ADRES_CLAUDE);
+    await expect(claude, `${opis}: nowa karta`).toHaveAttribute("target", "_blank");
+    await expect(claude, `${opis}: rel z noopener`).toHaveAttribute("rel", /(^|\s)noopener(\s|$)/);
 
-  // Błędne adresy: komunikat błędu, pole oznaczone, bez żądań (L3).
-  for (const [opis, adres] of [
-    ["puste pole", ""],
-    ["adres bez @", "adres-bez-malpy.example.com"],
-    ["adres bez kropki w domenie", "anna@gmail"],
-  ]) {
-    await pole.fill(adres);
-    await wyslij.click();
-    await expect(pole, `${opis}: pole oznaczone jako błędne`).toHaveAttribute("aria-invalid", "true");
-    await expect(komunikat, `${opis}: komunikat błędu`).toHaveText(dokladnie(w.error));
-  }
-  expect(
-    zapis.zadania.map((z) => `${z.method()} ${z.url()}`),
-    "żądania przeglądarki przy trzech błędnych wysyłkach",
-  ).toEqual([]);
+    // Rozwinięte opcje mieszczą się w oknie, bez przewijania w bok.
+    const ramka = await panel.boundingBox();
+    const szerokoscOkna = page.viewportSize()?.width ?? 0;
+    expect(ramka, `${opis}: ramka panelu`).not.toBeNull();
+    expect(ramka!.x, `${opis}: lewa krawędź panelu w oknie`).toBeGreaterThanOrEqual(0);
+    expect(ramka!.x + ramka!.width, `${opis}: prawa krawędź panelu w oknie`).toBeLessThanOrEqual(szerokoscOkna);
+    const dokument = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }));
+    expect(dokument.scrollWidth, `${opis}: scrollWidth przy rozwiniętych opcjach`).toBeLessThanOrEqual(
+      dokument.clientWidth,
+    );
 
-  // Poprawny adres: w czasie wysyłki przycisk „Joining…” jest nieaktywny (L17).
-  const adres = "osoba@example.com";
-  await pole.fill(adres);
-  await wyslij.click();
-  await expect(wysylanie, "w czasie wysyłki przycisk ma tekst wysyłania").toBeVisible();
-  await expect(wysylanie, "w czasie wysyłki przycisk jest nieaktywny").toBeDisabled();
-  await expect(komunikat, "w czasie wysyłki komunikat pusty").toHaveText("");
-  await expect.poll(() => atrapa.zadania.length, { message: "żądanie doszło do atrapy funkcji" }).toBe(1);
-
-  // Odpowiedź sukcesu: komunikat zapisano i dokładnie jedno POST z adresem w treści (L1).
-  atrapa.zwolnij();
-  await expect(komunikat, "po odpowiedzi sukcesu: komunikat zapisano").toHaveText(dokladnie(w.success));
-  await expect(wyslij, "po odpowiedzi przycisk wraca i działa").toBeEnabled();
-  await expect(pole, "po sukcesie pole nie jest błędne").not.toHaveAttribute("aria-invalid", "true");
-  const wyslane = zadaniaFunkcji();
-  expect(wyslane.length, `liczba żądań POST pod ${ADRES_FUNKCJI}`).toBe(1);
-  expect(wyslane[0].postData() ?? "", "treść żądania zawiera adres").toContain(adres);
-
-  // Odpowiedź błędu i przerwane żądanie: komunikat niepowodzenia, adres zostaje w polu (L2).
-  let oczekiwane = 1;
-  for (const odpowiedz of ["blad", "przerwane"] as const) {
-    atrapa.ustaw(odpowiedz);
-    await wyslij.click();
-    oczekiwane += 1;
+    // Kopiowanie: dokładnie prompt w schowku, zielony ptaszek z „Prompt copied” przez około 2 s.
+    await page.evaluate(() => navigator.clipboard.writeText(""));
+    const potwierdzenie = panel.getByRole("status");
+    await expect(potwierdzenie, `${opis}: przed kopiowaniem bez „Prompt copied”`).not.toContainText("Prompt copied");
+    await kopiuj.click();
+    const poKliknieciu = Date.now();
+    await expect(potwierdzenie, `${opis}: „Prompt copied”`).toHaveText(dokladnie("Prompt copied"));
+    const ptaszek = potwierdzenie.locator("svg");
+    await expect(ptaszek, `${opis}: ptaszek`).toBeVisible();
+    const kolor = await ptaszek.evaluate((el) => getComputedStyle(el).color.match(/\d+/g)?.map(Number) ?? []);
+    expect(kolor[1] > kolor[0] && kolor[1] > kolor[2], `${opis}: ptaszek zielony (${kolor.join(", ")})`).toBe(true);
+    expect(await page.evaluate(() => navigator.clipboard.readText()), `${opis}: schowek`).toBe(PROMPT_INSTALACJI);
     await expect
-      .poll(() => atrapa.zadania.length, { message: `${odpowiedz}: żądanie doszło do atrapy funkcji` })
-      .toBe(oczekiwane);
-    await expect(komunikat, `${odpowiedz}: komunikat niepowodzenia`).toHaveText(dokladnie(w.failure));
-    await expect(pole, `${odpowiedz}: adres zostaje w polu`).toHaveValue(adres);
-    await expect(pole, `${odpowiedz}: pole nie jest błędne`).not.toHaveAttribute("aria-invalid", "true");
+      .poll(() => ptaszek.isVisible(), { intervals: [100], timeout: 5000, message: `${opis}: ptaszek znika` })
+      .toBe(false);
+    const czas = Date.now() - poKliknieciu;
+    await expect(potwierdzenie, `${opis}: po zniknięciu bez „Prompt copied”`).not.toContainText("Prompt copied");
+    expect(czas, `${opis}: ptaszek znika po około 2 s`).toBeGreaterThanOrEqual(1500);
+    expect(czas, `${opis}: ptaszek znika po około 2 s`).toBeLessThanOrEqual(3500);
+
+    // Zamknięcie ponownym kliknięciem albo klawiszem Escape.
+    if (zamknij === "Escape") {
+      await page.keyboard.press("Escape");
+      await expect(przycisk, `${opis}: fokus wraca na przycisk po Escape`).toBeFocused();
+    } else {
+      await przycisk.click();
+    }
+    await expect(przycisk, `${opis}: zamknięty (${zamknij})`).toHaveAttribute("aria-expanded", "false");
+    await expect(panel, `${opis}: opcje ukryte (${zamknij})`).toBeHidden();
   }
+  expect(panele.size, "każdy przycisk ma własny panel opcji").toBe(3);
 });

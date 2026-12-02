@@ -1,6 +1,10 @@
 // Product name lives here so the working name can be changed in one place.
 export const PRODUCT_NAME = "Maestro";
 
+// The prompt that "Install maestro" copies and opens in Claude.ai.
+const INSTALL_PROMPT =
+  "Fetch and follow the instructions at https://runmaestro.si/setup.md to install maestro for me.";
+
 // Page copy follows the mockup accepted by the owner
 // (context/changes/poprawki-tresci-strony/makieta/makieta.html, version 2), built on
 // the layout of context/changes/przebudowa-strony/makieta/makieta.html.
@@ -243,8 +247,16 @@ export const content = {
     mission: "Everyone can build their moonshot.",
     heading: ["You bring the idea.", `${PRODUCT_NAME} builds it.`],
     lead: `Your partner in building the right product, the right way. You agree on what to build. ${PRODUCT_NAME} takes care of the rest.`,
-    primary: "Join the first release",
     secondary: "See how it’s different",
+  },
+  install: {
+    button: "Install maestro",
+    copy: "Copy setup prompt",
+    copyNote: "Paste into Claude Desktop → Code tab",
+    copied: "Prompt copied",
+    claude: "Start in Claude.ai",
+    prompt: INSTALL_PROMPT,
+    claudeUrl: `https://claude.ai/new?q=${encodeURIComponent(INSTALL_PROMPT)}`,
   },
   chapters,
   comparison: {
@@ -264,13 +276,6 @@ export const content = {
     title: "What will your moonshot be?",
     description:
       "Join the waiting list for the first release. Bring the problem you understand and the idea you want to explore.",
-    label: "Email address",
-    placeholder: "you@example.com",
-    button: "Join the first release",
-    sending: "Joining…",
-    success: "You're on the waiting list for the first release. Thank you!",
-    failure: "Your sign-up didn't go through. Please try again.",
-    error: "Enter a valid email address to join the waiting list.",
   },
   footer: {
     tagline: "Everyone can build their moonshot.",
