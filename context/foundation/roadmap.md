@@ -161,7 +161,7 @@ Brak. Narzędzie testów, ustawienia ekranów 360 px i 1280 px oraz podawanie zb
 - **Blockers:** —
 - **Unknowns:** czy `https://claude.ai/new?q=` wypełnia prompt w przeglądarce (sprawdzi przebieg na żywo pozycji laboratorium S-90)
 - **Potrzebuje:** nic
-- **Na żywo:** teksty-sekcji, teksty-porownania, coming-soon, faq-strony (czytają tylko stronę, teksty zmienione na nowe)
+- **Na żywo:** teksty-sekcji, teksty-porownania, coming-soon, faq-strony (teksty zmienione na nowe), przycisk-instalacji, setup-md (nowe, bo każdy krok scenariusza ma sprawdzenie na opublikowanej stronie); wszystkie czytają tylko stronę
 - **Risk:** przycisk otwiera instalację obcym przed etapem „Pierwsi obcy” strategii; do wdrożenia stara wersja strony pod domeną wyświetla się bez stylów; scalenie na `main` od razu publikuje stronę, więc scalenie czeka na osobne „tak” Luke'a.
 - **Status:** todo
 
@@ -186,7 +186,7 @@ Brak. Narzędzie testów, ustawienia ekranów 360 px i 1280 px oraz podawanie zb
 
 - **Informacja o prywatności i administratorze danych** — Why parked: człowiek 2026-11-18: „tego na razie nie robimy”; rejestr ograniczeń D-001 (podłączenie listy przeszło do S-02).
 - **Zmiana nazwy produktu i tłumaczenie strony** — Why parked: PRD ## Non-Goals; zmiana treści i układu przeszła do S-04 (prośba człowieka 2026-11-18).
-- **Zmiana sposobu i miejsca publikacji, testy i skan zależności w workflow publikacji** — Why parked: PRD ## Non-Goals, krok 16 scenariusza; rejestr ograniczeń D-004.
+- **Zmiana sposobu publikacji (miejsce zmienia S-06 na prośbę człowieka), testy i skan zależności w workflow publikacji** — Why parked: PRD ## Non-Goals, krok 16 scenariusza; rejestr ograniczeń D-004.
 - **Przypięcie wersji zależności i aktualizacje frameworka** — Why parked: PRD ## Non-Goals; rejestr ograniczeń D-002.
 - **Linter, formatowanie i wspólne ustawienia edytora** — Why parked: przejęcie ich nie zapowiadało; rejestr ograniczeń D-003.
 - **Pełny audyt dostępności, czytników ekranu i przeglądarek** — Why parked: PRD ## Non-Goals; scenariusz sprawdza tylko to, co sprawdzono ręcznie przed przejęciem.

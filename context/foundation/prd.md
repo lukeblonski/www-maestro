@@ -210,7 +210,7 @@ Prośba człowieka (2026-12-02, pozycja laboratorium S-90 `instalacja-przez-agen
 
 **Zgodność wstecz (adresy i formaty):**
 
-- Adres publikacji i prefiks ścieżki `/www-maestro` zostają; od nich zależy adres strony. Od S-06 strona jest pod https://runmaestro.si/, bez prefiksu (FR-027); stary adres GitHub Pages przekierowuje na domenę.
+- Adres publikacji i prefiks ścieżki `/www-maestro` zostają; od nich zależy adres strony. Od S-06 strona jest pod https://runmaestro.si/, bez prefiksu (FR-027); przekierowanie starego adresu GitHub Pages zależy od GitHub Pages i S-06 go nie sprawdza.
 - Kotwice sekcji (`#top`, `#main`, `#why`, `#how-it-works`, `#observer`, `#ownership`, `#first-release`, `#faq`, `#waitlist`) zostają, bo mogą być już udostępnione w linkach. Od S-04 `#why` to porównanie, `#how-it-works` blok pięciu sekcji, `#first-release` koniec strony z zapisem, a nowe kotwice `#control`, `#deploy` i `#after-launch` to sekcje „You decide”, „From build to deploy” i „After launch” (FR-018).
 - Klucz preferencji motywu `maestro-theme` w pamięci przeglądarki zostaje do S-04. Od S-04 strona ma tylko jasny motyw i klucza nie czyta, więc powracający odwiedzający z wybranym ciemnym motywem zobaczy jasny (FR-020).
 
@@ -248,7 +248,7 @@ Strona jest publiczna, bez logowania, kont i ról. Nie zbiera danych odwiedzają
 
 - Informacja o prywatności i administratorze danych — człowiek: „tego na razie nie robimy” (rejestr ograniczeń D-001). Podłączenie prawdziwej listy oczekujących przeszło do zakresu jako S-02, po przejęciu.
 - Zmiana nazwy produktu i tłumaczenie strony. Zmiana treści i układu jest w zakresie od S-04 (prośba człowieka 2026-11-18); hasło zmienia się tylko na stronie, nie w opisie produktu Maestro.
-- Zmiana sposobu i miejsca publikacji — dzisiejsza publikacja zostaje.
+- Zmiana sposobu publikacji — dzisiejsza publikacja (GitHub Pages, workflow przy pushu na `main`) zostaje. Miejsce publikacji zmienia S-06 na prośbę człowieka (2026-12-02): domena https://runmaestro.si/ bez prefiksu.
 - Przypięcie wersji zależności w pliku zależności projektu i aktualizacje frameworka — poza przejęciem.
 - Pełny audyt dostępności, czytników ekranu i przeglądarek — scenariusz sprawdza tylko to, co sprawdzono ręcznie przed przejęciem.
 

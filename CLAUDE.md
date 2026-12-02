@@ -59,4 +59,4 @@ Pisze sesja główna przed autopilotem, razem ze zgodą człowieka w ## Zgody zm
 - sekret: `gh secret set RESEND_API_KEY` < klucz API Resend
 - sekret: `gh secret set OWNER_EMAIL` < adres e-mail właściciela
 - cofnięcie: brak
-- adres: https://lukeblonski.github.io/www-maestro/
+- adres: https://runmaestro.si/

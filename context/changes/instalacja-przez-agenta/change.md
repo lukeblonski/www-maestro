@@ -1,0 +1,128 @@
+---
+change_id: instalacja-przez-agenta
+title: Strona pod runmaestro.si z przyciskiem Install maestro i setup.md
+status: new
+created: 2026-12-02
+updated: 2026-12-02
+archived_at: null
+---
+
+## Notes
+
+**Problem.** Osoba nietechniczna, która trafia na stronę maestro, nie może dziś zacząć: strona daje tylko zapis na listę oczekujących („Join the first release” i formularz e-mail), a instalacja maestro zaczyna się od terminala. Strona jest pod adresem GitHuba z prefiksem `/www-maestro`, więc instrukcja dla agenta nie ma własnego, krótkiego adresu, a teksty FAQ obiecują listę oczekujących zamiast instalacji.
+
+| Problem | Przyczyna | Dowód | Czym załatwiona |
+|---|---|---|---|
+| Odwiedzający nie może zacząć instalacji ze strony | strona ma tylko formularz zapisu i przyciski „Join the first release” | `lib/content.ts` (`primary`, `waitlist.button`: „Join the first release”); człowiek: „Przycisk „Install maestro” w nagłówku, na górze i w sekcji na dole zamiast „Join the first release” i formularza e-mail.” | krok 10 |
+| Agent użytkownika nie ma skąd wziąć instrukcji instalacji | strona nie podaje pliku dla agenta | człowiek: „public/setup.md dosłownie z pliku laboratorium” | krok 14 |
+| Strona nie ma własnego adresu | budowa i publikacja z prefiksem `/www-maestro` pod adresem GitHuba | `.github/workflows/pages.yml` (`NEXT_PUBLIC_BASE_PATH: /www-maestro`); człowiek: „Strona pod https://runmaestro.si/ bez prefiksu /www-maestro: w budowie, w testach, w sprawdzeniu na żywo i w zdaniu PRD.” | krok 14 |
+| Teksty obiecują listę oczekujących i instalację przez terminal | FAQ i sekcja na dole są z czasu listy oczekujących | `lib/content.ts:202` („Join the waiting list…”); człowiek: „FAQ „Do I need to know how to code?” → „No. Claude installs maestro for you…”” | krok 9 |
+| Nazwa i teksty niespójne | „Maestro” z dużej litery wszędzie, dwie nazwy rozdziału, „Codex … coming soon” dwa razy | `lib/content.ts:2`, `:140`, `:145`; człowiek: „„maestro” z małej litery poza początkiem zdania […] jedna nazwa rozdziału „From build to deploy” w menu i w nagłówku […] „Codex and others coming soon” tylko raz.” | krok 1 · krok 7 · krok 8 |
+| Strona pod domeną przed wdrożeniem wyświetla się bez stylów | samo wpisanie domeny w GitHub Pages przenosi starą budowę z prefiksem pod adres główny | człowiek: „Pytanie o publikację mówi, że […] do wdrożenia stara wersja pod domeną wyświetla się bez stylów.” | nie zbuduję, bo domenę w Pages ustawia sesja główna po „tak” Luke'a, tuż przed scaleniem, a nie kroki tej zmiany |
+| Przycisk otwiera instalację obcym przed etapem strategii | publikacja daje każdemu odwiedzającemu drogę do instalacji | człowiek: „Scalenie i publikacja dopiero po osobnym „tak” Luke'a.” | I10 |
+| Czy `https://claude.ai/new?q=` wypełnia prompt w przeglądarce | dokumentacja Anthropic opisuje tylko `claude://` | niewiadoma: czy claude.ai wstawia prompt z parametru `q` | nie zbuduję, bo sprawdzi to przebieg na żywo pozycji laboratorium S-90 po publikacji; ta zmiana sprawdza adres linku |
+
+**Oczekiwany efekt.**
+- Strona jest budowana i publikowana bez prefiksu adresu, pod https://runmaestro.si/; fonty, style, skrypty i obrazy ładują się spod adresu głównego.
+- Pod `/setup.md` strona podaje plik instrukcji dla agenta bajt w bajt równy plikowi `context/changes/instalacja-przez-agenta/setup.md` z gałęzi `instalacja-przez-agenta` laboratorium.
+- W nagłówku, w hero i w sekcji na dole jest przycisk „Install maestro”. Każdy rozwija dwie opcje: „Copy setup prompt” z opisem „Paste into Claude Desktop → Code tab” kopiuje do schowka prompt „Fetch and follow the instructions at https://runmaestro.si/setup.md to install maestro for me.” i pokazuje zielony ptaszek z „Prompt copied” przez 2 s, potem wraca; „Start in Claude.ai” otwiera w nowej karcie `https://claude.ai/new?q=<prompt zakodowany w adresie>`.
+- Na stronie nie ma „Join the first release” ani formularza e-mail. Czego nie będzie: odwiedzający nie zapisze się już na listę oczekujących; strona nie wywołuje funkcji zapisu.
+- Sekcja na dole ma nagłówek „Start building with maestro” i akapit „Ask Claude to install maestro and get it up and running in minutes.”.
+- Nazwa w tekście to „maestro” z małej litery, z dużej tylko na początku zdania; jest zdanie „Maestro takes everything AI does better off your plate”; rozdział nazywa się „From build to deploy” w spisie i w nagłówku sekcji; w porównaniu „How to prompt, maintain and grow your app”; „Codex and others coming soon” jest na stronie dokładnie raz.
+- FAQ: „Do I need to know how to code?” → „No. Claude installs maestro for you and walks you through the few steps only you can do: paying for the server and signing in to your accounts.”; „What do I need to start?” → „A paid Claude plan and the Claude Desktop app. Claude gives you a link to pay for the server on Hostinger, then sets it up for you.”; „When can I start?” → „Now. Click Install maestro.”; „What will it cost?” dostaje dopisek, że cenę serwera teraz i po pierwszym okresie Claude pokazuje przed płatnością.
+- Sekcja `## Wdrożenie` w `CLAUDE.md` ma adres `https://runmaestro.si/`.
+
+**Scenariusz człowieka.**
+1. Osoba z pomysłem otwiera https://runmaestro.si/ na telefonie albo komputerze i przewija sekcje; czyta o „maestro” z małej litery, „Maestro takes everything AI does better off your plate” i rozdział „From build to deploy” w spisie i w nagłówku.
+   - Sprawdzenie: teksty-sekcji · stan końcowy: opublikowana strona pod adresem z ## Wdrożenie podaje teksty sekcji z Oczekiwanego efektu, w tym „Maestro takes everything AI does better off your plate” i „From build to deploy”, i nie podaje „Join the first release” · sprzątanie: nic nie tworzy
+4. W nagłówku widzi logo i przycisk „Install maestro”.
+   - Sprawdzenie: przycisk-instalacji · stan końcowy: opublikowana strona podaje trzy przyciski „Install maestro” (nagłówek, hero, sekcja na dole), opcje „Copy setup prompt” z „Paste into Claude Desktop → Code tab” i „Start in Claude.ai” z adresem `https://claude.ai/new?q=` i zakodowanym promptem, i nie ma formularza e-mail · sprzątanie: nic nie tworzy
+7. W porównaniu czyta „How to prompt, maintain and grow your app”.
+   - Sprawdzenie: teksty-porownania · stan końcowy: opublikowana strona podaje wiersze porównania z „How to prompt, maintain and grow your app” · sprzątanie: nic nie tworzy
+8. Przy „After launch” widzi „Coming soon”, a „Codex and others coming soon” czyta tylko raz.
+   - Sprawdzenie: coming-soon · stan końcowy: opublikowana strona podaje „Coming soon” przy „After launch” i w FAQ o utrzymanie, a „Codex and others coming soon” dokładnie raz · sprzątanie: nic nie tworzy
+9. Otwiera FAQ: czy trzeba umieć programować, co trzeba mieć na start, kiedy można zacząć, ile to kosztuje; każde pytanie otwiera się i zamyka.
+   - Sprawdzenie: faq-strony · stan końcowy: opublikowana strona podaje 11 pytań FAQ z nowymi odpowiedziami z Oczekiwanego efektu i bez „Join the waiting list” · sprzątanie: nic nie tworzy
+10. Klika „Install maestro” w hero albo w sekcji na dole „Start building with maestro”; przycisk rozwija dwie opcje. Klika „Copy setup prompt” i widzi zielony ptaszek z „Prompt copied”, który po 2 s znika; wkleja prompt w Claude Desktop → Code. Albo klika „Start in Claude.ai” i w nowej karcie otwiera się claude.ai z promptem.
+   - Sprawdzenie: przycisk-instalacji · stan końcowy: opublikowana strona podaje przycisk „Install maestro” z obiema opcjami i link `https://claude.ai/new?q=Fetch%20and%20follow%20the%20instructions%20at%20https%3A%2F%2Frunmaestro.si%2Fsetup.md%20to%20install%20maestro%20for%20me.` otwierany w nowej karcie · sprzątanie: nic nie tworzy
+14. Claude użytkownika pobiera https://runmaestro.si/setup.md; strona ładuje się pod adresem głównym ze stylami i fontami.
+   - Sprawdzenie: setup-md · stan końcowy: opublikowana strona podaje pod `/setup.md` treść równą `public/setup.md` z commitu, a jej HTML odwołuje się do stylów i skryptów spod `/_next/`, bez prefiksu `/www-maestro` · sprzątanie: nic nie tworzy
+
+**Kogo dotyczy.** Odwiedzający stronę maestro (osoby nietechniczne z pomysłem, na telefonie i komputerze, w zwykłej przeglądarce), ich Claude, który czyta `setup.md`, i właściciel strony, którego słowa i adres strona publicznie podaje.
+
+**Ograniczenia.**
+- `public/setup.md` bajt w bajt równy plikowi laboratorium (`git -C /home/factory/fabryka show instalacja-przez-agenta:context/changes/instalacja-przez-agenta/setup.md`, sha256 `aaedaee2d53f85e6126687d73fc4634d9d5278de6e8bb2a7c9c1f48b4fdb4493` w dniu intencji); zmiana go nie redaguje.
+- Plik chroniony `.github/workflows/pages.yml` zmienia się tylko o prefiks (`NEXT_PUBLIC_BASE_PATH` bez `/www-maestro`); zmiana przygotowuje go w `context/changes/instalacja-przez-agenta/chronione/.github/workflows/pages.yml`, wpisuje go autopilot. Job funkcji zapisu (`cloudflare/wrangler-action`) i krok „Deploy to GitHub Pages” zostają.
+- Funkcja zapisu `worker/` i jej testy zostają bez zmian.
+- Sekcję `## Wdrożenie` w `CLAUDE.md` zmienia tylko pole `adres` (na `https://runmaestro.si/`), zgodą człowieka z akceptacji.
+- Kotwice `#top`, `#main`, `#why`, `#how-it-works`, `#observer`, `#control`, `#deploy`, `#after-launch`, `#ownership`, `#faq`, `#waitlist`, `#first-release` zostają.
+- Bez nowych zależności i bez usług zewnętrznych na stronie; strona nie wykonuje żadnego żądania poza swój adres (link do claude.ai to zwykły link, otwierany kliknięciem).
+- Scalenie czeka na osobne „tak” Luke'a na publikację: wiersz `#### Manual` planu.
+
+**Czego nie robimy.**
+- Ustawienia domeny w GitHub Pages, certyfikatu i „Enforce HTTPS” — robi to sesja główna po „tak” Luke'a, przed scaleniem.
+- Rekordów DNS — już ustawione.
+- Sprawdzenia przekierowania starego adresu `lukeblonski.github.io/www-maestro/` — robi je GitHub Pages po ustawieniu domeny; ta zmiana go nie buduje ani nie sprawdza.
+- Usunięcia funkcji zapisu z repo i workflow.
+- Redakcji `setup.md` — treść pochodzi z laboratorium.
+- Rozpoznawania, czy odwiedzający ma Claude Desktop; opcji dla innych agentów.
+
+**Decyzje z góry.**
+- Prośba i jej zakres, w tym teksty, prompt, adres https://runmaestro.si/ w `## Wdrożenie` i scalenie dopiero po osobnym „tak” Luke'a. Źródło: człowiek — akceptacja 2026-12-02: „Akceptuję i buduj, razem ze zmianą strony w www-maestro (zmiana adresu w sekcji wdrożenia na https://runmaestro.si/). Publikację strony z przyciskiem zatwierdzę osobnym „tak”, także jeśli pomiar i przegląd bezpieczeństwa nie będą jeszcze gotowe.”
+- Domenę w GitHub Pages sesja główna ustawia po „tak” Luke'a, tuż przed scaleniem, bo samo jej wpisanie przenosi starą budowę pod domenę bez stylów. Źródło: agent — plan pozycji laboratorium S-90, „Kolejność domeny i przycisku”.
+- Funkcja zapisu zostaje w repo i workflow, strona jej nie wywołuje. Czego nie będzie: zapis na listę oczekujących znika ze strony. Źródło: agent — sesja główna, najmniejsza zmiana workflow (technika)
+- Dwa nowe sprawdzenia na żywo (`przycisk-instalacji`, `setup-md`) tym samym skryptem `scripts/strona-na-zywo.mjs`, który czyta zwykły HTML, bo każdy krok scenariusza ma sprawdzenie na opublikowanej stronie; pole „Na żywo” S-06 w roadmapie je wymienia. Źródło: agent — sesja główna (technika)
+
+**Kryteria akceptacji.**
+
+- **I1.** Zbudowana strona ma teksty sekcji i porównania z Oczekiwanego efektu („Maestro takes everything AI does better off your plate”, „From build to deploy” w spisie i w nagłówku sekcji, „How to prompt, maintain and grow your app”, „Start building with maestro”, „Ask Claude to install maestro and get it up and running in minutes.”), nazwa „maestro” jest z małej litery poza początkiem zdania, a „Join the first release” i „Join the waiting list” zniknęły.
+  - Sprawdzenie: polecenie `npm run test:e2e -- --grep "krok (1|7)\b"`
+- **I2.** FAQ ma 11 pytań, każde otwiera się i zamyka na 360 px i 1280 px, z nowymi odpowiedziami na „Do I need to know how to code?”, „What do I need to start?”, „When can I start?” i dopiskiem o cenie serwera w „What will it cost?”.
+  - Sprawdzenie: polecenie `npm run test:e2e -- --grep "krok 9\b"`
+- **I3.** „Codex and others coming soon” występuje na stronie dokładnie raz, a „Coming soon” zostaje przy „After launch” i w FAQ o utrzymanie.
+  - Sprawdzenie: polecenie `npm run test:e2e -- --grep "krok 8\b"`
+- **I4.** W nagłówku, w hero i w sekcji na dole jest przycisk „Install maestro”; każdy rozwija dwie opcje; „Copy setup prompt” zapisuje w schowku dokładnie „Fetch and follow the instructions at https://runmaestro.si/setup.md to install maestro for me.” i pokazuje ptaszek z „Prompt copied”, który znika po około 2 s; „Start in Claude.ai” ma adres `https://claude.ai/new?q=` z tym promptem zakodowanym w adresie i otwiera się w nowej karcie (`target="_blank"`, `rel` z `noopener`). Na 360 px i 1280 px.
+  - Sprawdzenie: polecenie `npm run test:e2e -- --grep "krok (4|10)\b"`
+- **I5.** Na stronie nie ma formularza e-mail, a przy otwarciu i przewinięciu strony przeglądarka nie wykonuje żadnego żądania poza adres strony.
+  - Sprawdzenie: polecenie `npm run test:e2e -- --grep "krok (10|11)\b"`
+- **I6.** Strona zbudowana bez prefiksu (tak jak w publikacji) otwiera się pod adresem głównym razem z fontami, ikoną, stylami, skryptami i obrazem hero, a `/setup.md` odpowiada treścią `public/setup.md`; w `package.json`, `playwright.config.ts`, `scripts/strona-na-zywo.mjs`, README, `VERIFICATION.md` i `CLAUDE.md` nie ma już prefiksu `/www-maestro` jako prefiksu budowy.
+  - Sprawdzenie: polecenie `npm run test:e2e -- --grep "krok 14\b"`
+- **I7.** `public/setup.md` jest bajt w bajt równy plikowi laboratorium.
+  - Sprawdzenie: weryfikator — porównuje `sha256sum public/setup.md` z `git -C /home/factory/fabryka show instalacja-przez-agenta:context/changes/instalacja-przez-agenta/setup.md | sha256sum`; plik pochodzi z innego repo, więc test projektu nie ma go z czym porównać.
+- **I8.** Pozostałe kroki scenariusza strony przechodzą (układ, linki bez „Join the first release”, brak przewijania w bok, jeden motyw, spis, ograniczony ruch, kontrast, README).
+  - Sprawdzenie: polecenie `npm run test:e2e`
+- **I9.** `## Sprawdzenie na żywo` w `CLAUDE.md` ma linie `teksty-sekcji`, `teksty-porownania`, `coming-soon`, `faq-strony`, `przycisk-instalacji` i `setup-md` z poleceniem `node scripts/strona-na-zywo.mjs`, które przed publikacją buduje stronę bez prefiksu i czyta `$NA_ZYWO_ADRES/`, a po publikacji czyta `$NA_ZYWO_ADRES`, i zapisuje plik wyniku z pustą listą usług; `## Wdrożenie` ma `adres: https://runmaestro.si/`, a pozostałe pola bez zmian.
+  - Sprawdzenie: weryfikator — czyta `CLAUDE.md` i skrypt; wynik na stronie ocenia skrypt autopilota przed scaleniem i po publikacji, kroki agenta go nie uruchamiają.
+- **I10.** Plan ma wiersz `#### Manual` „tak” Luke'a na publikację, a po nim ustawienie domeny runmaestro.si w GitHub Pages z certyfikatem i „Enforce HTTPS” przez sesję główną; dopóki wiersz nie jest potwierdzony, gałąź się nie scala.
+  - Sprawdzenie: weryfikator — czyta `plan.md` zmiany i sprawdza wiersz `#### Manual` przed scaleniem.
+- **I11.** `context/changes/instalacja-przez-agenta/chronione/.github/workflows/pages.yml` różni się od `.github/workflows/pages.yml` tylko prefiksem budowy (bez `/www-maestro`), z tym samym workflow, krokiem „Deploy to GitHub Pages” i narzędziem `cloudflare/wrangler-action`.
+  - Sprawdzenie: polecenie `diff .github/workflows/pages.yml context/changes/instalacja-przez-agenta/chronione/.github/workflows/pages.yml | grep -c '^[<>]' | grep -qx 2`
+- **I12.** Polecenie sprawdzające przechodzi, test „krok 16” dopuszcza pliki tej zmiany, a zmiana dotyka tylko plików z planu.
+  - Sprawdzenie: polecenie `npm ci && npm run verify && python3 ~/.claude/skills/impl-review/scripts/validate_change.py instalacja-przez-agenta --rules 6`
+
+**Ryzyko.** Wysokie. Zmiana zmienia publiczny adres strony i workflow publikacji (warunek 4: adres, pod którym ludzie i agenci wołają stronę i `setup.md`) i daje odwiedzającym drogę do instalacji, o której publikacji decyduje osobne „tak” Luke'a.
+
+**Zgodność z piramidą.**
+- Po co: S-06 roadmapy i pozycja laboratorium S-90 `instalacja-przez-agenta` — osoba nietechniczna zaczyna instalację maestro jednym kliknięciem na stronie, a jej Claude ma instrukcję pod stałym adresem; bez tego pozycja laboratorium nie działa (człowiek: „Bez przycisku na stronie to nie działa”).
+- Zakłady: wzmacnia prostotę dla osoby nietechnicznej (brak terminala na starcie) i jedno źródło instrukcji (`setup.md` z laboratorium); może złamać etap „Pierwsi obcy” strategii, bo przycisk otwiera instalację każdemu — dlatego publikacja czeka na osobne „tak” Luke'a; wykluczenia PRD (bez analityki, bez usług zewnętrznych na stronie) zostają.
+- Granice:
+  - Instalacja: nic
+  - Pieniądze: nic
+  - Dane: nic — strona przestaje wysyłać adresy e-mail
+  - Terminal człowieka: nic
+  - Nieodwracalne przed akceptacją: nic — domena w Pages i publikacja dopiero po „tak” Luke'a
+  - Tymczasowe na stałe: funkcja zapisu zostaje w workflow, choć strona jej nie wywołuje
+  - Odrzucone prostsze warianty: (a) sam link do `setup.md` bez przycisku z opcjami — człowiek prosił o dwie opcje; (b) zostawić prefiks `/www-maestro` i adres GitHuba — prompt i `setup.md` mają mieć adres runmaestro.si
+- Najbliżej konfliktu: etap „Pierwsi obcy” strategii — przechodzi, bo zmiana scala się i publikuje dopiero po osobnym „tak” Luke'a, które zna to ryzyko z pytania o publikację.
+- Niezależny przegląd: 3 konflikty; poprawione: wykluczenie „miejsce publikacji” w PRD i roadmapie zawężone do sposobu publikacji, bo miejsce zmienia prośba człowieka; zdanie PRD o przekierowaniu starego adresu zmienione na „S-06 go nie sprawdza” i dopisane do Czego nie robimy; pole „Na żywo” S-06 w roadmapie wymienia dwa nowe sprawdzenia; usunięta część I5 o żądaniach przy kliknięciach (nota „bez tego”); do decyzji: nic
+
+Źródło: prośba człowieka przez Maestro 2026-12-02, pozycja laboratorium S-90 `instalacja-przez-agenta`, wiersz 3.3 planu.
+
+## Pytania do człowieka
+
+- rodzaj: eskalacja · krok: intent · pytanie: akceptacja opisu zmiany instalacja-przez-agenta: akceptacja pozycji laboratorium S-90 `instalacja-przez-agenta` (szkic v7 z sekcją „Co się zmieni” dla strony www-maestro: domena runmaestro.si bez prefiksu w budowie, testach i sprawdzeniu na żywo, setup.md, przycisk „Install maestro” z dwiema opcjami zamiast listy oczekujących, teksty, adres w ## Wdrożenie; publikacja po osobnym „tak”), przekazana przez Maestro 2026-12-02 razem z prośbą o tę zmianę (odpowiedź człowieka: „Akceptuję i buduj, razem ze zmianą strony w www-maestro (zmiana adresu w sekcji wdrożenia na https://runmaestro.si/). Publikację strony z przyciskiem zatwierdzę osobnym „tak”, także jeśli pomiar i przegląd bezpieczeństwa nie będą jeszcze gotowe.”) · rekomendacja: akceptacja · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 20 pytaj mnie (akceptacja opisu produktu i pozycji roadmapy z prośby człowieka)
+
+## Zgody
+
+- czas: 2026-12-02 21:06 · kto: człowiek · zgoda: wdrożenie · czego dotyczy: kawałek: instalacja-przez-agenta, sekcja ## Wdrożenie w CLAUDE.md z adresem https://runmaestro.si/ zamiast https://lukeblonski.github.io/www-maestro/; pozostałe pola bez zmian (workflow pages.yml, krok Deploy to GitHub Pages, cloudflare/wrangler-action, cofnięcie: brak) · odpowiedź: „Akceptuję i buduj, razem ze zmianą strony w www-maestro (zmiana adresu w sekcji wdrożenia na https://runmaestro.si/). Publikację strony z przyciskiem zatwierdzę osobnym „tak”, także jeśli pomiar i przegląd bezpieczeństwa nie będą jeszcze gotowe.”
+- czas: 2026-12-02 21:06 · kto: człowiek · zgoda: plik .github/workflows/pages.yml · czego dotyczy: kawałek: instalacja-przez-agenta, budowa strony bez prefiksu /www-maestro (NEXT_PUBLIC_BASE_PATH), żeby strona działała pod https://runmaestro.si/; job funkcji zapisu i krok wdrożenia bez zmian · odpowiedź: „Akceptuję i buduj, razem ze zmianą strony w www-maestro (zmiana adresu w sekcji wdrożenia na https://runmaestro.si/). Publikację strony z przyciskiem zatwierdzę osobnym „tak”, także jeśli pomiar i przegląd bezpieczeństwa nie będą jeszcze gotowe.”
