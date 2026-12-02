@@ -44,7 +44,7 @@ jobs:
       contents: read
       pages: read
     env:
-      NEXT_PUBLIC_BASE_PATH: /www-maestro
+      NEXT_PUBLIC_BASE_PATH: ""
       NEXT_TELEMETRY_DISABLED: 1
       NEXT_PUBLIC_WAITLIST_URL: ${{ needs.worker.outputs.url }}
     steps:
