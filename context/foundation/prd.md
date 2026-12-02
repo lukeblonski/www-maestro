@@ -1,9 +1,9 @@
 ---
 project: "Maestro — strona www"
-version: 4
+version: 5
 status: draft
 created: 2026-11-18
-updated: 2026-11-22
+updated: 2026-12-02
 context_type: brownfield
 product_type: web-app
 target_scale:
@@ -100,7 +100,7 @@ Strona ma ekrany oglądane w przeglądarce, więc każdy krok sprawdza test w pr
     Sprawdzenie: test w przeglądarce na ekranie telefonu i komputera włącza ustawienie ograniczonego ruchu, sprawdza wyliczony styl przewijania dokumentu i brak trwających animacji elementów po przewinięciu.
 13. Czy główne pary kolorów tekstu i tła mają kontrast co najmniej 4.5:1 w motywie jasnym i ciemnym?
     Sprawdzenie: test w przeglądarce na ekranie telefonu i komputera liczy kontrast z wyliczonych kolorów tekstu i tła nagłówków, akapitów, przycisków i komunikatów formularza w obu motywach.
-14. Czy strona zbudowana z prefiksem adresu `/www-maestro`, tak jak przy publikacji, otwiera się pod tym prefiksem razem z fontami, ikoną i stylami?
+14. Czy strona zbudowana tak jak przy publikacji (do S-05 z prefiksem adresu `/www-maestro`, od S-06 bez prefiksu, pod adresem głównym) otwiera się razem z fontami, ikoną i stylami?
     Sprawdzenie: test w przeglądarce na ekranie telefonu i komputera otwiera zbudowane pliki podane pod ścieżką `/www-maestro/` i sprawdza, że żadne żądanie fontu, ikony, stylu ani skryptu nie skończyło się błędem.
 15. Czy wszystkie testy strony uruchamiają się jednym poleceniem opisanym w README, a README opisuje też uruchomienie strony?
     Sprawdzenie: test bez przeglądarki uruchamia polecenie testów z README i sprawdza wynik zero, i sprawdza, że README zawiera polecenie uruchomienia strony i polecenie testów.
@@ -179,6 +179,20 @@ Prośba człowieka (2026-11-22), streszczenie: dopisać i poprawić zdania w sek
 
 **Scenariusz po S-05.** Krok 9 sprawdza 11 pytań FAQ i pogrubione zdanie w odpowiedzi o koszcie; kroki 1, 7 i 8 sprawdzają nowe teksty sekcji i porównania; krok 16 dopuszcza pliki tej zmiany. Pozostałe kroki bez zmian.
 
+### Zmiana po przejęciu: instalacja maestro przez agenta (S-06)
+
+Prośba człowieka (2026-12-02, pozycja laboratorium S-90 `instalacja-przez-agenta`), streszczenie: strona przestaje zbierać zapisy na listę oczekujących i zaczyna instalację maestro przez Claude użytkownika. Strona przechodzi pod własną domenę https://runmaestro.si/, pod adresem głównym, bez prefiksu `/www-maestro`; pod https://runmaestro.si/setup.md leży instrukcja dla agenta, dosłownie z pliku laboratorium. Akceptacja człowieka 2026-12-02: „Akceptuję i buduj, razem ze zmianą strony w www-maestro (zmiana adresu w sekcji wdrożenia na https://runmaestro.si/). Publikację strony z przyciskiem zatwierdzę osobnym „tak”, także jeśli pomiar i przegląd bezpieczeństwa nie będą jeszcze gotowe.”
+
+- [new] FR-025: W nagłówku, w hero i w sekcji na dole jest przycisk „Install maestro” zamiast „Join the first release”. Każdy rozwija dwie opcje: „Copy setup prompt” z opisem „Paste into Claude Desktop → Code tab” kopiuje do schowka prompt „Fetch and follow the instructions at https://runmaestro.si/setup.md to install maestro for me.” i pokazuje zielony ptaszek z „Prompt copied” przez 2 s, a potem wraca; „Start in Claude.ai” otwiera w nowej karcie https://claude.ai/new?q=<ten prompt zakodowany w adresie>. Priority: must-have
+- [new] FR-026: Pod `/setup.md` strona podaje plik instrukcji dla agenta, bajt w bajt równy plikowi `context/changes/instalacja-przez-agenta/setup.md` z gałęzi `instalacja-przez-agenta` laboratorium. Priority: must-have
+- [new] FR-027: Strona jest budowana i publikowana bez prefiksu adresu, pod https://runmaestro.si/; fonty, style, skrypty, obrazy i `setup.md` ładują się spod adresu głównego. Priority: must-have
+- [changed] FR-021: Formularza zapisu na listę oczekujących na stronie nie ma; sekcja na dole ma nagłówek „Start building with maestro”, akapit „Ask Claude to install maestro and get it up and running in minutes.” i przycisk „Install maestro”. Funkcja zapisu zostaje w repo i w workflow publikacji, ale strona jej nie wywołuje. Priority: must-have
+- [changed] FR-017: Nazwa produktu w tekście z małej litery („maestro”), z dużej tylko na początku zdania; „Maestro takes everything AI does better off your plate”; jedna nazwa rozdziału „From build to deploy” w spisie i w nagłówku sekcji; „How to prompt, maintain and grow your app”; „Codex and others coming soon” tylko raz na stronie. Kolejność i kotwice bez zmian. Priority: must-have
+- [changed] FR-018: Linki wewnętrzne bez „Join the first release”: „See how it’s different” → `#why`, „skip to content” → `#main`, logo i „Back to top” → `#top`, pozycje spisu → swoje sekcje; kotwice `#waitlist` i `#first-release` zostają na sekcji na dole. Priority: must-have
+- [changed] FR-009: FAQ ma 11 pytań jak w S-05, z nowymi odpowiedziami: „Do I need to know how to code?” → „No. Claude installs maestro for you and walks you through the few steps only you can do: paying for the server and signing in to your accounts.”; „What do I need to start?” → „A paid Claude plan and the Claude Desktop app. Claude gives you a link to pay for the server on Hostinger, then sets it up for you.”; „When can I start?” → „Now. Click Install maestro.”; „What will it cost?” dostaje dopisek, że cenę serwera teraz i po pierwszym okresie Claude pokazuje przed płatnością. Priority: must-have
+
+**Scenariusz po S-06.** Krok 1 sprawdza nowe teksty i brak formularza zapisu; krok 2 linki z FR-018; krok 4 przycisk „Install maestro” w nagłówku; krok 10 zamiast formularza sprawdza przycisk „Install maestro” z FR-025 (rozwinięcie, kopiowanie z ptaszkiem i „Prompt copied” przez 2 s, link do claude.ai w nowej karcie z promptem); krok 9 nowe odpowiedzi FAQ; krok 14 sprawdza stronę zbudowaną bez prefiksu i podaną pod adresem głównym, razem z `/setup.md` równym plikowi laboratorium (FR-026, FR-027); krok 16 dopuszcza pliki tej zmiany. Sprawdzenie każdego kroku: test w przeglądarce na ekranie telefonu i komputera, jak dotąd.
+
 ### Dokładane przez przejęcie
 
 - [new] FR-011: Właściciel (i Factory) uruchamia testy dzisiejszego zachowania strony jednym poleceniem. Priority: must-have
@@ -196,7 +210,7 @@ Prośba człowieka (2026-11-22), streszczenie: dopisać i poprawić zdania w sek
 
 **Zgodność wstecz (adresy i formaty):**
 
-- Adres publikacji i prefiks ścieżki `/www-maestro` zostają; od nich zależy adres strony.
+- Adres publikacji i prefiks ścieżki `/www-maestro` zostają; od nich zależy adres strony. Od S-06 strona jest pod https://runmaestro.si/, bez prefiksu (FR-027); stary adres GitHub Pages przekierowuje na domenę.
 - Kotwice sekcji (`#top`, `#main`, `#why`, `#how-it-works`, `#observer`, `#ownership`, `#first-release`, `#faq`, `#waitlist`) zostają, bo mogą być już udostępnione w linkach. Od S-04 `#why` to porównanie, `#how-it-works` blok pięciu sekcji, `#first-release` koniec strony z zapisem, a nowe kotwice `#control`, `#deploy` i `#after-launch` to sekcje „You decide”, „From build to deploy” i „After launch” (FR-018).
 - Klucz preferencji motywu `maestro-theme` w pamięci przeglądarki zostaje do S-04. Od S-04 strona ma tylko jasny motyw i klucza nie czyta, więc powracający odwiedzający z wybranym ciemnym motywem zobaczy jasny (FR-020).
 
@@ -241,5 +255,5 @@ Strona jest publiczna, bez logowania, kont i ról. Nie zbiera danych odwiedzają
 ## Open Questions
 
 1. **Czy plik konfiguracji hostingu innego narzędzia (opisany w Current System Overview) jest dziś używany jako drugie miejsce publikacji?** — z kodu nie da się tego ustalić; wpływa na to, czy przejęcie zostawia jedno czy dwa wdrożenia. Owner: właściciel. Block: no (przejęcie zostawia plik bez zmian).
-2. **Czy strona ma docelowo własną domenę zamiast dzisiejszego adresu publikacji?** — w repo brak pliku domeny; wpływa na opis adresu strony. Owner: właściciel. Block: no.
+2. ~~Czy strona ma docelowo własną domenę zamiast dzisiejszego adresu publikacji?~~ — rozstrzygnięte 2026-12-02: https://runmaestro.si/ (S-06).
 3. ~~Jaką zmianę strony człowiek chce zrobić „dzisiaj”?~~ — rozstrzygnięte 2026-11-18: prawdziwa lista oczekujących (S-02).

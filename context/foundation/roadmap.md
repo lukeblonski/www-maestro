@@ -3,8 +3,8 @@ project: "Maestro — strona www"
 version: 4
 status: draft
 created: 2026-11-18
-updated: 2026-11-24
-prd_version: 4
+updated: 2026-12-02
+prd_version: 5
 main_goal: quality
 top_blocker: none
 ---
@@ -34,6 +34,7 @@ Maestro ma jednostronicową, angielską stronę zapowiedzi, publikowaną automat
 | S-03 | naprawa-listy-oczekujacych | zapis na opublikowanej stronie naprawdę przechodzi: odwiedzający widzi potwierdzenie, właściciel dostaje e-mail, a adres jest w kontaktach Resend | S-02 | FR-014, FR-015, FR-016 | done |
 | S-04 | przebudowa-strony | odwiedzający w kilka minut rozumie wartość Maestro na lekkiej stronie według makiety przyjętej przez człowieka (hero „You bring the idea. Maestro builds it.”, pięć sekcji ze spisem po lewej, porównanie z kreatorami aplikacji z promptu, FAQ) i zapisuje się na listę na końcu strony | S-03 | FR-017, FR-018, FR-019, FR-020, FR-021, FR-022, FR-023, FR-024, FR-009, FR-014 | done |
 | S-05 | poprawki-tresci-strony | odwiedzający czyta poprawione zdania sekcji, porównania i FAQ (zabezpieczenia Maestro, sprawdzanie zmian, powiadomienia, 3 nowe pytania FAQ, „We don’t charge you anything for Maestro.”) | S-04 | FR-009, FR-017, FR-022, FR-023 | done |
+| S-06 | instalacja-przez-agenta | odwiedzający na https://runmaestro.si/ klika „Install maestro” i kopiuje prompt instalacji albo otwiera go w Claude.ai, a Claude czyta instrukcję z https://runmaestro.si/setup.md; strona bez prefiksu `/www-maestro`, bez formularza zapisu, z nowymi tekstami | S-05 | FR-009, FR-017, FR-018, FR-021, FR-025, FR-026, FR-027 | todo |
 
 ## Baseline
 
@@ -148,6 +149,22 @@ Brak. Narzędzie testów, ustawienia ekranów 360 px i 1280 px oraz podawanie zb
 - **Risk:** publiczne zdania o tym, co Maestro robi, i o cenie („We don’t charge you anything for Maestro.”); zdania o kreatorach aplikacji z promptu muszą być prawdziwe dla typowych produktów tej kategorii; scalenie na `main` od razu publikuje stronę.
 - **Status:** done
 
+### S-06: Instalacja maestro przez agenta: przycisk „Install maestro”, setup.md i domena runmaestro.si
+
+- **Outcome:** odwiedzający na https://runmaestro.si/ (strona pod adresem głównym domeny, bez prefiksu `/www-maestro`) klika „Install maestro” w nagłówku, na górze albo w sekcji na dole „Start building with maestro”; przycisk rozwija dwie opcje: „Copy setup prompt — Paste into Claude Desktop → Code tab” kopiuje prompt „Fetch and follow the instructions at https://runmaestro.si/setup.md to install maestro for me.” i pokazuje zielony ptaszek z „Prompt copied” przez 2 s, a „Start in Claude.ai” otwiera w nowej karcie https://claude.ai/new?q=<prompt>. Pod https://runmaestro.si/setup.md leży instrukcja dla agenta, dosłownie z pliku laboratorium. Formularz zapisu na listę i przyciski „Join the first release” znikają; teksty z prośby (maestro z małej litery, FAQ, „From build to deploy”, „Codex and others coming soon” raz).
+- **Change ID:** instalacja-przez-agenta
+- **Prośba człowieka:** strona pod https://runmaestro.si/ bez prefiksu /www-maestro (budowa, testy, sprawdzenie na żywo, zdanie PRD), public/setup.md dosłownie z pliku laboratorium (`git -C /home/factory/fabryka show instalacja-przez-agenta:context/changes/instalacja-przez-agenta/setup.md`), przycisk „Install maestro” z dwiema opcjami zamiast „Join the first release” i formularza e-mail, teksty z listy człowieka, adres https://runmaestro.si/ w ## Wdrożenie w CLAUDE.md, domena runmaestro.si w GitHub Pages z certyfikatem i „Enforce HTTPS”, scalenie i publikacja dopiero po osobnym „tak” Luke'a (pozycja laboratorium S-90 `instalacja-przez-agenta`, wiersz 3.3 jej planu). Akceptacja człowieka 2026-12-02: „Akceptuję i buduj, razem ze zmianą strony w www-maestro (zmiana adresu w sekcji wdrożenia na https://runmaestro.si/). Publikację strony z przyciskiem zatwierdzę osobnym „tak”, także jeśli pomiar i przegląd bezpieczeństwa nie będą jeszcze gotowe.”
+- **PRD refs:** FR-009, FR-017, FR-018, FR-021, FR-025, FR-026, FR-027 (PRD v5, „Zmiana po przejęciu: instalacja maestro przez agenta”)
+- **Zakres:** konfiguracja budowy bez prefiksu `/www-maestro` (workflow publikacji, `package.json`, `playwright.config.ts`, `scripts/strona-na-zywo.mjs`, README, `VERIFICATION.md`, `CLAUDE.md`); `public/setup.md`; przycisk „Install maestro” z dwiema opcjami w nagłówku, w hero i w sekcji na dole (`components/interactive.tsx`, `app/page.tsx`, `app/globals.css`); nowe teksty w `lib/content.ts`; usunięty formularz zapisu ze strony; testy kroków scenariusza zmienione na nowe zachowanie; adres w `## Wdrożenie` w `CLAUDE.md`. Funkcja zapisu (`worker/`) zostaje w repo i w workflow bez zmian, strona jej już nie wywołuje.
+- **Prerequisites:** S-05
+- **Parallel with:** —
+- **Blockers:** —
+- **Unknowns:** czy `https://claude.ai/new?q=` wypełnia prompt w przeglądarce (sprawdzi przebieg na żywo pozycji laboratorium S-90)
+- **Potrzebuje:** nic
+- **Na żywo:** teksty-sekcji, teksty-porownania, coming-soon, faq-strony (czytają tylko stronę, teksty zmienione na nowe)
+- **Risk:** przycisk otwiera instalację obcym przed etapem „Pierwsi obcy” strategii; do wdrożenia stara wersja strony pod domeną wyświetla się bez stylów; scalenie na `main` od razu publikuje stronę, więc scalenie czeka na osobne „tak” Luke'a.
+- **Status:** todo
+
 ## Backlog Handoff
 
 | Roadmap ID | Change ID               | Suggested issue title                                                        | Ready for `/10x-plan` | Notes |
@@ -157,11 +174,12 @@ Brak. Narzędzie testów, ustawienia ekranów 360 px i 1280 px oraz podawanie zb
 | S-03       | naprawa-listy-oczekujacych | Naprawa listy oczekujących: przyczyna 502 z odpowiedzi Resend, poprawka, prawdziwy zapis | yes | Intencja przez `/intent` z człowiekiem |
 | S-04       | przebudowa-strony       | Przebudowa treści i układu strony według makiety przyjętej przez człowieka | yes (intencja i makieta zaakceptowane) | Budowa dopiero na słowo człowieka „buduj” |
 | S-05       | poprawki-tresci-strony  | Poprawki treści strony: zabezpieczenia, sprawdzanie zmian, porównanie i 3 nowe pytania FAQ | no (intencja do akceptacji) | Budowa dopiero na słowo człowieka „buduj” |
+| S-06       | instalacja-przez-agenta | Przycisk „Install maestro”, setup.md i strona pod runmaestro.si | yes (akceptacja 2026-12-02) | Scalenie dopiero po osobnym „tak” Luke'a |
 
 ## Open Roadmap Questions
 
 1. **Czy plik konfiguracji hostingu innego narzędzia (`.openai/hosting.json`) jest dziś używany jako drugie miejsce publikacji?** — Owner: właściciel. Block: no (przejęcie zostawia plik bez zmian).
-2. **Czy strona ma docelowo własną domenę zamiast dzisiejszego adresu publikacji?** — Owner: właściciel. Block: no.
+2. ~~Czy strona ma docelowo własną domenę zamiast dzisiejszego adresu publikacji?~~ — rozstrzygnięte 2026-12-02: https://runmaestro.si/ (S-06).
 3. ~~Jaką zmianę strony człowiek chce zrobić „dzisiaj”?~~ — rozstrzygnięte 2026-11-18: S-02 lista-oczekujacych.
 
 ## Parked
