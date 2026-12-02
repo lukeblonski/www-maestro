@@ -1,7 +1,7 @@
 ---
 change_id: przejscie-20261202-2231
 title: Przejście na produkcję
-status: implemented
+status: impl_reviewed
 created: 2026-12-02
 updated: 2026-12-02
 archived_at: null
@@ -88,3 +88,11 @@ archived_at: null
 - F3 — `po-publikacji` bez czekania trafi na starą stronę bez `/setup.md` i zatrzyma wdrożenie (WARNING, Decyzje planu / Phase 1 — Changes Required 1): AUTO-FIX (normalne używanie): Przy „Wdrażamy” (krok 1 scenariusza) autopilot uruchamia sprawdzenie zaraz po publikacji, a produkcja z opóźnieniem GitHub Pages daje 404 dla `/setup.md`, więc sprawdzenie bez czekania da „nie przeszło” i zatrzyma wdrożenie z wersją już na produkcji; czekanie jak w `strona-na-zywo.mjs` z natychmiastowym „nie przeszło” przy sekrecie albo pliku prywatnym z 200 mieści się w intencji i nie osłabia sprawdzenia. · commit 4f8febb
 - F4 — Dopisanie dwóch linii do `## Wdrożenie` w trakcie przebiegu zatrzyma `przygotowanie-wdrozenia` (WARNING, Phase 2 — Manual Verification 2.5): AUTO-FIX (normalne używanie): Wiersz ręczny 2.5 jest zwykłą ścieżką planu, a dopisanie linii do `## Wdrożenie` po starcie autopilota zatrzyma `przygotowanie-wdrozenia` o zgodę; poprawka tylko opisuje w planie to oczekiwane zatrzymanie i drogę dalej (zgoda człowieka i `--przyjmij`), bez zmiany sekcji ani kryteriów. · commit 4f8febb
 - F5 — Decyzja z góry „każde sprawdzenie ze scenariusza dostaje polecenie” a brak poleceń dla kroków 2 i 3 (OBSERVATION, Decyzje planu): AUTO-SKIP (styl): Uwaga dotyczy tylko opisu: bramka działa, bo kroki 2 i 3 dostają „nie dotyczy” mechanizmem `no_data`, a brak zdania łączącego to z decyzją z góry nie jest błędem ani złamanym kryterium.
+
+### reviews/impl-review.md
+
+- F1 — `## Wdrożenie` nie ma jeszcze pól `- przeniesienie:` i `- porównanie:` (OBSERVATION, CLAUDE.md `## Wdrożenie`): AUTO-SKIP (styl): Uwaga nie wskazuje błędu w kodzie, tylko stan czekającego wiersza ręcznego 2.5: plan daje dopisanie `- przeniesienie: brak` i `- porównanie: brak` sesji głównej za zgodą człowieka, a krok agenta nie zmienia `## Wdrożenie`, więc krok poprawek nie ma tu nic do zrobienia.
+- F2 — `przejscie-odlozone` nie widzi przyjęcia wpisu przez właściciela (OBSERVATION, scripts/przejscie-na-zywo.mjs:289-312): AUTO-SKIP (przypadek szczególny): Rejestr nie ma dziś żadnej linii `- Termin:`, więc przyjęty przez właściciela wpis „przed produkcją” to przypadek wymyślony; plan świadomie trzyma przyjęcie w stanie autopilota (`--przyjmij`), a bramka i tak pokazuje te wpisy przy zatrzymaniu.
+- F3 — Opublikowana funkcja zapisu poza sprawdzeniem `przejscie-bezpieczenstwo`, a CI dalej podaje jej klucz Resend i adres właściciela (OBSERVATION, .github/workflows/pages.yml:15-38): AUTO-SKIP (przypadek szczególny): Funkcja zapisu z jobem `worker` i sekretami w CI jest na produkcji już w c01146a, a przejście zmienia w `pages.yml` tylko `NEXT_PUBLIC_BASE_PATH`, więc zmiana nie daje obcemu nic więcej; funkcja nie zwraca klucza ani danych (tylko `{ ok }`) i ma limity, a nadużycie wymaga celowo podrobionego `Origin` spoza przeglądarki, czego nie obejmuje model zagrożenia (`change.md` nie ma „Chroni przed”, więc przyjęte jest „przypadkowy błąd agenta, nie celowe obejście”); sprawa jest już opisana w D-025 jako decyzja planu `rozstrzygnął: agent`.
+- F4 — Pozostałości usuniętego formularza w zakresie przejścia (OBSERVATION, app/globals.css:117-123): AUTO-SKIP (styl): Martwe style `.join`, `.field-row*` i `.form-trap` oraz wzmianki w `DESIGN.md`, `.impeccable/design.json`, `README.md` i rejestrze to pozostałości sprzed przejścia, a nie kod dodany przez zmianę; nie wpływają na budowę, testy ani bezpieczeństwo, a „Czego nie robimy” ogranicza przejście do sprawdzenia i poprawek tego, co idzie na produkcję.
+- F5 — Postać `%xx` adresu właściciela nie trafi, gdy kod znaku ma literę szesnastkową (OBSERVATION, scripts/przejscie-na-zywo.mjs:119-120): AUTO-FIX (bezpieczeństwo A): Zabezpieczyłem wykrywanie adresu właściciela w postaci `%xx` w sprawdzeniu `przejscie-bezpieczenstwo`, stosując małe litery w zakodowanej postaci (`encodeURIComponent(male).toLowerCase()`), bo tekst odpowiedzi jest już porównywany małymi literami. · commit fdcbeb5
