@@ -44,7 +44,7 @@
 
 ### Spójność dokumentów
 
-- `context/foundation/prd.md`, `test-plan.md`, `stack-assessment.md` opisują jeszcze `/www-maestro/`, formularz i `lib/waitlist.ts` (impl-review instalacja-przez-agenta). `CLAUDE.md` `## Verify` „Last passing run (2026-11-19)” jest sprzed zakresu.
+- `context/foundation/prd.md`, `test-plan.md`, `stack-assessment.md` opisują jeszcze `/www-maestro/`, formularz i `lib/waitlist.ts` (impl-review instalacja-przez-agenta). `CLAUDE.md` `## Verify` „Last passing run (2026-11-19)” jest sprzed zakresu; `npm ci && npm run verify` na `97e725e` (c410673 + to badanie) przechodzi: 21 testów `repo`, gitleaks „no leaks found”.
 
 ## Code References
 
@@ -77,5 +77,4 @@
 
 ## Open Questions
 
-- Czy `npm run verify` przechodzi na c410673 — tego badanie nie uruchamiało; „Last passing run” w `CLAUDE.md` jest z 2026-11-19.
 - Którą z odłożonych spraw (D-001, D-004, D-014) `security_gate` z `production=True` uzna za otwartą sprawę bezpieczeństwa — rozstrzyga dopiero przebieg bramki.
