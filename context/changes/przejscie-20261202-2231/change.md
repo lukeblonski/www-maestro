@@ -78,6 +78,7 @@ archived_at: null
 ## Zatrzymania autopilota
 
 - czas: 2026-12-02 22:40 · krok: plan · powód: odmowa uprawnień: Bash: sed -n 5860-5900p scripts/autopilot.py; echo ----; sed -n 6330-6420p scripts/autopilot.py · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
+- czas: 2026-12-02 23:07 · krok: archiwum · powód: zmiana nie jest gotowa do archiwum (validate_change.py --rules 1,2,3,4,6,7, kod 1): / R7: context/changes/przejscie-20261202-2231/plan.md:193: Manual step 2.5 is not done / 1 problem(s) / popraw to, co wymieniają linie R<n> (np. odhacz wiersz #### Manual z SHA sprawdzonego commita i dopisz jego wpi… · zrobiono: — · skutek: —
 
 ## Decyzje triage
 
