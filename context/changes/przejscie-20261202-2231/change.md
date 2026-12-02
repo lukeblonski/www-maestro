@@ -1,0 +1,70 @@
+---
+change_id: przejscie-20261202-2231
+title: Przejście na produkcję
+status: new
+created: 2026-12-02
+updated: 2026-12-02
+archived_at: null
+---
+
+## Notes
+
+**Problem.** Wersja próbna ma to, czego nie ma na produkcji (różnica c01146a..c410673 od wersji na produkcji), a ocena ryzyka przejścia dała: **Ryzyko.** Wysokie. Zmiana zmienia publiczne API (warunek 4): `pages.yml` publikuje stronę bez prefiksu `/www-maestro`, czyli pod nowym adresem, a nowy plik `public/setup.md` to instrukcja, którą pod `https://runmaestro.si/setup.md` pobiera i wykonuje Claude odwiedzających, wołany promptem z przycisku „Install maestro”.. Zanim to pójdzie na produkcję, przechodzi pełną drogą.
+
+| Problem | Przyczyna | Dowód | Czym załatwiona |
+|---|---|---|---|
+| Wersja próbna ma to, czego nie ma na produkcji | Zakres przejścia nie przeszedł pełnej drogi przed produkcją | różnica c01146a..c410673 od wersji na produkcji | krok 1, krok 2, krok 3, krok 4, P5 |
+
+**Oczekiwany efekt.** Wszystko, czego nie ma na produkcji, przeszło pełną drogę (badanie, przegląd planu, przegląd kodu), a context/changes/przejscie-20261202-2231/przejscie.md ma cztery części (`## Bezpieczeństwo`, `## Dane`, `## Kopia i powrót`, `## Odłożone sprawy`), każdą z linią `- wynik: przeszło` i dowodem.
+
+**Scenariusz człowieka.**
+1. Właściciel mówi „Wdrażamy”, a aplikacja nie pokazuje danych właściciela ani sekretów nikomu bez logowania i bez uprawnień.
+   - Sprawdzenie: przejscie-bezpieczenstwo · stan końcowy: zapytanie bez logowania i bez uprawnień o chronione dane dostaje odmowę, a żadna odpowiedź nie ma sekretu · sprzątanie: brak, sprawdzenie tylko czyta
+2. Na produkcji przeniesienie układu danych przechodzi na danych testowych wersji próbnej bez straty (te same liczby wierszy i sumy kontrolne przed i po), a dane testowe wersji próbnej nie trafiają na produkcję.
+   - Sprawdzenie: przejscie-dane · stan końcowy: przeniesienie układu danych przechodzi na danych testowych wersji próbnej bez straty (te same liczby wierszy i sumy kontrolne przed i po), a dane testowe wersji próbnej nie trafiają na produkcję · sprzątanie: przywraca dane testowe wersji próbnej sprzed próby
+3. Jest kopia danych sprzed wdrożenia i droga powrotu do poprzedniej wersji z tymi danymi.
+   - Sprawdzenie: przejscie-kopia · stan końcowy: na danych testowych wersji próbnej kopia tym samym sposobem co pole `kopia:` w ## Wdrożenie powstaje po stronie, na której działa aplikacja, a sposób z pola `przywrócenie:` ją odtwarza · sprzątanie: usuwa tę kopię testową
+4. Odłożone sprawy „przed produkcją” są zamknięte albo przyjęte przez właściciela.
+   - Sprawdzenie: przejscie-odlozone · stan końcowy: rejestr ograniczeń nie ma obowiązującego wpisu z `- Termin: przed produkcją` bez decyzji właściciela · sprzątanie: brak, sprawdzenie tylko czyta
+
+**Kogo dotyczy.** właściciela aplikacji i każdego, kto zobaczy ją na produkcji.
+
+**Ograniczenia.** Dane klientów nie wchodzą do kontekstu modelu: porównanie danych wypisuje tylko liczby wierszy i sumy kontrolne. Polecenia z ## Wdrożenie uruchamia tylko autopilot. Audyt zależności Pythona (także sprawa „audyt zależności nie był uruchomiony”) robi pip-audit Factory: `python3 <factory>/scripts/pip_audit.py -r <plik requirements> --format json`, instalowany przez Factory bez roota poza projektem, tylko po zgodzie właściciela na wysyłkę nazw i wersji pakietów do bazy luk; kod 3 (nie da się go zainstalować) to pytanie do właściciela jego językiem, z jedną rekomendacją. Żadnej kopii prawdziwych danych na serwerze Factory ani w folderze projektu: kopia powstaje po stronie produkcji, z ograniczonym dostępem.
+
+**Czego nie robimy.** Nowych funkcji aplikacji: zmiana przejścia tylko sprawdza i poprawia to, co idzie na produkcję.
+
+**Decyzje z góry.** Zakres przejścia to linia niżej; przegląd kodu obejmuje cały ten zakres, a nie tylko commity tej zmiany. Próbę przeniesienia układu danych zmiana robi na danych testowych wersji próbnej, nigdy na prawdziwych danych; prawdziwe przeniesienie uruchamia autopilot przy „Wdrażamy” poleceniem z pola `- przeniesienie:` w ## Wdrożenie, a z produkcji wychodzą tylko liczby wierszy i sumy kontrolne z polecenia z pola `- porównanie:` przed przeniesieniem i po nim. Każda z czterech części przejscie.md kończy się linią `- wynik: przeszło` albo `- wynik: nie przeszło` z dowodem; część bez wyniku zatrzyma publikację. Każde sprawdzenie ze scenariusza dostaje polecenie w ## Sprawdzenie na żywo w CLAUDE.md (źródło: autopilot).
+
+**Przejście.** c01146a07c6275ee6d1c71ef256a50f992868175..c41067398c12b6b23fd7699102bec9c3d0fffb5e
+
+**Kryteria akceptacji.**
+
+- **P1.** Bezpieczeństwo logowania, uprawnień i sekretów całego zakresu przejścia jest sprawdzone, nie ma otwartej sprawy bezpieczeństwa, a `## Bezpieczeństwo` w przejscie.md ma `- wynik: przeszło`.
+  - Sprawdzenie: weryfikator — przegląd kodu z pełnym sprawdzeniem bezpieczeństwa zakresu i część `## Bezpieczeństwo`
+- **P2.** Przeniesienie układu danych przechodzi na danych testowych wersji próbnej bez straty (te same liczby wierszy i sumy kontrolne przed i po), a dane testowe wersji próbnej nie trafiają na produkcję; ## Wdrożenie w CLAUDE.md ma pola `- przeniesienie:` i `- porównanie:` (polecenie albo `brak`, gdy układ danych się nie zmienia), a porównanie wypisuje tylko linie `<nazwa> <liczba wierszy> <suma kontrolna>`; `## Dane` w przejscie.md ma `- wynik: przeszło` z liczbami wierszy i sumami kontrolnymi albo z tym, że produkcja startuje bez danych.
+  - Sprawdzenie: weryfikator — część `## Dane` z wynikiem porównania bez treści wierszy
+- **P3.** ## Wdrożenie w CLAUDE.md ma pola `- kopia:` i `- przywrócenie:` (polecenie, które robi i odtwarza kopię po stronie produkcji z ograniczonym dostępem, poza serwerem Factory i folderem projektu, albo `brak` bez danych), a `## Kopia i powrót` w przejscie.md ma `- wynik: przeszło` z drogą powrotu do poprzedniej wersji z tymi danymi.
+  - Sprawdzenie: weryfikator — pola kopii i przywrócenia w ## Wdrożenie i część `## Kopia i powrót`
+- **P4.** Odłożone sprawy „przed produkcją” z context/foundation/limitations.md są zamknięte albo czekają na decyzję właściciela, a `## Odłożone sprawy` w przejscie.md ma `- wynik: przeszło`.
+  - Sprawdzenie: weryfikator — część `## Odłożone sprawy` i wpisy rejestru z `- Termin: przed produkcją`
+- **P5.** Każda uwaga przeglądu planu i kodu, która blokuje produkcję, jest poprawiona w tej zmianie.
+  - Sprawdzenie: weryfikator — raporty przeglądów w reviews/ i ich decyzje
+
+**Ryzyko.** Wysokie. Zmiana zmienia publiczne API (warunek 4): `pages.yml` publikuje stronę bez prefiksu `/www-maestro`, czyli pod nowym adresem, a nowy plik `public/setup.md` to instrukcja, którą pod `https://runmaestro.si/setup.md` pobiera i wykonuje Claude odwiedzających, wołany promptem z przycisku „Install maestro”.
+
+**Zgodność z piramidą.**
+- Po co: przejście wersji próbnej na produkcję z pełną drogą (`context/foundation/prd.md`).
+- Zakłady: wzmacnia bezpieczeństwo i dane właściciela; nic nie łamie.
+- Granice:
+  - Instalacja: nic
+  - Pieniądze: płatny hosting i konto w usłudze tylko po pytaniu z bramek
+  - Dane: kopia po stronie produkcji przed wdrożeniem, porównanie bez treści wierszy
+  - Terminal człowieka: logowania narzędzi wdrożenia z pytania o dostępy
+  - Nieodwracalne przed akceptacją: nic, publikacja dopiero po czterech wynikach
+  - Tymczasowe na stałe: nic
+  - Odrzucone prostsze warianty: (a) publikacja bez pełnej drogi — ryzyko wysokie idzie do ludzi; (b) osobna zmiana na każdy wynik — cztery wyniki dotyczą tego samego zakresu
+- Najbliżej konfliktu: brak, zmiana nie dodaje funkcji.
+
+## Interwencje
+
+## Wymaga Twojej decyzji
