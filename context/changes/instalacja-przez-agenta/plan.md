@@ -276,10 +276,10 @@ Sześć sprawdzeń na żywo bez prefiksu, opisy w `CLAUDE.md`, README i `VERIFIC
 
 #### Automated
 
-- [x] 1.1 Krok 14 przechodzi na obu ekranach
-- [x] 1.2 Plik instrukcji równy plikowi laboratorium
-- [x] 1.3 Kopia workflow różni się jedną linią prefiksu
-- [x] 1.4 Polecenie sprawdzające przechodzi
+- [x] 1.1 Krok 14 przechodzi na obu ekranach — 401599e
+- [x] 1.2 Plik instrukcji równy plikowi laboratorium — 401599e
+- [x] 1.3 Kopia workflow różni się jedną linią prefiksu — 401599e
+- [x] 1.4 Polecenie sprawdzające przechodzi — 401599e
 
 ### Phase 2: Przycisk „Install maestro” zamiast formularza
 
