@@ -12,7 +12,30 @@ const SCIEZKI_ZASOBOW: Record<(typeof TYPY_ZASOBOW)[number], RegExp> = {
   script: /^\/_next\/static\/[^?]+\.js$/,
   image: /^\/_next\/static\/media\/hero-lines\.[^/]+\.webp$/,
 };
-const SETUP_MD = resolve(__dirname, "..", "..", "public", "setup.md");
+const KORZEN = resolve(__dirname, "..", "..");
+const SETUP_MD = resolve(KORZEN, "public", "setup.md");
+// Pliki projektu, które opisują albo wykonują budowę i testy strony (I6): żaden nie używa już
+// /www-maestro jako prefiksu budowy. Ścieżki sekretów z „## Dostępy” (.secrets/www-maestro/) to nie prefiks.
+const PLIKI_PROJEKTU = [
+  "package.json",
+  "playwright.config.ts",
+  "scripts/strona-na-zywo.mjs",
+  "README.md",
+  "VERIFICATION.md",
+  "CLAUDE.md",
+];
+const PREFIKS_BUDOWY: { opis: string; wzor: RegExp }[] = [
+  { opis: "NEXT_PUBLIC_BASE_PATH z /www-maestro", wzor: /NEXT_PUBLIC_BASE_PATH[^\n]{0,40}?\/www-maestro/ },
+  {
+    opis: "stała prefiksu „/www-maestro”",
+    wzor: /\b(?:PREFIKS|PREFIX|BASE_PATH|basePath)\s*[=:]\s*["'`]\/www-maestro/,
+  },
+  { opis: "adres strony z /www-maestro/", wzor: /(?<!\.secrets)\/www-maestro\// },
+  {
+    opis: "adres strony z /www-maestro",
+    wzor: /(?:\$NA_ZYWO_ADRES|\$\{[^}]*\}|127\.0\.0\.1(?::\d+)?|localhost(?::\d+)?|github\.io)\/www-maestro/,
+  },
+];
 
 test("krok 14 — strona, zasoby i /setup.md pod adresem głównym", async ({ page }) => {
   const { odpowiedz, zapis } = await otworzStrone(page);
@@ -54,4 +77,16 @@ test("krok 14 — strona, zasoby i /setup.md pod adresem głównym", async ({ pa
   const setup = await page.request.get("/setup.md");
   expect(setup.status(), "status /setup.md").toBe(200);
   expect((await setup.body()).equals(readFileSync(SETUP_MD)), "/setup.md równy public/setup.md").toBe(true);
+
+  const prefiksy: string[] = [];
+  for (const plik of PLIKI_PROJEKTU) {
+    readFileSync(resolve(KORZEN, plik), "utf8")
+      .split("\n")
+      .forEach((linia, i) => {
+        for (const { opis, wzor } of PREFIKS_BUDOWY) {
+          if (wzor.test(linia)) prefiksy.push(`${plik}:${i + 1}: ${opis}`);
+        }
+      });
+  }
+  expect(prefiksy, "pliki projektu z /www-maestro jako prefiksem budowy").toEqual([]);
 });
