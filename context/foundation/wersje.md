@@ -12,6 +12,7 @@ Plik pisze tylko autopilot (scripts/autopilot.py) przy każdym scaleniu do wersj
 ## Czeka w próbnej
 
 - instalacja-przez-agenta · Strona pod runmaestro.si z przyciskiem Install maestro i setup.md · commit 2d5158046957ab326cbfda9838e75a7639949d95
+- przejscie-20261202-2231 · Przejście na produkcję · commit 4ec0759074b8c69626f7f4d788e844cb5c78b059
 
 ## Poprawka czeka na wdrożenie
 
