@@ -8,6 +8,7 @@
 - czas: 2026-11-18 09:48 · kto: człowiek · zgoda: dane Resend (USA) · czego dotyczy: kawałek: lista-oczekujacych, adresy e-mail odwiedzających na liście kontaktów Resend, dane w USA; funkcja Cloudflare Workers na serwerach na całym świecie · odpowiedź: „Na reszte sie zgadzam. Kontynuj”
 - czas: 2026-11-18 09:48 · kto: człowiek · zgoda: upublicznienie · czego dotyczy: kawałek: lista-oczekujacych, publiczny adres funkcji <nazwa>.<subdomena>.workers.dev przyjmujący zapisy tylko ze strony · odpowiedź: „Na reszte sie zgadzam. Kontynuj”
 - czas: 2026-11-18 09:48 · kto: człowiek · zgoda: sekrety · czego dotyczy: kawałek: lista-oczekujacych, autopilot przekazuje klucz Resend do sekretów funkcji Cloudflare poleceniem z ## Wdrożenie; wartość nie przechodzi przez rozmowę · odpowiedź: „Na reszte sie zgadzam. Kontynuj”
+- czas: 2026-12-02 22:30 · kto: człowiek · zgoda: wdrożenie · czego dotyczy: kawałek: wszystkie, pola „- kopia: brak” i „- przywrócenie: brak” w ## Wdrożenie w CLAUDE.md, bo strona nie ma danych produkcji (adresy dawnej listy oczekujących leżą w Resend i publikacja ich nie dotyka); pytanie przed przejściem na produkcję zmiany instalacja-przez-agenta, granica 12 pytaj mnie · odpowiedź: „Tak, kopia: brak i przywrócenie: brak, strona nie ma danych.”
 
 ## Opis właściciela
 
