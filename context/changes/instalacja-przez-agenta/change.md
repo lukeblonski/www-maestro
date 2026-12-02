@@ -1,7 +1,7 @@
 ---
 change_id: instalacja-przez-agenta
 title: Strona pod runmaestro.si z przyciskiem Install maestro i setup.md
-status: planned
+status: implemented
 created: 2026-12-02
 updated: 2026-12-02
 archived_at: null
