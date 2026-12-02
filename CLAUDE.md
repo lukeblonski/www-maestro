@@ -70,4 +70,6 @@ Pisze sesja główna przed autopilotem, razem ze zgodą człowieka w ## Zgody zm
 - cofnięcie: brak
 - kopia: brak
 - przywrócenie: brak
+- przeniesienie: brak
+- porównanie: brak
 - adres: https://runmaestro.si/
