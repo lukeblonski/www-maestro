@@ -8,7 +8,8 @@ import { dokladnie, otworzStrone, poHydracji } from "./pomoc";
 // Nazwy cudzych produktów, których porównanie nie wymienia (P7).
 const CUDZE_PRODUKTY = /\b(Lovable|Bolt|Replit|Cursor|Warp|HumanLayer|Devin)\b/;
 
-// Wiersze porównania z „Oczekiwanego efektu” zmiany poprawki-tresci-strony, wpisane dosłownie (P1).
+// Wiersze porównania z „Oczekiwanego efektu” zmian poprawki-tresci-strony i instalacja-przez-agenta,
+// wpisane dosłownie (P1).
 const WIERSZE_POROWNANIA = [
   {
     etykieta: "Made for",
@@ -17,7 +18,7 @@ const WIERSZE_POROWNANIA = [
   },
   {
     etykieta: "What you need to know",
-    kreatory: "How to prompt, maintain and grow",
+    kreatory: "How to prompt, maintain and grow your app",
     maestro: "The thing you want to build. Maestro helps you with the rest",
   },
   {
@@ -43,30 +44,38 @@ const WIERSZE_POROWNANIA = [
   },
 ];
 
-// Pytania FAQ w kolejności z „Oczekiwanego efektu” zmiany poprawki-tresci-strony (P2).
+// Pytania FAQ w kolejności z „Oczekiwanego efektu” zmiany poprawki-tresci-strony (P2),
+// z nazwą „maestro” z małej (zmiana instalacja-przez-agenta).
 const PYTANIA_FAQ = [
   "Do I need to know how to code?",
   "What do I need to start?",
   "What will it cost?",
   "When can I start?",
-  "Does Maestro do anything without asking me?",
+  "Does maestro do anything without asking me?",
   "Where are my data, code and project history?",
-  "Can Maestro work on a product I already have?",
+  "Can maestro work on a product I already have?",
   "What’s under the hood?",
-  "What happens if I stop using Maestro?",
+  "What happens if I stop using maestro?",
   "Will it tell me whether my idea is worth building?",
   "Does the first release maintain my application automatically?",
 ];
 const LICZBA_PYTAN_FAQ = 11;
+// Odpowiedzi wpisane dosłownie; trzy pierwsze z „Oczekiwanego efektu” zmiany instalacja-przez-agenta.
 const NOWE_ODPOWIEDZI: Record<string, string> = {
+  "Do I need to know how to code?":
+    "No. Claude installs maestro for you and walks you through the few steps only you can do: paying for the server and signing in to your accounts.",
   "What do I need to start?":
-    "The Claude app, an active Claude subscription and a server. The installer guides you through setting up the server.",
-  "Can Maestro work on a product I already have?":
+    "A paid Claude plan and the Claude Desktop app. Claude gives you a link to pay for the server on Hostinger, then sets it up for you.",
+  "When can I start?": "Now. Click Install maestro.",
+  "Can maestro work on a product I already have?":
     "Yes. Maestro can take over an existing project: it learns how your product works, protects what already works with checks, and then keeps building with you.",
   "What’s under the hood?":
     "Maestro is the official Claude Code running on your own server. Behind it, a set of steps turns what you agree on into a written plan, builds it with AI agents, reviews and tests every change, and deploys it. Maestro is the one you talk to: it keeps your project’s memory, asks you only what needs your decision, and explains everything in plain language.",
 };
-const ZDANIE_O_KOSZCIE = "We don’t charge you anything for Maestro.";
+// Odpowiedź o koszcie z dopiskiem o cenie serwera (instalacja-przez-agenta) i pogrubionym zdaniem na końcu.
+const ODPOWIEDZ_O_KOSZCIE =
+  "You pay for your own server and Claude subscription directly with their providers. Your application may need additional paid services, which require your approval and an agreed limit. Your Claude plan’s usage limits apply. Before you pay for the server, Claude shows you its price now and after the first billing period. We don’t charge you anything for maestro.";
+const ZDANIE_O_KOSZCIE = "We don’t charge you anything for maestro.";
 
 // Prompt i adres linku „Start in Claude.ai” z kroku 10 w change.md, wpisane dosłownie.
 const PROMPT_INSTALACJI =
@@ -133,9 +142,9 @@ test("krok 7 — porównanie z kreatorami aplikacji z promptu bez cudzych nazw",
   const tabela = porownanie.getByRole("table", { name: c.comparison.ariaLabel });
   await expect(tabela.getByRole("columnheader", { includeHidden: true }).filter({ hasText: /\S/ })).toHaveText([
     "Prompt-to-app builders",
-    "Maestro",
+    "maestro",
   ]);
-  await expect(porownanie.locator("p.mono"), "etykieta porównania").toHaveText(dokladnie("Why Maestro"));
+  await expect(porownanie.locator("p.mono"), "etykieta porównania").toHaveText(dokladnie("Why maestro"));
   await expect(tabela.getByRole("rowheader"), "6 wierszy w kolejności").toHaveText(
     WIERSZE_POROWNANIA.map((w) => w.etykieta),
   );
@@ -187,7 +196,10 @@ test("krok 8 — „Coming soon” przy opiece po starcie i innych agentach", as
   await expect(page.locator("#after-launch").getByText(dokladnie("Coming soon"))).toBeVisible();
   const wlasnosc = page.locator("#ownership");
   await expect(wlasnosc.getByText(dokladnie("Codex and others coming soon"))).toBeVisible();
-  await expect(wlasnosc.getByText(dokladnie("Codex and OpenCode coming soon"))).toBeVisible();
+  // Zapowiedź innych agentów na stronie dokładnie raz, bez „Codex and OpenCode coming soon”
+  // (getByText pomija skrypty, w tym dane Reacta w <script>).
+  await expect(page.getByText("Codex and others coming soon"), "„Codex and others coming soon” na stronie").toHaveCount(1);
+  await expect(page.getByText("Codex and OpenCode coming soon"), "strona bez „Codex and OpenCode coming soon”").toHaveCount(0);
 
   // „Coming soon” w wierszu porównania „After launch”.
   const wierszPoStarcie = page
@@ -221,12 +233,13 @@ test("krok 9 — każde z 11 pytań FAQ otwiera się i zamyka", async ({ page })
     PYTANIA_FAQ.map((p) => dokladnie(p)),
   );
 
-  // Trzy nowe odpowiedzi dosłownie, a w odpowiedzi o koszcie pogrubione zdanie.
+  // Nowe odpowiedzi dosłownie, odpowiedź o koszcie z dopiskiem, a w niej pogrubione zdanie na końcu.
   for (const [pytanie, odpowiedz] of Object.entries(NOWE_ODPOWIEDZI)) {
     const element = pytania.filter({ has: page.locator("summary", { hasText: dokladnie(pytanie) }) });
     await expect(element.locator("p"), `odpowiedź na „${pytanie}”`).toHaveText(dokladnie(odpowiedz));
   }
   const koszt = pytania.filter({ has: page.locator("summary", { hasText: dokladnie("What will it cost?") }) });
+  await expect(koszt.locator("p"), "odpowiedź na „What will it cost?”").toHaveText(dokladnie(ODPOWIEDZ_O_KOSZCIE));
   await expect(koszt.locator("p strong"), "pogrubione zdanie w odpowiedzi o koszcie").toHaveText(
     dokladnie(ZDANIE_O_KOSZCIE),
   );

@@ -31,10 +31,21 @@ const USUNIETE_TEKSTY = [
   "In plain language, with a recommendation",
   "on some plans, which you turn on and oversee",
   "the will to build your next moonshot",
+  "Join the first release",
+  "Join the waiting list",
 ];
 
-// Nowe i zmienione punkty pięciu sekcji z „Oczekiwanego efektu” zmiany poprawki-tresci-strony,
-// wpisane tu dosłownie, a nie odczytane z lib/content.ts: sekcja, tytuł punktu i fragment jego tekstu.
+// Teksty z „Oczekiwanego efektu” zmiany instalacja-przez-agenta, wpisane dosłownie:
+// lead rozdziału #observer, nazwa rozdziału #deploy w spisie i w nagłówku, koniec strony.
+const LEAD_OBSERVER =
+  "Maestro takes everything AI does better off your plate, so you can focus on what only humans do best.";
+const ROZDZIAL_DEPLOY = "From build to deploy";
+const KONIEC_TYTUL = "Start building with maestro";
+const KONIEC_AKAPIT = "Ask Claude to install maestro and get it up and running in minutes.";
+
+// Nowe i zmienione punkty pięciu sekcji z „Oczekiwanego efektu” zmian poprawki-tresci-strony
+// i instalacja-przez-agenta (nazwa „maestro” z małej poza początkiem zdania), wpisane tu dosłownie,
+// a nie odczytane z lib/content.ts: sekcja, tytuł punktu i fragment jego tekstu.
 const PUNKTY_SEKCJI: { sekcja: string; tytul: string; tekst: string }[] = [
   {
     sekcja: "observer",
@@ -48,6 +59,11 @@ const PUNKTY_SEKCJI: { sekcja: string; tytul: string; tekst: string }[] = [
   },
   {
     sekcja: "control",
+    tytul: "Questions come to your phone.",
+    tekst: "When maestro needs your decision, you get a notification in the Claude app, on your computer or phone.",
+  },
+  {
+    sekcja: "control",
     tytul: "Guardrails built in.",
     tekst:
       "Maestro works inside built-in safeguards. It keeps away from your passwords and keys, never changes files you protect, and never bends a test just to make a change pass.",
@@ -56,7 +72,7 @@ const PUNKTY_SEKCJI: { sekcja: string; tytul: string; tekst: string }[] = [
     sekcja: "deploy",
     tytul: "What works keeps working.",
     tekst:
-      "Before any change reaches your users, Maestro checks that the main things your product already does still work, the way your users use them.",
+      "Before any change reaches your users, maestro checks that the main things your product already does still work, the way your users use them.",
   },
   {
     sekcja: "after-launch",
@@ -79,19 +95,20 @@ const PUNKTY_SEKCJI: { sekcja: string; tytul: string; tekst: string }[] = [
   {
     sekcja: "ownership",
     tytul: "Maestro is always on.",
-    tekst: "Maestro runs 24/7 on a separate server, so it has no access to the data on your computer.",
+    tekst:
+      "Maestro runs 24/7 on a separate server, so it has no access to the data on your computer. Your product is built there too. The code, the documentation and maestro’s knowledge stay with you and are always yours.",
   },
   {
     sekcja: "ownership",
     tytul: "No new app to learn.",
     tekst:
-      "You talk to Maestro in the Claude app on your computer or phone. Not another clunky drag-and-drop tool or cluttered interface.",
+      "You talk to maestro in the Claude app on your computer or phone. Not another clunky drag-and-drop tool or cluttered interface.",
   },
   {
     sekcja: "ownership",
     tytul: "Your own subscription.",
     tekst:
-      "Maestro runs the official Claude Code on your own server, signed in with your own Claude plan. No extra AI fees: Maestro only uses what your Claude subscription already includes.",
+      "Maestro runs the official Claude Code on your own server, signed in with your own Claude plan. No extra AI fees: maestro only uses what your Claude subscription already includes.",
   },
 ];
 
@@ -129,7 +146,17 @@ test("krok 1 — sekcje w kolejności z makiety i brak błędów w konsoli", asy
   }
   await expect(page.locator("#why h2"), "h2 porównania").toHaveText(dokladnie(c.comparison.title));
   await expect(page.locator("#faq h2"), "h2 FAQ").toHaveText(dokladnie(c.faq.title.join(" ")));
-  await expect(page.locator("#waitlist h2"), "h2 końca strony").toHaveText(dokladnie(c.waitlist.title));
+  await expect(page.locator("#waitlist h2"), "h2 końca strony").toHaveText(dokladnie(KONIEC_TYTUL));
+  await expect(page.locator("#waitlist p.lead"), "akapit końca strony").toHaveText(dokladnie(KONIEC_AKAPIT));
+
+  await expect(page.locator("#observer p.lead"), "lead #observer").toHaveText(dokladnie(LEAD_OBSERVER));
+  await expect(page.locator("#deploy .chapter-label"), "nazwa rozdziału #deploy w nagłówku").toHaveText(
+    dokladnie(ROZDZIAL_DEPLOY),
+  );
+  await expect(
+    page.getByRole("navigation", { name: c.ui.chapters, includeHidden: true }).locator('a[href="#deploy"]'),
+    "nazwa rozdziału #deploy w spisie",
+  ).toHaveText(dokladnie(ROZDZIAL_DEPLOY));
 
   // #waitlist to jedyna stopka, po <main>, ostatni element body poza skryptami Next.
   await expect(page.getByRole("contentinfo"), "jedna rola contentinfo").toHaveCount(1);

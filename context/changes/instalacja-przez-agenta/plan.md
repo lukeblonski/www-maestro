@@ -292,8 +292,8 @@ Sześć sprawdzeń na żywo bez prefiksu, opisy w `CLAUDE.md`, README i `VERIFIC
 
 #### Automated
 
-- [ ] 3.1 Kroki tekstów przechodzą na obu ekranach
-- [ ] 3.2 Polecenie sprawdzające przechodzi
+- [x] 3.1 Kroki tekstów przechodzą na obu ekranach
+- [x] 3.2 Polecenie sprawdzające przechodzi
 
 ### Phase 4: Sprawdzenie na żywo, dokumentacja i pełne testy
 

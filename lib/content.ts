@@ -1,5 +1,8 @@
 // Product name lives here so the working name can be changed in one place.
-export const PRODUCT_NAME = "Maestro";
+// In text the name is lowercase; NAME_START is the form at the start of a sentence,
+// heading, tab title or label.
+export const PRODUCT_NAME = "maestro";
+const NAME_START = "Maestro";
 
 // The prompt that "Install maestro" copies and opens in Claude.ai.
 const INSTALL_PROMPT =
@@ -30,27 +33,27 @@ const chapters: Chapter[] = [
     indexLabel: "Your partner",
     quiet: "This is not another code monkey.",
     heading: "This is your partner in building meaningful things.",
-    lead: `${PRODUCT_NAME} offloads you from everything AI does better, so you can focus on what only humans do best.`,
+    lead: `${NAME_START} takes everything AI does better off your plate, so you can focus on what only humans do best.`,
     points: [
       {
         title: "You decide what gets built.",
-        text: `${PRODUCT_NAME} helps you describe how your idea should work, then helps you choose the technology, the infrastructure and everything else it takes.`,
+        text: `${NAME_START} helps you describe how your idea should work, then helps you choose the technology, the infrastructure and everything else it takes.`,
       },
       {
         title: "Your idea, translated for the AI agents that build it.",
-        text: `You and ${PRODUCT_NAME} agree on what you want to build. ${PRODUCT_NAME} turns that into precise work for AI agents and keeps them on track until it is done.`,
+        text: `You and ${PRODUCT_NAME} agree on what you want to build. ${NAME_START} turns that into precise work for AI agents and keeps them on track until it is done.`,
       },
       {
         title: "Autonomy whenever it makes sense.",
-        text: `${PRODUCT_NAME} gathers everything it needs for the build up front, so it involves you as little as possible once the work starts. It can even configure the external services your product needs, once you give it access.`,
+        text: `${NAME_START} gathers everything it needs for the build up front, so it involves you as little as possible once the work starts. It can even configure the external services your product needs, once you give it access.`,
       },
       {
         title: "Plain language, always.",
-        text: `${PRODUCT_NAME} talks to you in everyday words, so you understand everything and know exactly what is happening.`,
+        text: `${NAME_START} talks to you in everyday words, so you understand everything and know exactly what is happening.`,
       },
       {
         title: "It remembers.",
-        text: `${PRODUCT_NAME} remembers your decisions and the reasons behind them for as long as you want. Its entire memory is stored on your server, so nothing gets lost between sessions.`,
+        text: `${NAME_START} remembers your decisions and the reasons behind them for as long as you want. Its entire memory is stored on your server, so nothing gets lost between sessions.`,
       },
     ],
   },
@@ -58,7 +61,7 @@ const chapters: Chapter[] = [
     id: "control",
     label: "You decide",
     indexLabel: "You decide",
-    quiet: `${PRODUCT_NAME} does the work.`,
+    quiet: `${NAME_START} does the work.`,
     heading: "You make the calls.",
     points: [
       {
@@ -67,7 +70,7 @@ const chapters: Chapter[] = [
       },
       {
         title: "Every question comes with a recommendation.",
-        text: `${PRODUCT_NAME} explains what you are agreeing to in plain language and tells you which answer it recommends and why, so you can make informed decisions.`,
+        text: `${NAME_START} explains what you are agreeing to in plain language and tells you which answer it recommends and why, so you can make informed decisions.`,
       },
       {
         title: "Questions come to your phone.",
@@ -75,7 +78,7 @@ const chapters: Chapter[] = [
       },
       {
         title: "Guardrails built in.",
-        text: `${PRODUCT_NAME} works inside built-in safeguards. It keeps away from your passwords and keys, never changes files you protect, and never bends a test just to make a change pass.`,
+        text: `${NAME_START} works inside built-in safeguards. It keeps away from your passwords and keys, never changes files you protect, and never bends a test just to make a change pass.`,
         next: "Setting your own guardrails coming soon",
       },
     ],
@@ -83,9 +86,9 @@ const chapters: Chapter[] = [
   {
     id: "deploy",
     label: "From build to deploy",
-    indexLabel: "Build to deploy",
+    indexLabel: "From build to deploy",
     quiet: "Building is half the job.",
-    heading: `${PRODUCT_NAME} puts your product in front of your users.`,
+    heading: `${NAME_START} puts your product in front of your users.`,
     points: [
       {
         title: "See it working first.",
@@ -93,7 +96,7 @@ const chapters: Chapter[] = [
       },
       {
         title: "Deployed for you.",
-        text: `${PRODUCT_NAME} not only helps you build your product. It deploys it, so your users can reach it.`,
+        text: `${NAME_START} not only helps you build your product. It deploys it, so your users can reach it.`,
       },
       {
         title: "Released when you say so.",
@@ -115,11 +118,11 @@ const chapters: Chapter[] = [
     points: [
       {
         title: "It looks after your product.",
-        text: `${PRODUCT_NAME} keeps watching your product and, when something goes wrong, proactively fixes it, and lets you know every time it does.`,
+        text: `${NAME_START} keeps watching your product and, when something goes wrong, proactively fixes it, and lets you know every time it does.`,
       },
       {
         title: "It helps your product grow.",
-        text: `${PRODUCT_NAME} helps you shape a product strategy, gathers feedback from your users and your tools, and implements changes, improvements and new features, while asking as little of your time as possible.`,
+        text: `${NAME_START} helps you shape a product strategy, gathers feedback from your users and your tools, and implements changes, improvements and new features, while asking as little of your time as possible.`,
       },
     ],
   },
@@ -135,8 +138,8 @@ const chapters: Chapter[] = [
         text: "You don’t need to know what a PR, a merge, a ticket, an API, a skill or an md file is. All you need is the will to create!",
       },
       {
-        title: `${PRODUCT_NAME} is always on.`,
-        text: `${PRODUCT_NAME} runs 24/7 on a separate server, so it has no access to the data on your computer. Your product is built there too. The code, the documentation and ${PRODUCT_NAME}’s knowledge stay with you and are always yours.`,
+        title: `${NAME_START} is always on.`,
+        text: `${NAME_START} runs 24/7 on a separate server, so it has no access to the data on your computer. Your product is built there too. The code, the documentation and ${PRODUCT_NAME}’s knowledge stay with you and are always yours.`,
       },
       {
         title: "No new app to learn.",
@@ -145,8 +148,7 @@ const chapters: Chapter[] = [
       },
       {
         title: "Your own subscription.",
-        text: `${PRODUCT_NAME} runs the official Claude Code on your own server, signed in with your own Claude plan. No extra AI fees: ${PRODUCT_NAME} only uses what your Claude subscription already includes.`,
-        next: "Codex and OpenCode coming soon",
+        text: `${NAME_START} runs the official Claude Code on your own server, signed in with your own Claude plan. No extra AI fees: ${PRODUCT_NAME} only uses what your Claude subscription already includes.`,
       },
     ],
   },
@@ -160,13 +162,13 @@ const comparisonRows: ComparisonRow[] = [
   },
   {
     label: "What you need to know",
-    builders: "How to prompt, maintain and grow",
-    maestro: `The thing you want to build. ${PRODUCT_NAME} helps you with the rest`,
+    builders: "How to prompt, maintain and grow your app",
+    maestro: `The thing you want to build. ${NAME_START} helps you with the rest`,
   },
   {
     label: "Who steers the build",
     builders: "You, prompt by prompt",
-    maestro: `${PRODUCT_NAME}. You decide what your product does`,
+    maestro: `${NAME_START}. You decide what your product does`,
   },
   {
     label: "How it talks to you",
@@ -189,25 +191,25 @@ const comparisonRows: ComparisonRow[] = [
 const faqItems: FaqItem[] = [
   {
     question: "Do I need to know how to code?",
-    answer: `No. To set up ${PRODUCT_NAME}, paste an installation command into your server provider’s browser terminal and sign in to your own accounts. The installer provides checks and guidance.`,
+    answer: `No. Claude installs ${PRODUCT_NAME} for you and walks you through the few steps only you can do: paying for the server and signing in to your accounts.`,
   },
   {
     question: "What do I need to start?",
-    answer: "The Claude app, an active Claude subscription and a server. The installer guides you through setting up the server.",
+    answer: "A paid Claude plan and the Claude Desktop app. Claude gives you a link to pay for the server on Hostinger, then sets it up for you.",
   },
   {
     question: "What will it cost?",
     answer:
-      "You pay for your own server and Claude subscription directly with their providers. Your application may need additional paid services, which require your approval and an agreed limit. Your Claude plan’s usage limits apply.",
+      "You pay for your own server and Claude subscription directly with their providers. Your application may need additional paid services, which require your approval and an agreed limit. Your Claude plan’s usage limits apply. Before you pay for the server, Claude shows you its price now and after the first billing period.",
     emphasis: `We don’t charge you anything for ${PRODUCT_NAME}.`,
   },
   {
     question: "When can I start?",
-    answer: "Join the waiting list and we’ll email you as soon as the first release is ready.",
+    answer: "Now. Click Install maestro.",
   },
   {
     question: `Does ${PRODUCT_NAME} do anything without asking me?`,
-    answer: `No. Installations, spending, sharing data, publishing, new accounts and anything that cannot be undone need your approval first. ${PRODUCT_NAME} explains what you are agreeing to.`,
+    answer: `No. Installations, spending, sharing data, publishing, new accounts and anything that cannot be undone need your approval first. ${NAME_START} explains what you are agreeing to.`,
   },
   {
     question: "Where are my data, code and project history?",
@@ -215,11 +217,11 @@ const faqItems: FaqItem[] = [
   },
   {
     question: `Can ${PRODUCT_NAME} work on a product I already have?`,
-    answer: `Yes. ${PRODUCT_NAME} can take over an existing project: it learns how your product works, protects what already works with checks, and then keeps building with you.`,
+    answer: `Yes. ${NAME_START} can take over an existing project: it learns how your product works, protects what already works with checks, and then keeps building with you.`,
   },
   {
     question: "What’s under the hood?",
-    answer: `${PRODUCT_NAME} is the official Claude Code running on your own server. Behind it, a set of steps turns what you agree on into a written plan, builds it with AI agents, reviews and tests every change, and deploys it. ${PRODUCT_NAME} is the one you talk to: it keeps your project’s memory, asks you only what needs your decision, and explains everything in plain language.`,
+    answer: `${NAME_START} is the official Claude Code running on your own server. Behind it, a set of steps turns what you agree on into a written plan, builds it with AI agents, reviews and tests every change, and deploys it. ${NAME_START} is the one you talk to: it keeps your project’s memory, asks you only what needs your decision, and explains everything in plain language.`,
   },
   {
     question: `What happens if I stop using ${PRODUCT_NAME}?`,
@@ -240,13 +242,13 @@ const faqItems: FaqItem[] = [
 
 export const content = {
   meta: {
-    title: `${PRODUCT_NAME} — You bring the idea. ${PRODUCT_NAME} builds it.`,
-    description: `Your partner in building the right product, the right way. You agree on what to build. ${PRODUCT_NAME} takes care of the rest.`,
+    title: `${NAME_START} — You bring the idea. ${NAME_START} builds it.`,
+    description: `Your partner in building the right product, the right way. You agree on what to build. ${NAME_START} takes care of the rest.`,
   },
   hero: {
     mission: "Everyone can build their moonshot.",
-    heading: ["You bring the idea.", `${PRODUCT_NAME} builds it.`],
-    lead: `Your partner in building the right product, the right way. You agree on what to build. ${PRODUCT_NAME} takes care of the rest.`,
+    heading: ["You bring the idea.", `${NAME_START} builds it.`],
+    lead: `Your partner in building the right product, the right way. You agree on what to build. ${NAME_START} takes care of the rest.`,
     secondary: "See how it’s different",
   },
   install: {
@@ -263,7 +265,7 @@ export const content = {
     label: `Why ${PRODUCT_NAME}`,
     title: "A different approach to building.",
     lead: "Writing code is solved. Solving problems is not.",
-    ariaLabel: `${PRODUCT_NAME} compared with prompt-to-app builders`,
+    ariaLabel: `${NAME_START} compared with prompt-to-app builders`,
     columns: { builders: "Prompt-to-app builders", maestro: PRODUCT_NAME },
     rows: comparisonRows,
   },
@@ -273,9 +275,8 @@ export const content = {
     items: faqItems,
   },
   waitlist: {
-    title: "What will your moonshot be?",
-    description:
-      "Join the waiting list for the first release. Bring the problem you understand and the idea you want to explore.",
+    title: `Start building with ${PRODUCT_NAME}`,
+    description: `Ask Claude to install ${PRODUCT_NAME} and get it up and running in minutes.`,
   },
   footer: {
     tagline: "Everyone can build their moonshot.",
@@ -285,6 +286,6 @@ export const content = {
     skipLink: "Skip to main content",
     chapters: "Chapters",
     comingSoon: "Coming soon",
-    brandHome: `${PRODUCT_NAME}, back to top`,
+    brandHome: `${NAME_START}, back to top`,
   },
 };
