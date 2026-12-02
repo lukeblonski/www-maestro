@@ -1,7 +1,7 @@
 ---
 change_id: instalacja-przez-agenta
 title: Strona pod runmaestro.si z przyciskiem Install maestro i setup.md
-status: planned
+status: plan_reviewed
 created: 2026-12-02
 updated: 2026-12-02
 archived_at: null
@@ -136,3 +136,20 @@ archived_at: null
 ## Zatrzymania autopilota
 
 - czas: 2026-12-02 21:06 · krok: start · powód: polecenie python3 /home/factory/fabryka/skills/intent/scripts/check_intent.py context/changes/instalacja-przez-agenta/change.md; git symbolic-ref --short -q HEAD; git rev-parse --verify -q refs/heads/main; test ! -e context/changes/instalacja-przez-agenta/research.md zakończyło się kodem 1: / Warun… · zrobiono: — · skutek: —
+
+## Decyzje triage
+
+### context/changes/instalacja-przez-agenta/reviews/plan-review.md
+
+- F1 — Steps 4 and 10 share `przycisk-instalacji` with two different final states (CRITICAL, Phase 4 — 1. Skrypt sprawdzenia na żywo; Scenariusz człowieka, kroki 4 i 10): AUTO-ESCALATE (bramka 1): Obie opcje zmieniają „stan końcowy” sprawdzenia `przycisk-instalacji` w Scenariuszu człowieka w `change.md` (A łączy teksty kroków 4 i 10, B daje krokowi 4 nowe sprawdzenie), a skrypt dostaje tylko nazwę sprawdzenia, więc samym planem nie da się sprawić, żeby kroki 4 i 10 oba przeszły na żywo.
+- F2 — The second half of I6 (no prefix in project files) is not checked by „krok 14” (WARNING, Phase 1 — 3. Testy kroku 14; Phase 4): AUTO-FIX (normalne używanie): Kryterium I6 obiecuje, że `npm run test:e2e -- --grep "krok 14\b"` sprawdza też brak prefiksu `/www-maestro` jako prefiksu budowy w sześciu plikach projektu, a krok 14 z planu ich nie czyta, więc przy zwykłej budowie to kryterium przechodzi niesprawdzone. · commit fae01d5
+- F3 — Krok 4 counts hidden elements, and the panel in the header has a link and a button (WARNING, Phase 2 — 4. Testy, krok 4): AUTO-FIX (normalne używanie): Obecny test kroku 4 liczy przyciski i linki w nagłówku z `includeHidden: true`, a plan wstawia do HTML panel ukryty atrybutem `hidden`, więc test z „jednym przyciskiem” policzy dwa przyciski i dwa linki i nie przejdzie, jeśli plan nie powie, jak liczyć. · commit fae01d5
+- F4 — `poHydracji` does not say which of the three buttons it waits for (OBSERVATION, Phase 2 — 4. Testy): AUTO-SKIP (styl): To uwaga o dokładności opisu `poHydracji`: React hydratuje całą stronę naraz (brak granic Suspense), więc czekanie na którykolwiek z trzech przycisków „Install maestro” działa tak samo, a uwaga nie wskazuje błędu.
+- F5 — `setup-md` looks for `/www-maestro` in HTML with the scripts removed (OBSERVATION, Phase 4 — 1. Skrypt sprawdzenia na żywo): AUTO-SKIP (przypadek szczególny): `oczysc` usuwa tylko elementy `<script>`, `<style>` i komentarze, a zostawia `<link href>`, więc zwykła budowa z prefiksem i tak pokaże `/www-maestro/_next/` w linkach do stylów i sprawdzenie `setup-md` ją wykryje; prefiks tylko w `<script src>` to przypadek wymyślony spoza „Chroni przed” (zmiana nie opisuje modelu zagrożenia, przyjęto „przypadkowy błąd agenta, nie celowe obejście”).
+
+## Wymaga Twojej decyzji
+
+- **context/changes/instalacja-przez-agenta/reviews/plan-review.md F1 — Steps 4 and 10 share `przycisk-instalacji` with two different final states** · Reguła: bramka 1
+  - Opis: Factory sprawdza opublikowaną stronę osobno dla każdego kroku scenariusza i porównuje opis wyniku z opisem w kroku. Kroki 4 (przycisk w nagłówku) i 10 (przycisk z dwiema opcjami i linkiem do claude.ai) używają tego samego sprawdzenia, ale opisują jego wynik innymi słowami. Sprawdzenie zawsze zwraca jeden opis, więc jeden z tych kroków zawsze wyjdzie jako „nie przeszło”, nawet gdy strona działa dobrze, i scalenie się zatrzyma.
+  - Rekomendacja: Kroki 4 i 10 dostają jeden wspólny opis wyniku: tekst kroku 4 (trzy przyciski, obie opcje, link, brak formularza) uzupełniony o pełny adres linku z kroku 10. Nic z tego, co strona ma robić, się nie zmienia, zostają dwa nowe sprawdzenia, a Factory od nowa zapisuje, co sprawdza.
+  - Pytanie: Czy kroki 4 i 10 mają mieć jeden wspólny opis wyniku sprawdzenia przycisku? Odpowiedź do wklejenia: „Tak, jeden wspólny opis wyniku dla kroków 4 i 10, jak w rekomendacji.”
