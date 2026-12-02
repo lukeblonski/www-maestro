@@ -162,6 +162,11 @@ Sprawdzenie bezpieczeństwa, danych, kopii i odłożonych spraw całego zakresu 
 
 > Append-only. One entry per departure from the plan, written in the same commit as the phase. See `references/progress-format.md`.
 
+- **PC1 (Phase 1)**: Kryteria 1.1 i 1.2 biegną z `--project=repo` zamiast `--project repo`: `npx playwright test -c playwright.bez-przegladarki.config.ts --project=repo tests/repo/przejscie-na-zywo.spec.ts` i to samo z `tests/repo/na-zywo.spec.ts`
+  - **Why**: Playwright 1.65 bierze ścieżkę pliku po `--project repo` za drugą nazwę projektu i kończy się błędem `Project(s) "tests/repo/…spec.ts" not found` bez uruchomienia testu; `--project=repo` uruchamia ten sam projekt i ten sam plik
+  - **Criteria**: P1, P4
+  - **Files**: `tests/repo/przejscie-na-zywo.spec.ts`, `tests/repo/na-zywo.spec.ts`
+
 ## Progress
 
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles. See `references/progress-format.md`.
@@ -170,9 +175,9 @@ Sprawdzenie bezpieczeństwa, danych, kopii i odłożonych spraw całego zakresu 
 
 #### Automated
 
-- [ ] 1.1 Testy skryptu przejścia przechodzą
-- [ ] 1.2 Testy skryptu na żywo z atrapą Resend dalej przechodzą
-- [ ] 1.3 Typy, budowa, testy `repo` i gitleaks przechodzą
+- [x] 1.1 Testy skryptu przejścia przechodzą
+- [x] 1.2 Testy skryptu na żywo z atrapą Resend dalej przechodzą
+- [x] 1.3 Typy, budowa, testy `repo` i gitleaks przechodzą
 
 ### Phase 2: Sprawdzenie zakresu i przejscie.md
 

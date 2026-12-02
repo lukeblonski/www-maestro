@@ -1,4 +1,5 @@
-// Atrapa Resend dla testu `tests/repo/na-zywo.spec.ts`, ładowana tylko w teście: `node --import <ten plik>`.
+// Atrapa Resend dla testów `tests/repo/na-zywo.spec.ts` i `tests/repo/przejscie-na-zywo.spec.ts`, ładowana tylko
+// w teście: `node --import <ten plik>`.
 // Gra Resend dla `fetch` (https://api.resend.com/) i dla `request` z `node:https` (host api.resend.com),
 // oznacza się w `globalThis.ATRAPY_NA_ZYWO` i odrzuca każdy inny host niż 127.0.0.1, więc test biegnie bez sieci.
 //
@@ -6,7 +7,8 @@
 // - ATRAPA_RESEND_SCENARIUSZ: `sukces` (403 `error code: 1010` bez `User-Agent`; kontaktu nie ma, dopóki
 //   `POST /contacts` z `User-Agent` go nie doda, potem e-mail i stan `delivered`), `kontakt-istnieje` (jak `sukces`,
 //   ale kontakt jest od początku, a `POST /contacts` z `User-Agent` dostaje 409 „already exists”) albo
-//   `klucz-tylko-wysylka` (każde `/contacts` dostaje 401 `restricted_api_key` z adresem w `message`);
+//   `klucz-tylko-wysylka` (każde `/contacts` dostaje 401 `restricted_api_key` z adresem w `message`) albo
+//   `bez-klucza` (każde żądanie bez nagłówka `Authorization` dostaje 401 `missing_api_key`);
 // - ATRAPA_RESEND_ZAPIS: plik, do którego każde wywołanie trafia jako linia JSON (droga, metoda, ścieżka, czy był
 //   `User-Agent`).
 
@@ -40,8 +42,11 @@ function adresZadania(sciezka, tresc) {
   return dopasowanie ? decodeURIComponent(dopasowanie[1]) : "brak";
 }
 
-function odpowiedzResend(droga, metoda, sciezka, maUserAgent, tresc) {
+function odpowiedzResend(droga, metoda, sciezka, maUserAgent, tresc, maKlucz) {
   if (ZAPIS) appendFileSync(ZAPIS, `${JSON.stringify({ droga, metoda, sciezka, userAgent: maUserAgent })}\n`);
+  if (SCENARIUSZ === "bez-klucza" && !maKlucz) {
+    return json(401, { statusCode: 401, name: "missing_api_key", message: "Missing API key in the authorization header." });
+  }
   if (SCENARIUSZ === "klucz-tylko-wysylka" && sciezka.startsWith("/contacts")) {
     const adres = adresZadania(sciezka, tresc);
     return json(401, {
@@ -79,6 +84,7 @@ globalThis.fetch = async (wejscie, init) => {
     url.pathname,
     zadanie.headers.has("user-agent"),
     await zadanie.text(),
+    zadanie.headers.has("authorization"),
   );
   return new Response(tresc, { status, headers: { "Content-Type": typ } });
 };
@@ -120,6 +126,7 @@ https.request = function request(...argumenty) {
         String(opcje.path ?? "/").split("?")[0],
         naglowki.includes("user-agent"),
         Buffer.concat(czesci).toString("utf8"),
+        naglowki.includes("authorization"),
       );
       const odpowiedz = Readable.from([Buffer.from(tresc)]);
       odpowiedz.statusCode = status;
