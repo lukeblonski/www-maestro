@@ -227,7 +227,7 @@ Sześć sprawdzeń na żywo bez prefiksu, opisy w `CLAUDE.md`, README i `VERIFIC
 
 **File**: `scripts/strona-na-zywo.mjs`
 
-**Intent**: Przed publikacją budowa bez `NEXT_PUBLIC_BASE_PATH` i odczyt `${adres}/`; `STANY` znak w znak z pól `stan końcowy:` kroków 1, 4/10, 7, 8, 9 i 14 `change.md`; teksty czterech sprawdzeń zamienione na nowe (fazy 2–3); nowe `przycisk-instalacji` (trzy przyciski „Install maestro”, obie opcje z opisem, link z adresem z kroku 10, `target="_blank"`, `rel` z `noopener`, brak `<form>` i `type="email"`) i `setup-md` (odczyt `<adres>/setup.md` równy `public/setup.md`, HTML z `/_next/` i bez `/www-maestro`).
+**Intent**: Przed publikacją budowa bez `NEXT_PUBLIC_BASE_PATH` i odczyt `${adres}/`; `STANY` znak w znak z pól `stan końcowy:` kroków 1, 4/10, 7, 8, 9 i 14 `change.md` (kroki 4 i 10 mają jeden wspólny stan końcowy `przycisk-instalacji`, bo autopilot porównuje wynik z każdym krokiem osobno, a skrypt zna tylko nazwę sprawdzenia — plan-review F1, decyzja człowieka); teksty czterech sprawdzeń zamienione na nowe (fazy 2–3); nowe `przycisk-instalacji` (trzy przyciski „Install maestro”, obie opcje z opisem, link z adresem z kroku 10, `target="_blank"`, `rel` z `noopener`, brak `<form>` i `type="email"`) i `setup-md` (odczyt `<adres>/setup.md` równy `public/setup.md`, HTML z `/_next/` i bez `/www-maestro`).
 
 **Contract**: `SPRAWDZENIA` ma sześć nazw; sprawdzenie może dostać adres strony, żeby pobrać drugi plik; treść `setup.md` nie przechodzi przez `oczysc`; plik wyniku jak dziś, z pustą listą usług.
 

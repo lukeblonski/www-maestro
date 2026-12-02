@@ -24,7 +24,7 @@ Smallest change: build and publish without the `/www-maestro` prefix (in `verify
   - Intent: changes Scenariusz człowieka (stan końcowy kroku 4 albo 10)
 - **Fix B**: Give step 4 its own check `przycisk-w-naglowku` (its own `STANY`, its own line in `## Sprawdzenie na żywo` in `CLAUDE.md`, and the check in the script), and leave `przycisk-instalacji` with step 10.
   - Intent: changes Scenariusz człowieka i Decyzje z góry (trzy nowe sprawdzenia zamiast dwóch)
-- **Decision**: AUTO-ESCALATE (bramka 1): Obie opcje zmieniają „stan końcowy” sprawdzenia `przycisk-instalacji` w Scenariuszu człowieka w `change.md` (A łączy teksty kroków 4 i 10, B daje krokowi 4 nowe sprawdzenie), a skrypt dostaje tylko nazwę sprawdzenia, więc samym planem nie da się sprawić, żeby kroki 4 i 10 oba przeszły na żywo.
+- **Decision**: FIXED (Fix A) — człowiek: „Tak, jeden wspólny opis wyniku dla kroków 4 i 10, jak w rekomendacji.” (było: AUTO-ESCALATE (bramka 1)): Obie opcje zmieniają „stan końcowy” sprawdzenia `przycisk-instalacji` w Scenariuszu człowieka w `change.md` (A łączy teksty kroków 4 i 10, B daje krokowi 4 nowe sprawdzenie), a skrypt dostaje tylko nazwę sprawdzenia, więc samym planem nie da się sprawić, żeby kroki 4 i 10 oba przeszły na żywo.
 
 ### F2 — The second half of I6 (no prefix in project files) is not checked by „krok 14”
 
