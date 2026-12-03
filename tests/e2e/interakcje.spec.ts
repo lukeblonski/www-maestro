@@ -327,8 +327,10 @@ test("krok 10 — trzy przyciski „Install maestro” z dwiema opcjami, bez for
     expect(await podzial.evaluate((el) => getComputedStyle(el).borderTopWidth), `${opis}: linia nad podpisem`).not.toBe("0px");
     const kolejnosc = await panel.evaluate((el) => Array.from(el.children).map((d) => (d.textContent ?? "").trim()));
     expect(kolejnosc[1], `${opis}: podpis między opcjami`).toBe("Or start in your browser");
-    await expect(claude.getByText(dokladnie("Claude explains everything first")), `${opis}: podpis Claude.ai`).toBeVisible();
-    await expect(claude.getByText(dokladnie("↗")), `${opis}: strzałka ↗`).toBeVisible();
+    // Podpis i ↗ stoją w wierszu obok linku, żeby tekst linku był samym „Start in Claude.ai”.
+    const wierszClaude = claude.locator("xpath=..");
+    await expect(wierszClaude.getByText(dokladnie("Claude explains everything first")), `${opis}: podpis Claude.ai`).toBeVisible();
+    await expect(wierszClaude.getByText(dokladnie("↗")), `${opis}: strzałka ↗`).toBeVisible();
 
     // Rozwinięte opcje mieszczą się w oknie, bez przewijania w bok.
     const ramka = await panel.boundingBox();
@@ -360,7 +362,7 @@ test("krok 10 — trzy przyciski „Install maestro” z dwiema opcjami, bez for
     const wiersz = panel.locator("button.inst-copy");
     expect(await potwierdzenie.evaluate((el) => !!el.closest("button.inst-copy")), `${opis}: potwierdzenie w wierszu opcji`).toBe(true);
     await expect(wiersz.getByText(dokladnie("Copy setup prompt")), `${opis}: „Copy setup prompt” ukryte po kopiowaniu`).toBeHidden();
-    await expect(wiersz.getByText(dokladnie("Paste into Claude Desktop → Code tab")), `${opis}: podpis ukryty po kopiowaniu`).toBeHidden();
+    await expect(panel.getByText(dokladnie("Paste into Claude Desktop → Code tab")), `${opis}: podpis ukryty po kopiowaniu`).toBeHidden();
     const ramkaPtaszka = potwierdzenie.locator(".inst-ico");
     await expect(ramkaPtaszka, `${opis}: ptaszek w ramce`).toBeVisible();
     expect(await ramkaPtaszka.evaluate((el) => getComputedStyle(el).borderTopWidth), `${opis}: ramka ptaszka`).not.toBe("0px");

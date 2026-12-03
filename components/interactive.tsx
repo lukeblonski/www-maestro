@@ -170,59 +170,66 @@ export function InstallButton({ place }: { place: "top" | "hero" | "close" }) {
         </svg>
       </button>
       <div id={panelId} className="inst-menu" hidden={!open}>
-        <button
-          type="button"
-          className="inst-item inst-copy"
-          aria-labelledby={copyId}
-          aria-describedby={noteId}
-          onClick={copy}
-        >
-          <span className="inst-face" hidden={copied}>
-            <span className="inst-ico">
-              <CopyIcon />
-            </span>
-            <span className="inst-txt">
+        {/* Each row: the button or link holds only the icon and the option's title (its text is
+            exactly the title, which the live check `przycisk-instalacji` reads from the HTML);
+            the note and ↗ sit beside it in the row, and the button or link covers the whole row. */}
+        <div className="inst-item">
+          <button
+            type="button"
+            className="inst-hit inst-copy"
+            aria-labelledby={copyId}
+            aria-describedby={noteId}
+            onClick={copy}
+          >
+            <span className="inst-face" hidden={copied}>
+              <span className="inst-ico">
+                <CopyIcon />
+              </span>
               <b id={copyId} className="inst-t">
                 {t.copy}
               </b>
-              <small id={noteId}>{t.copyNote}</small>
             </span>
-          </span>
-          <span className="inst-status" role="status" aria-live="polite">
-            {copied ? (
-              <>
-                <span className="inst-ico inst-ico-ok">
-                  <CheckIcon />
-                </span>
-                <span className="inst-txt">
-                  <b className="inst-t">{t.copied}</b>
-                </span>
-              </>
-            ) : null}
-          </span>
-        </button>
+            <span className="inst-status" role="status" aria-live="polite">
+              {copied ? (
+                <>
+                  <span className="inst-ico inst-ico-ok">
+                    <CheckIcon />
+                  </span>
+                  <span className="inst-txt">
+                    <b className="inst-t">{t.copied}</b>
+                  </span>
+                </>
+              ) : null}
+            </span>
+          </button>
+          <p id={noteId} className="inst-note" hidden={copied}>
+            {t.copyNote}
+          </p>
+        </div>
         <p className="inst-sep">{t.browser}</p>
-        <a
-          className="inst-item"
-          href={t.claudeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-labelledby={claudeId}
-          aria-describedby={claudeNoteId}
-        >
-          <span className="inst-ico">
-            <ClaudeIcon />
-          </span>
-          <span className="inst-txt">
+        <div className="inst-item inst-item-link">
+          <a
+            className="inst-hit"
+            href={t.claudeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-labelledby={claudeId}
+            aria-describedby={claudeNoteId}
+          >
+            <span className="inst-ico">
+              <ClaudeIcon />
+            </span>
             <b id={claudeId} className="inst-t">
               {t.claude}
             </b>
-            <small id={claudeNoteId}>{t.claudeNote}</small>
-          </span>
+          </a>
+          <p id={claudeNoteId} className="inst-note">
+            {t.claudeNote}
+          </p>
           <span className="inst-arrow" aria-hidden="true">
             ↗
           </span>
-        </a>
+        </div>
       </div>
     </div>
   );
