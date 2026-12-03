@@ -1,10 +1,10 @@
 ---
 change_id: przycisk-instalacji-makieta
 title: Przycisk „Install maestro” i jego menu jak w makiecie v3
-status: impl_reviewed
+status: archived
 created: 2026-12-03
 updated: 2026-12-03
-archived_at: null
+archived_at: 2026-12-03T07:31:45Z
 ---
 
 ## Notes
