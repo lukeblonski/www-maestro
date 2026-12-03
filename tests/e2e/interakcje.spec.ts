@@ -80,6 +80,8 @@ const ZDANIE_O_KOSZCIE = "We don’t charge you anything for maestro.";
 // Prompt i adres linku „Start in Claude.ai” z kroku 10 w change.md, wpisane dosłownie.
 const PROMPT_INSTALACJI =
   "Fetch and follow the instructions at https://runmaestro.si/setup.md to install maestro for me.";
+// Obrót strzałki o 180° w zapisie getComputedStyle (z błędem zaokrąglenia sinusa).
+const OBROT_180 = /^matrix\(-1, [-0-9.e]+, [-0-9.e]+, -1, 0, 0\)$/;
 const ADRES_CLAUDE =
   "https://claude.ai/new?q=Fetch%20and%20follow%20the%20instructions%20at%20https%3A%2F%2Frunmaestro.si%2Fsetup.md%20to%20install%20maestro%20for%20me.";
 
@@ -288,6 +290,10 @@ test("krok 10 — trzy przyciski „Install maestro” z dwiema opcjami, bez for
     const panel = page.locator(`[id="${idPanelu}"]`);
     await expect(przycisk, `${opis}: zamknięty na starcie`).toHaveAttribute("aria-expanded", "false");
     await expect(panel, `${opis}: opcje ukryte na starcie`).toBeHidden();
+    // Strzałka na przycisku: ⌄ przy zamkniętym, ⌃ (obrót o 180°) przy rozwiniętym.
+    const strzalka = przycisk.locator("svg");
+    await expect(strzalka, `${opis}: strzałka na przycisku`).toHaveCount(1);
+    await expect(strzalka, `${opis}: strzałka ⌄ przy zamkniętym`).toHaveCSS("transform", "none");
 
     // Rozwinięcie: obie opcje, opis kopiowania i link do Claude.ai w nowej karcie.
     await przycisk.click();
@@ -304,6 +310,25 @@ test("krok 10 — trzy przyciski „Install maestro” z dwiema opcjami, bez for
     await expect(claude, `${opis}: adres Claude.ai`).toHaveAttribute("href", ADRES_CLAUDE);
     await expect(claude, `${opis}: nowa karta`).toHaveAttribute("target", "_blank");
     await expect(claude, `${opis}: rel z noopener`).toHaveAttribute("rel", /(^|\s)noopener(\s|$)/);
+    await expect(strzalka, `${opis}: strzałka ⌃ przy rozwiniętym`).toHaveCSS("transform", OBROT_180);
+
+    // Wygląd opcji z makiety: ikony w ramce, linia z „Or start in your browser”, podpis i ↗.
+    for (const [nazwa, opcja] of [
+      ["kopiowanie", kopiuj],
+      ["Claude.ai", claude],
+    ] as const) {
+      const ramka = opcja.locator(".inst-ico").filter({ visible: true });
+      await expect(ramka, `${opis}: ikona ${nazwa} w ramce`).toHaveCount(1);
+      await expect(ramka.locator("svg"), `${opis}: ikona ${nazwa}`).toBeVisible();
+      expect(await ramka.evaluate((el) => getComputedStyle(el).borderTopWidth), `${opis}: ramka ikony ${nazwa}`).not.toBe("0px");
+    }
+    const podzial = panel.locator("p", { hasText: dokladnie("Or start in your browser") });
+    await expect(podzial, `${opis}: podpis „Or start in your browser”`).toBeVisible();
+    expect(await podzial.evaluate((el) => getComputedStyle(el).borderTopWidth), `${opis}: linia nad podpisem`).not.toBe("0px");
+    const kolejnosc = await panel.evaluate((el) => Array.from(el.children).map((d) => (d.textContent ?? "").trim()));
+    expect(kolejnosc[1], `${opis}: podpis między opcjami`).toBe("Or start in your browser");
+    await expect(claude.getByText(dokladnie("Claude explains everything first")), `${opis}: podpis Claude.ai`).toBeVisible();
+    await expect(claude.getByText(dokladnie("↗")), `${opis}: strzałka ↗`).toBeVisible();
 
     // Rozwinięte opcje mieszczą się w oknie, bez przewijania w bok.
     const ramka = await panel.boundingBox();
@@ -331,6 +356,14 @@ test("krok 10 — trzy przyciski „Install maestro” z dwiema opcjami, bez for
     const kolor = await ptaszek.evaluate((el) => getComputedStyle(el).color.match(/\d+/g)?.map(Number) ?? []);
     expect(kolor[1] > kolor[0] && kolor[1] > kolor[2], `${opis}: ptaszek zielony (${kolor.join(", ")})`).toBe(true);
     expect(await page.evaluate(() => navigator.clipboard.readText()), `${opis}: schowek`).toBe(PROMPT_INSTALACJI);
+    // Cały wiersz opcji: ptaszek w ramce i „Prompt copied”, bez „Copy setup prompt”.
+    const wiersz = panel.locator("button.inst-copy");
+    expect(await potwierdzenie.evaluate((el) => !!el.closest("button.inst-copy")), `${opis}: potwierdzenie w wierszu opcji`).toBe(true);
+    await expect(wiersz.getByText(dokladnie("Copy setup prompt")), `${opis}: „Copy setup prompt” ukryte po kopiowaniu`).toBeHidden();
+    await expect(wiersz.getByText(dokladnie("Paste into Claude Desktop → Code tab")), `${opis}: podpis ukryty po kopiowaniu`).toBeHidden();
+    const ramkaPtaszka = potwierdzenie.locator(".inst-ico");
+    await expect(ramkaPtaszka, `${opis}: ptaszek w ramce`).toBeVisible();
+    expect(await ramkaPtaszka.evaluate((el) => getComputedStyle(el).borderTopWidth), `${opis}: ramka ptaszka`).not.toBe("0px");
     await expect
       .poll(() => ptaszek.isVisible(), { intervals: [100], timeout: 5000, message: `${opis}: ptaszek znika` })
       .toBe(false);
@@ -338,6 +371,7 @@ test("krok 10 — trzy przyciski „Install maestro” z dwiema opcjami, bez for
     await expect(potwierdzenie, `${opis}: po zniknięciu bez „Prompt copied”`).not.toContainText("Prompt copied");
     expect(czas, `${opis}: ptaszek znika po około 2 s`).toBeGreaterThanOrEqual(1500);
     expect(czas, `${opis}: ptaszek znika po około 2 s`).toBeLessThanOrEqual(3500);
+    await expect(kopiuj, `${opis}: wiersz wraca do „Copy setup prompt”`).toBeVisible();
 
     // Zamknięcie ponownym kliknięciem albo klawiszem Escape.
     if (zamknij === "Escape") {
@@ -350,4 +384,20 @@ test("krok 10 — trzy przyciski „Install maestro” z dwiema opcjami, bez for
     await expect(panel, `${opis}: opcje ukryte (${zamknij})`).toBeHidden();
   }
   expect(panele.size, "każdy przycisk ma własny panel opcji").toBe(3);
+
+  // Zamykanie jak w makiecie: kliknięcie poza menu i otwarcie menu w innym miejscu.
+  const [naglowek, hero, dol] = miejsca.map(({ obszar }) => obszar.getByRole("button", { name: dokladnie("Install maestro") }));
+  const panelPrzycisku = async (przycisk: typeof naglowek) =>
+    page.locator(`[id="${(await przycisk.getAttribute("aria-controls")) ?? ""}"]`);
+  await hero.click();
+  await expect(await panelPrzycisku(hero), "hero: opcje widoczne").toBeVisible();
+  await page.locator("h1").click();
+  await expect(hero, "hero: zamknięty kliknięciem poza menu").toHaveAttribute("aria-expanded", "false");
+  await expect(await panelPrzycisku(hero), "hero: opcje ukryte po kliknięciu poza menu").toBeHidden();
+  await naglowek.click();
+  await expect(naglowek, "nagłówek: rozwinięty").toHaveAttribute("aria-expanded", "true");
+  await dol.click();
+  await expect(dol, "sekcja na dole: rozwinięta").toHaveAttribute("aria-expanded", "true");
+  await expect(naglowek, "nagłówek: zamknięty po otwarciu menu na dole").toHaveAttribute("aria-expanded", "false");
+  await expect(await panelPrzycisku(naglowek), "nagłówek: opcje ukryte po otwarciu menu na dole").toBeHidden();
 });

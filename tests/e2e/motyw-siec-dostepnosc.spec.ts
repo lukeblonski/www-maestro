@@ -240,7 +240,7 @@ test("krok 13 — kontrast co najmniej 4.5:1 przy systemowym motywie jasnym i ci
     await koniec.getByRole("button", { name: dokladnie("Install maestro") }).click();
     await expect(koniec.getByRole("button", { name: dokladnie("Copy setup prompt") })).toBeVisible();
     problemy.push(
-      ...(await zmierzKontrast(page, "#waitlist .install-panel button, #waitlist .install-panel a, #waitlist .install-panel p", system)),
+      ...(await zmierzKontrast(page, "#waitlist .inst-menu button, #waitlist .inst-menu a, #waitlist .inst-menu p, #waitlist .inst-menu small", system)),
     );
     await koniec.getByRole("button", { name: dokladnie("Copy setup prompt") }).click();
     await expect(koniec.getByRole("status"), "„Prompt copied” po kopiowaniu").toHaveText(dokladnie("Prompt copied"));

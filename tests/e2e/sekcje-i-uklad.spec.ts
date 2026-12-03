@@ -304,7 +304,7 @@ test("krok 3 — brak poziomego przewijania, porównanie w dwóch kolumnach albo
   }
 });
 
-test("krok 4 — nagłówek z logo i przyciskiem Install maestro, bez innej nawigacji", async ({ page }) => {
+test("krok 4 — nagłówek z logo i przyciskiem Install maestro, bez innej nawigacji", async ({ page }, testInfo) => {
   await otworzStrone(page);
   await poHydracji(page);
 
@@ -332,6 +332,27 @@ test("krok 4 — nagłówek z logo i przyciskiem Install maestro, bez innej nawi
   await expect(naglowek.getByRole("button", { name: dokladnie("Copy setup prompt") })).toBeVisible();
   await expect(linki, "linki w nagłówku po rozwinięciu").toHaveCount(2);
   await expect(naglowek.getByRole("link", { name: dokladnie("Start in Claude.ai") })).toBeVisible();
+
+  // Na telefonie (360 i 390 px) rozwinięte menu z nagłówka mieści się w oknie, bez przewijania w bok.
+  if (testInfo.project.name === "telefon-360") {
+    const menu = page.locator(`[id="${(await instaluj.getAttribute("aria-controls")) ?? ""}"]`);
+    const wysokosc = page.viewportSize()?.height ?? 740;
+    for (const szerokosc of [360, 390]) {
+      await page.setViewportSize({ width: szerokosc, height: wysokosc });
+      await expect(menu, `${szerokosc} px: menu widoczne`).toBeVisible();
+      const ramka = await menu.boundingBox();
+      expect(ramka, `${szerokosc} px: ramka menu`).not.toBeNull();
+      expect(ramka!.x, `${szerokosc} px: lewa krawędź menu w oknie`).toBeGreaterThanOrEqual(0);
+      expect(ramka!.x + ramka!.width, `${szerokosc} px: prawa krawędź menu w oknie`).toBeLessThanOrEqual(szerokosc);
+      const dokument = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+      }));
+      expect(dokument.scrollWidth, `${szerokosc} px: scrollWidth przy rozwiniętym menu`).toBeLessThanOrEqual(
+        dokument.clientWidth,
+      );
+    }
+  }
 
   for (const rola of ["navigation", "menu", "menubar"] as const) {
     await expect(naglowek.getByRole(rola, { includeHidden: true }), `rola ${rola} w nagłówku`).toHaveCount(0);

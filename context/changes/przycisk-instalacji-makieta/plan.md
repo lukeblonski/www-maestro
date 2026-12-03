@@ -80,6 +80,11 @@ Przycisk „Install maestro” w nagłówku, hero i sekcji na dole dostaje ukła
 
 > Append-only. One entry per departure from the plan, written in the same commit as the phase. See `references/progress-format.md`.
 
+- **PC1 (Phase 1)**: Teksty „Or start in your browser” i „Claude explains everything first” dopisane do c.install w lib/content.ts
+  - **Why**: teksty przycisku są w lib/content.ts, nie w komponencie; plan nie wymienił tego pliku
+  - **Criteria**: C3
+  - **Files**: `lib/content.ts`
+
 ## Progress
 
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles.
@@ -88,10 +93,10 @@ Przycisk „Install maestro” w nagłówku, hero i sekcji na dole dostaje ukła
 
 #### Automated
 
-- [ ] 1.1 Krok 10: strzałka, ikony, podpisy, wiersz po kopiowaniu i zamykanie poza menu w trzech miejscach
-- [ ] 1.2 Krok 4: menu z nagłówka w oknie przy 360 i 390 px
-- [ ] 1.3 Krok 13: kontrast menu pod nową klasą
-- [ ] 1.4 Sprawdzenie typów
+- [x] 1.1 Krok 10: strzałka, ikony, podpisy, wiersz po kopiowaniu i zamykanie poza menu w trzech miejscach
+- [x] 1.2 Krok 4: menu z nagłówka w oknie przy 360 i 390 px
+- [x] 1.3 Krok 13: kontrast menu pod nową klasą
+- [x] 1.4 Sprawdzenie typów
 
 ### Phase 2: Porównanie z makietą i zrzuty
 

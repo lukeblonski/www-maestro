@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
-import { Check } from "lucide-react";
 import { content as c } from "@/lib/content";
 
 /**
@@ -78,20 +77,52 @@ export function FAQ() {
   );
 }
 
+/** Copy and check icons of the "Copy setup prompt" row, the Claude mark and the button arrow, from the mockup. */
+function CopyIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ClaudeIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 /**
- * "Install maestro" with two options in a disclosure panel (no menu roles). The panel is in
- * the HTML from the start, hidden until the button is clicked; a second click or Escape
- * closes it. "Copy setup prompt" puts the prompt on the clipboard and shows a check mark with
- * "Prompt copied" for 2 s; "Start in Claude.ai" opens Claude.ai with the prompt in a new tab.
+ * "Install maestro" with two options in a disclosure panel (no menu roles), laid out as in the
+ * mockup v3 (context/changes/przycisk-instalacji-makieta/makieta/). The panel is in the HTML from
+ * the start, hidden until the button is clicked; a second click, a click anywhere outside it
+ * (also on another "Install maestro") or Escape closes it. "Copy setup prompt" puts the prompt on
+ * the clipboard and turns the whole row into a check mark with "Prompt copied" for 2 s;
+ * "Start in Claude.ai" opens Claude.ai with the prompt in a new tab.
  */
-export function InstallButton({ align = "start" }: { align?: "start" | "end" }) {
+export function InstallButton({ place }: { place: "top" | "hero" | "close" }) {
   const t = c.install;
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const id = useId();
   const panelId = `${id}-options`;
+  const copyId = `${id}-copy`;
   const noteId = `${id}-note`;
+  const claudeId = `${id}-claude`;
+  const claudeNoteId = `${id}-claude-note`;
   useEffect(() => {
     if (!open) return;
     function onKey(e: KeyboardEvent) {
@@ -99,8 +130,16 @@ export function InstallButton({ align = "start" }: { align?: "start" | "end" }) 
       setOpen(false);
       button.current?.focus();
     }
+    function onClick(e: MouseEvent) {
+      if (e.target instanceof Node && root.current?.contains(e.target)) return;
+      setOpen(false);
+    }
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    document.addEventListener("click", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onClick);
+    };
   }, [open]);
   useEffect(() => {
     if (!copied) return;
@@ -116,39 +155,74 @@ export function InstallButton({ align = "start" }: { align?: "start" | "end" }) 
     }
   }
   return (
-    <div className={align === "end" ? "install install-end" : "install"}>
+    <div ref={root} className={`inst inst-${place}`}>
       <button
         ref={button}
         type="button"
-        className="btn"
+        className="btn inst-btn"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((was) => !was)}
       >
         {t.button}
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
       </button>
-      <div id={panelId} className="install-panel" hidden={!open}>
-        <div className="install-item">
-          <button type="button" className="install-option" aria-describedby={noteId} onClick={copy}>
-            {t.copy}
-          </button>
-          <p id={noteId} className="install-note">
-            {t.copyNote}
-          </p>
-          <p className="install-copied" role="status" aria-live="polite">
+      <div id={panelId} className="inst-menu" hidden={!open}>
+        <button
+          type="button"
+          className="inst-item inst-copy"
+          aria-labelledby={copyId}
+          aria-describedby={noteId}
+          onClick={copy}
+        >
+          <span className="inst-face" hidden={copied}>
+            <span className="inst-ico">
+              <CopyIcon />
+            </span>
+            <span className="inst-txt">
+              <b id={copyId} className="inst-t">
+                {t.copy}
+              </b>
+              <small id={noteId}>{t.copyNote}</small>
+            </span>
+          </span>
+          <span className="inst-status" role="status" aria-live="polite">
             {copied ? (
               <>
-                <Check aria-hidden="true" />
-                {t.copied}
+                <span className="inst-ico inst-ico-ok">
+                  <CheckIcon />
+                </span>
+                <span className="inst-txt">
+                  <b className="inst-t">{t.copied}</b>
+                </span>
               </>
             ) : null}
-          </p>
-        </div>
-        <div className="install-item">
-          <a className="install-option" href={t.claudeUrl} target="_blank" rel="noopener noreferrer">
-            {t.claude}
-          </a>
-        </div>
+          </span>
+        </button>
+        <p className="inst-sep">{t.browser}</p>
+        <a
+          className="inst-item"
+          href={t.claudeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-labelledby={claudeId}
+          aria-describedby={claudeNoteId}
+        >
+          <span className="inst-ico">
+            <ClaudeIcon />
+          </span>
+          <span className="inst-txt">
+            <b id={claudeId} className="inst-t">
+              {t.claude}
+            </b>
+            <small id={claudeNoteId}>{t.claudeNote}</small>
+          </span>
+          <span className="inst-arrow" aria-hidden="true">
+            ↗
+          </span>
+        </a>
       </div>
     </div>
   );

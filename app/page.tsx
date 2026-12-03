@@ -15,7 +15,7 @@ export default function Home() {
           <a className="brand-link" href="#top" aria-label={c.ui.brandHome}>
             <Brand />
           </a>
-          <InstallButton align="end" />
+          <InstallButton place="top" />
         </div>
       </header>
 
@@ -27,7 +27,7 @@ export default function Home() {
           </h1>
           <p className="lead">{c.hero.lead}</p>
           <div className="hero-actions">
-            <InstallButton />
+            <InstallButton place="hero" />
             <a className="btn btn-line" href="#why">
               {c.hero.secondary}
             </a>
@@ -127,9 +127,7 @@ export default function Home() {
         <div className="close-in pad">
           <h2>{c.waitlist.title}</h2>
           <p className="lead">{c.waitlist.description}</p>
-          <div className="close-actions">
-            <InstallButton />
-          </div>
+          <InstallButton place="close" />
           <p className="word" aria-hidden="true">
             {PRODUCT_NAME.toLowerCase()}
           </p>
