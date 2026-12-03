@@ -3,17 +3,18 @@
 Plik pisze tylko autopilot (scripts/autopilot.py) przy każdym scaleniu do wersji próbnej i każdym wdrożeniu; nie zmieniaj go ręcznie.
 
 - stan: produkcyjna
-- produkcja: 129fe09535a83d5431f0fdb9b8ca485a1c951a94
+- produkcja: b264db5f774b4fcd657bcb3c19962f89efcc8f0a
 
 ## Na produkcji
 
 - wszystko do commitu c01146a07c6275ee6d1c71ef256a50f992868175
 - instalacja-przez-agenta · Strona pod runmaestro.si z przyciskiem Install maestro i setup.md · commit 2d5158046957ab326cbfda9838e75a7639949d95
 - przejscie-20261202-2231 · Przejście na produkcję · commit 4ec0759074b8c69626f7f4d788e844cb5c78b059
+- przycisk-instalacji-makieta · Przycisk „Install maestro” i jego menu jak w makiecie v3 · commit 3547ded283122a93a977da311dd256d3e771da4c
 
 ## Czeka w próbnej
 
-- przycisk-instalacji-makieta · Przycisk „Install maestro” i jego menu jak w makiecie v3 · commit 3547ded283122a93a977da311dd256d3e771da4c
+Brak.
 
 ## Poprawka czeka na wdrożenie
 
