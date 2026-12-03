@@ -49,7 +49,7 @@ Then:
 - No Hostinger connector yet → ask the person whether they already have a server on Hostinger. Yes → "Connect Hostinger" first, then come back here. No → "Server".
 - A session `maestro-install` exists → an installation is running (the session ends together with the installer, see "Install or update"). Go back to it: read its screen and the log and continue from "Sign-ins". Do not start the installer again.
 - No session `maestro-install`, but the file `/root/maestro-install.start` exists → an installation started from an earlier conversation has already ended. Do not start the installer again: go to "Result".
-- Maestro is on the server → this is an update: go to "Install or update" without installing the operating system.
+- Maestro is on the server → this is an update: go to "Install or update" without installing the operating system. Run the installer even when the server already has the newest release: the installer updates and repairs maestro, so "already up to date" is never a reason to skip it.
 - No server → "Server". A server where SSH works and shows no traces of maestro → "SSH key and system". Never offer to erase the disk of a server you could not check over SSH.
 
 The person may start a new conversation with the same prompt at any time (for example after closing the laptop). This section is how you pick up where things are.
