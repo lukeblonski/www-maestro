@@ -102,7 +102,7 @@ Przycisk „Install maestro” w nagłówku, hero i sekcji na dole dostaje ukła
 
 #### Automated
 
-- [x] 2.1 Testy „wygląd jak makieta” przechodzą przy 1280, 1440, 360 i 390 px
-- [x] 2.2 Testy „wygląd jak makieta” na kodzie strony z c8aad79 kończą się błędem w każdym przypadku (wyglad-s06.txt)
-- [x] 2.3 Zrzuty strony i makiety dla każdej kombinacji w zrzuty/
-- [x] 2.4 Verify, testy kroków 1–15 i zakres plików zmiany
+- [x] 2.1 Testy „wygląd jak makieta” przechodzą przy 1280, 1440, 360 i 390 px — 9b47075
+- [x] 2.2 Testy „wygląd jak makieta” na kodzie strony z c8aad79 kończą się błędem w każdym przypadku (wyglad-s06.txt) — 9b47075
+- [x] 2.3 Zrzuty strony i makiety dla każdej kombinacji w zrzuty/ — 9b47075
+- [x] 2.4 Verify, testy kroków 1–15 i zakres plików zmiany — 9b47075
