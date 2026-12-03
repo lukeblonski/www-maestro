@@ -81,4 +81,5 @@ Blok pozycji z `context/foundation/roadmap.md` (S-08), dosłownie:
 Źródło: prośba człowieka przez Maestro 2026-12-03, roadmapa S-08 na `proba`, gałąź `setup-aktualizacja-zawsze`.
 
 ## Pytania do człowieka
-
+- rodzaj: eskalacja · krok: intent · pytanie: akceptacja opisu zmiany setup-aktualizacja-zawsze: Nie zbuduję: nic z prośby nie zostaje pominięte; kodu strony, przycisku, tekstów i instalatora zmiana nie rusza. Rekomendacja: zaakceptować i budować. To najmniejsza wersja, która domyka problem z przebiegu B (I14). Maestro: opis zgadza się z Twoim „Tak, publikuj”, nic ponad to. Pytanie: Akceptujesz ten opis zmiany strony (S-08 setup-aktualizacja-zawsze)? (odpowiedź człowieka: „Akceptuję i buduj (Recommended)” — „Akceptuję opis zmiany setup-aktualizacja-zawsze; budowa, potem publikacja (zgoda już jest), potem powtórka B przez Maestro.”) · rekomendacja: zaakceptować i budować · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 20 pytaj mnie (akceptacja opisu „Co zbuduję” zmiany)
+- rodzaj: publikacja · krok: intent · pytanie: Publikujemy poprawkę setup.md na runmaestro.si? (odpowiedź człowieka: „Tak, publikuj (Recommended)” — „Tak, publikuj poprawkę setup.md na runmaestro.si.”) · rekomendacja: publikujemy · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 13 pytaj mnie (publikacja)
