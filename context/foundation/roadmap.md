@@ -36,6 +36,7 @@ Maestro ma jednostronicową, angielską stronę zapowiedzi, publikowaną automat
 | S-05 | poprawki-tresci-strony | odwiedzający czyta poprawione zdania sekcji, porównania i FAQ (zabezpieczenia Maestro, sprawdzanie zmian, powiadomienia, 3 nowe pytania FAQ, „We don’t charge you anything for Maestro.”) | S-04 | FR-009, FR-017, FR-022, FR-023 | done |
 | S-06 | instalacja-przez-agenta | odwiedzający na https://runmaestro.si/ klika „Install maestro” i kopiuje prompt instalacji albo otwiera go w Claude.ai, a Claude czyta instrukcję z https://runmaestro.si/setup.md; strona bez prefiksu `/www-maestro`, bez formularza zapisu, z nowymi tekstami | S-05 | FR-009, FR-017, FR-018, FR-021, FR-025, FR-026, FR-027 | done |
 | S-07 | przycisk-instalacji-makieta | odwiedzający widzi i używa przycisku „Install maestro” w nagłówku, w hero i w sekcji na dole tak jak w makiecie v3 przyjętej przez Luke'a 2026-12-02: strzałka ⌄/⌃, opcje z ikonami w ramce, linia i podpis „Or start in your browser”, „Start in Claude.ai” z podpisem i ↗, po kopiowaniu cały wiersz z ptaszkiem i „Prompt copied” przez 2 s, na komputerze i na telefonie | S-06 | FR-025, FR-028 | todo |
+| S-08 | setup-aktualizacja-zawsze | Claude odwiedzającego, który drugi raz wkleja prompt na serwerze z maestro, uruchamia instalator także przy najnowszej wersji, bo `/setup.md` tak mówi | S-06 | FR-026 | todo |
 
 ## Baseline
 
@@ -182,6 +183,22 @@ Brak. Narzędzie testów, ustawienia ekranów 360 px i 1280 px oraz podawanie zb
 - **Risk:** porównanie wyglądu zbyt luźne przepuści dzisiejsze menu, zbyt ścisłe zablokuje drobne różnice fontu; test musi nie przejść na dzisiejszym menu. Publikacja czeka na osobne „tak” Luke'a.
 - **Status:** todo
 
+### S-08: setup.md uruchamia instalator także przy najnowszej wersji
+
+- **Outcome:** pod https://runmaestro.si/setup.md leży instrukcja równa szkicowi laboratorium z nową linią: na serwerze z maestro agent uruchamia instalator także wtedy, gdy serwer ma najnowsze wydanie, bo instalator aktualizuje i naprawia maestro. Reszta strony bez zmian.
+- **Change ID:** setup-aktualizacja-zawsze
+- **Prośba człowieka:** poprawka setup.md na runmaestro.si po przebiegu B pozycji laboratorium S-90 (agent przy tej samej wersji nie uruchomił instalatora): `public/setup.md` dosłownie z `git -C /home/factory/fabryka show instalacja-przez-agenta:context/changes/instalacja-przez-agenta/setup.md` (commit 13c9c9b6), publikacja na runmaestro.si. Zgoda człowieka 2026-12-03 na publikację: „Tak, publikuj (Recommended)” („Tak, publikuj poprawkę setup.md na runmaestro.si.”).
+- **PRD refs:** FR-026 (PRD, „Zmiana po przejęciu: instalacja maestro przez agenta”)
+- **Zakres:** `public/setup.md`; test kroku 14 porównuje `/setup.md` z plikiem laboratorium jak dotąd.
+- **Prerequisites:** S-06
+- **Parallel with:** —
+- **Blockers:** —
+- **Unknowns:** —
+- **Potrzebuje:** nic
+- **Na żywo:** setup-md (czyta tylko stronę)
+- **Risk:** zmienia publiczną instrukcję, którą czytają obcy; publikacja po „tak” Luke'a z 2026-12-03.
+- **Status:** todo
+
 ## Backlog Handoff
 
 | Roadmap ID | Change ID               | Suggested issue title                                                        | Ready for `/10x-plan` | Notes |
@@ -193,6 +210,7 @@ Brak. Narzędzie testów, ustawienia ekranów 360 px i 1280 px oraz podawanie zb
 | S-05       | poprawki-tresci-strony  | Poprawki treści strony: zabezpieczenia, sprawdzanie zmian, porównanie i 3 nowe pytania FAQ | no (intencja do akceptacji) | Budowa dopiero na słowo człowieka „buduj” |
 | S-06       | instalacja-przez-agenta | Przycisk „Install maestro”, setup.md i strona pod runmaestro.si | yes (akceptacja 2026-12-02) | Scalenie dopiero po osobnym „tak” Luke'a |
 | S-07       | przycisk-instalacji-makieta | Przycisk „Install maestro” zgodny z makietą v3 (wygląd i stany, komputer i telefon) | yes (prośba człowieka 2026-12-03) | Publikacja dopiero po osobnym „tak” Luke'a |
+| S-08       | setup-aktualizacja-zawsze | setup.md uruchamia instalator także przy najnowszej wersji | yes (prośba człowieka 2026-12-03) | Publikacja po „tak” Luke'a z 2026-12-03 |
 
 ## Open Roadmap Questions
 
