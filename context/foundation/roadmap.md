@@ -189,7 +189,7 @@ Brak. Narzędzie testów, ustawienia ekranów 360 px i 1280 px oraz podawanie zb
 - **Change ID:** setup-aktualizacja-zawsze
 - **Prośba człowieka:** poprawka setup.md na runmaestro.si po przebiegu B pozycji laboratorium S-90 (agent przy tej samej wersji nie uruchomił instalatora): `public/setup.md` dosłownie z `git -C /home/factory/fabryka show instalacja-przez-agenta:context/changes/instalacja-przez-agenta/setup.md` (commit 13c9c9b6), publikacja na runmaestro.si. Zgoda człowieka 2026-12-03 na publikację: „Tak, publikuj (Recommended)” („Tak, publikuj poprawkę setup.md na runmaestro.si.”).
 - **PRD refs:** FR-026 (PRD, „Zmiana po przejęciu: instalacja maestro przez agenta”)
-- **Zakres:** `public/setup.md`; test kroku 14 porównuje `/setup.md` z plikiem laboratorium jak dotąd.
+- **Zakres:** `public/setup.md` (kopia pliku laboratorium z commitu 13c9c9b6); test bez przeglądarki w `tests/repo/` sprawdza zdanie o uruchomieniu instalatora; test kroku 14 porównuje `/setup.md` z `public/setup.md` jak dotąd.
 - **Prerequisites:** S-06
 - **Parallel with:** —
 - **Blockers:** —
