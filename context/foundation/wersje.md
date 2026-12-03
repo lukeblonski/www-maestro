@@ -13,7 +13,7 @@ Plik pisze tylko autopilot (scripts/autopilot.py) przy każdym scaleniu do wersj
 
 ## Czeka w próbnej
 
-Brak.
+- przycisk-instalacji-makieta · Przycisk „Install maestro” i jego menu jak w makiecie v3 · commit 3547ded283122a93a977da311dd256d3e771da4c
 
 ## Poprawka czeka na wdrożenie
 
