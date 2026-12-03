@@ -14,7 +14,7 @@ Plik pisze tylko autopilot (scripts/autopilot.py) przy każdym scaleniu do wersj
 
 ## Czeka w próbnej
 
-Brak.
+- setup-aktualizacja-zawsze · setup.md uruchamia instalator także przy najnowszej wersji · commit 6cd38953ae0bf854c741ef407b636993a0904304
 
 ## Poprawka czeka na wdrożenie
 
