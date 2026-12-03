@@ -1,7 +1,7 @@
 ---
 change_id: przycisk-instalacji-makieta
 title: Przycisk „Install maestro” i jego menu jak w makiecie v3
-status: new
+status: planned
 created: 2026-12-03
 updated: 2026-12-03
 archived_at: null
@@ -117,6 +117,8 @@ Blok pozycji z `context/foundation/roadmap.md` (S-07), dosłownie:
 
 - rodzaj: inne · krok: intent · pytanie: Jak dokładnie makieta układa menu z nagłówka przy 360–390 px · rekomendacja: układ z reguł CSS makiety, porównany w teście z makietą przy tej samej szerokości · wybór: rekomendacja · rozstrzygnął: agent · granica: 19 sam
 - rodzaj: eskalacja · krok: intent · pytanie: akceptacja opisu zmiany przycisk-instalacji-makieta: Twój opis „Co zbuduję” pokazałem w całości. Pytanie w okienku (bez odpowiedzi, człowiek odpisał wiadomością): „Nie zbuduję: adresu instrukcji z makiety (raw.githubusercontent.com); link zostaje z adresem runmaestro.si; reszty strony nie ruszam. Rekomendacja: akceptuj, z jedną poprawką. Próg 2% liczony na cały przycisk z menu przepuści drobne braki. Sama strzałka ⌄ to mniej niż 1% punktów zamkniętego przycisku, więc test stanu zamkniętego przeszedłby na dzisiejszej stronie. Poprawka: test ma nie przechodzić na dzisiejszej stronie osobno w każdym stanie i przy każdej z sześciu różnic, łącznie ze strzałką na zamkniętym przycisku. Pytanie: Czy akceptujesz ten opis, zmianę PRD i roadmapy oraz sprawdzanie strony po publikacji (bez automatycznego cofania)?” Potem człowiek zakwestionował akceptowanie PRD i roadmapy („Co ja mam kurwa akceptować zmianę PRD i roadmapy tylko dlatego, że kurwa trzeba zrobić, żeby przycisk kurwa działał tak jak w makiecie?”), więc Maestro zapytał już tylko zwykłym zdaniem: „Twojego słowa potrzebuję tylko na jedno: czy Factory ma budować poprawkę przycisku według makiety. Test ma przy tym nie przechodzić na dzisiejszej stronie w żadnym stanie, także gdy brakuje samej strzałki na zamkniętym przycisku. Budować?” (odpowiedź człowieka: „To jak to wszystko działa, to jest kurwa żenujący przykład tego. Jak to jest wszystko chujowo skonstruowane i nie ma prawa się kurwa udać z prawdziwymi użytkownikami. Buduj kurwa tą stronę tak, jak miała być od początku zrobiona.”) · rekomendacja: akceptacja · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 20 pytaj mnie
+- rodzaj: kryterium · krok: plan · pytanie: Jaki dokładnie próg ma porównanie zrzutów strony z makietą (widoczne) · rekomendacja: piksel różny przy różnicy kanału ponad 24 z 255; zrzut nie przechodzi przy ponad 0,05% różnych pikseli albo różnicy rozmiaru ponad 1 px, a menu także przy przesunięciu względem przycisku ponad 1 px (sama strzałka ⌄ i położenie menu na telefonie przekraczają próg) · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: plan · pytanie: Czy nieudane kopiowanie ma pokazywać „Copy failed. Try again” ze skryptu makiety (widoczne) · rekomendacja: nie, zostaje jak w S-06 (wiersz bez zmian), bo opis zmiany i zrzuty makiety tego stanu nie mają · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Zatrzymania autopilota
 
