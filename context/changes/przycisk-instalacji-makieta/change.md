@@ -1,7 +1,7 @@
 ---
 change_id: przycisk-instalacji-makieta
 title: Przycisk „Install maestro” i jego menu jak w makiecie v3
-status: implemented
+status: impl_reviewed
 created: 2026-12-03
 updated: 2026-12-03
 archived_at: null
@@ -124,3 +124,13 @@ Blok pozycji z `context/foundation/roadmap.md` (S-07), dosłownie:
 
 - czas: 2026-12-03 06:49 · krok: start · powód: polecenie python3 /home/factory/fabryka/skills/intent/scripts/check_intent.py context/changes/przycisk-instalacji-makieta/change.md; git symbolic-ref --short -q HEAD; git rev-parse --verify -q refs/heads/main; test ! -e context/changes/przycisk-instalacji-makieta/research.md zakończyło się kodem 1:… · zrobiono: — · skutek: —
 - czas: 2026-12-03 07:09 · krok: implement · powód: odmowa uprawnień: Bash: cd /home/factory/fabryka && sed -n '/^## Ścieżki/,/^## [^Ś]/p' docs/zgoda-czlowieka.md | head -40; grep -n -A12 '^6\.' docs/zasady-budowy.md | head -30 · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
+
+## Decyzje triage
+
+### context/changes/przycisk-instalacji-makieta/reviews/impl-review.md
+
+- F1 — Sprawdzenie na żywo `przycisk-instalacji` nie przechodzi na nowych znacznikach menu (CRITICAL, scripts/strona-na-zywo.mjs:277-279 wobec components/interactive.tsx:199-261): AUTO-FIX (normalne używanie): Sprawdzenie `przycisk-instalacji` z kroków 4 i 10 scenariusza daje 9 braków na zbudowanej stronie, więc publikacja zatrzyma się na `przed-publikacja`; Fix A zostaje w granicach intencji, a Fix B zmienia sprawdzenie na żywo, którego „Czego nie robimy” zabrania ruszać, dlatego A. · commit 0033c8e
+- F2 — `lucide-react` nie jest już używany (OBSERVATION, package.json:17): AUTO-SKIP (styl): Nieużywany już `lucide-react` i opisy stosu w dokumentach nie psują żadnego zachowania strony ani kryterium, a pakietu nie da się usunąć w tej zmianie, bo `package.json` musi zostać jak w `5e4dcac` („krok 16”).
+- F3 — Kliknięcie wewnątrz menu nie zamyka go, a w makiecie zamyka (OBSERVATION, components/interactive.tsx:133-136): AUTO-SKIP (przypadek szczególny): Intencja wylicza zamykanie przyciskiem, kliknięciem poza menu i Escape i tak działa C5, a menu otwarte po powrocie z karty Claude.ai nie łamie żadnego kryterium ani kroku scenariusza.
+- F4 — Dostępność stanu po kopiowaniu (OBSERVATION, components/interactive.tsx:200-218): AUTO-SKIP (przypadek szczególny): C4 wymaga „Prompt copied” w obszarze `role="status"` i przechodzi; odczyt zależy od konkretnego czytnika, plan wybrał układ świadomie, a pełny audyt dostępności jest w Non-Goals PRD.
+- F5 — Zamykanie dotknięciem poza menu na iPhonie niesprawdzone (OBSERVATION, components/interactive.tsx:138): AUTO-SKIP (przypadek szczególny): Zachowanie iOS Safari to niepotwierdzone przypuszczenie o jednej przeglądarce, a mechanizm jest taki sam jak w zaakceptowanej makiecie i menu dalej zamyka się przyciskiem.
