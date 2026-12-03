@@ -1,0 +1,1019 @@
+
+> moonshot-landing@1.0.0 test:e2e
+> bash scripts/test-e2e.sh --grep wygląd jak makieta
+
+Budowa strony bez prefiksu…
+
+> moonshot-landing@1.0.0 build
+> next build --webpack
+
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.ts took 32ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 4.5s
+  Running TypeScript ...
+  Finished TypeScript in 428ms ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/3) ...
+✓ Generating static pages using 1 worker (3/3) in 200ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+└ ○ /_not-found
+
+
+○  (Static)  prerendered as static content
+
+
+Running 4 tests using 1 worker
+
+  ✘  1 [telefon-360] › tests/e2e/wyglad-jak-makieta.spec.ts:146:3 › krok 4 — wygląd jak makieta (4.2s)
+  ✘  2 [telefon-360] › tests/e2e/wyglad-jak-makieta.spec.ts:146:3 › krok 10 — wygląd jak makieta (5.9s)
+  ✘  3 [komputer-1280] › tests/e2e/wyglad-jak-makieta.spec.ts:146:3 › krok 4 — wygląd jak makieta (2.9s)
+  ✘  4 [komputer-1280] › tests/e2e/wyglad-jak-makieta.spec.ts:146:3 › krok 10 — wygląd jak makieta (5.4s)
+
+
+  1) [telefon-360] › tests/e2e/wyglad-jak-makieta.spec.ts:146:3 › krok 4 — wygląd jak makieta ──────
+
+    Error: naglowek · zamkniety · 360 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 120.0×38.0 px zamiast 144.0×38.0 px; 7306 różnych pikseli z 41580 (próg 20)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: naglowek · rozwiniety · 360 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 120.0×38.0 px zamiast 144.0×38.0 px; 7306 różnych pikseli z 41580 (próg 20)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: naglowek · rozwiniety · 360 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×124.4 px zamiast 320.0×172.6 px; 148583 różnych pikseli z 418880 (próg 209); menu przesunięte względem przycisku o -32.0, 0.0 px"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: naglowek · po-kopiowaniu · 360 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 120.0×38.0 px zamiast 144.0×38.0 px; 7306 różnych pikseli z 41580 (próg 20)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: naglowek · po-kopiowaniu · 360 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×154.0 px zamiast 320.0×166.8 px; 69443 różnych pikseli z 403920 (próg 201); menu przesunięte względem przycisku o -32.0, 0.0 px"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: naglowek · zamkniety · 390 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 120.0×38.0 px zamiast 144.0×38.0 px; 7376 różnych pikseli z 41580 (próg 20)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: naglowek · rozwiniety · 390 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 120.0×38.0 px zamiast 144.0×38.0 px; 7376 różnych pikseli z 41580 (próg 20)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: naglowek · rozwiniety · 390 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×124.4 px zamiast 320.0×172.6 px; 148622 różnych pikseli z 418880 (próg 209); menu przesunięte względem przycisku o -32.0, 0.0 px"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: naglowek · po-kopiowaniu · 390 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 120.0×38.0 px zamiast 144.0×38.0 px; 7376 różnych pikseli z 41580 (próg 20)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: naglowek · po-kopiowaniu · 390 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×154.0 px zamiast 320.0×166.8 px; 69748 różnych pikseli z 403920 (próg 201); menu przesunięte względem przycisku o -32.0, 0.0 px"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error Context: node_modules/.cache/playwright-wyniki/wyglad-jak-makieta-krok-4-—-wygląd-jak-makieta-telefon-360/error-context.md
+
+  2) [telefon-360] › tests/e2e/wyglad-jak-makieta.spec.ts:146:3 › krok 10 — wygląd jak makieta ─────
+
+    Error: hero · zamkniety · 360 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "5351 różnych pikseli z 128480 (próg 64)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: hero · rozwiniety · 360 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "5351 różnych pikseli z 128480 (próg 64)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: hero · rozwiniety · 360 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×124.4 px zamiast 320.0×172.6 px; 146844 różnych pikseli z 418880 (próg 209)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: hero · po-kopiowaniu · 360 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "5351 różnych pikseli z 128480 (próg 64)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: hero · po-kopiowaniu · 360 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×154.0 px zamiast 320.0×166.8 px; 72352 różnych pikseli z 406560 (próg 203)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · zamkniety · 360 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 153.0×51.6 px zamiast 177.0×51.6 px; 10053 różnych pikseli z 69641 (próg 34)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · rozwiniety · 360 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 153.0×51.6 px zamiast 177.0×51.6 px; 10056 różnych pikseli z 69641 (próg 34)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · rozwiniety · 360 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×124.4 px zamiast 320.0×172.6 px; 149234 różnych pikseli z 421520 (próg 210)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · po-kopiowaniu · 360 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 153.0×51.6 px zamiast 177.0×51.6 px; 10056 różnych pikseli z 69641 (próg 34)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · po-kopiowaniu · 360 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×154.0 px zamiast 320.0×166.8 px; 69611 różnych pikseli z 406560 (próg 203)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: hero · zamkniety · 390 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "5288 różnych pikseli z 133705 (próg 66)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: hero · rozwiniety · 390 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "5287 różnych pikseli z 133705 (próg 66)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: hero · rozwiniety · 390 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×124.4 px zamiast 320.0×172.6 px; 149284 różnych pikseli z 421520 (próg 210)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: hero · po-kopiowaniu · 390 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "5287 różnych pikseli z 133705 (próg 66)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: hero · po-kopiowaniu · 390 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×154.0 px zamiast 320.0×166.8 px; 69317 różnych pikseli z 406560 (próg 203)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · zamkniety · 390 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 153.0×51.6 px zamiast 177.0×51.6 px; 10057 różnych pikseli z 69641 (próg 34)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · rozwiniety · 390 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 153.0×51.6 px zamiast 177.0×51.6 px; 10057 różnych pikseli z 69641 (próg 34)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · rozwiniety · 390 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×124.4 px zamiast 320.0×172.6 px; 149319 różnych pikseli z 421520 (próg 210)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · po-kopiowaniu · 390 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 153.0×51.6 px zamiast 177.0×51.6 px; 10057 różnych pikseli z 69641 (próg 34)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · po-kopiowaniu · 390 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×154.0 px zamiast 320.0×166.8 px; 69630 różnych pikseli z 406560 (próg 203)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error Context: node_modules/.cache/playwright-wyniki/wyglad-jak-makieta-krok-10-—-wygląd-jak-makieta-telefon-360/error-context.md
+
+  3) [komputer-1280] › tests/e2e/wyglad-jak-makieta.spec.ts:146:3 › krok 4 — wygląd jak makieta ────
+
+    Error: naglowek · zamkniety · 1280 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 133.0×42.0 px zamiast 157.0×42.0 px; 1081 różnych pikseli z 6636 (próg 3)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: naglowek · rozwiniety · 1280 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 133.0×42.0 px zamiast 157.0×42.0 px; 1081 różnych pikseli z 6636 (próg 3)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: naglowek · rozwiniety · 1280 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×124.4 px zamiast 320.0×172.6 px; 20574 różnych pikseli z 55533 (próg 27); menu przesunięte względem przycisku o -24.0, 0.0 px"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: naglowek · po-kopiowaniu · 1280 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 133.0×42.0 px zamiast 157.0×42.0 px; 1081 różnych pikseli z 6636 (próg 3)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: naglowek · po-kopiowaniu · 1280 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×154.0 px zamiast 320.0×166.8 px; 10571 różnych pikseli z 53607 (próg 26); menu przesunięte względem przycisku o -24.0, 0.0 px"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: naglowek · zamkniety · 1440 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 133.0×42.0 px zamiast 157.0×42.0 px; 1081 różnych pikseli z 6594 (próg 3)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: naglowek · rozwiniety · 1440 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 133.0×42.0 px zamiast 157.0×42.0 px; 1081 różnych pikseli z 6594 (próg 3)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: naglowek · rozwiniety · 1440 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×124.4 px zamiast 320.0×172.6 px; 20525 różnych pikseli z 55360 (próg 27); menu przesunięte względem przycisku o -24.0, 0.0 px"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: naglowek · po-kopiowaniu · 1440 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 133.0×42.0 px zamiast 157.0×42.0 px; 1081 różnych pikseli z 6594 (próg 3)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: naglowek · po-kopiowaniu · 1440 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×154.0 px zamiast 320.0×166.8 px; 10559 różnych pikseli z 53440 (próg 26); menu przesunięte względem przycisku o -24.0, 0.0 px"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error Context: node_modules/.cache/playwright-wyniki/wyglad-jak-makieta-krok-4-—-wygląd-jak-makieta-komputer-1280/error-context.md
+
+  4) [komputer-1280] › tests/e2e/wyglad-jak-makieta.spec.ts:146:3 › krok 10 — wygląd jak makieta ───
+
+    Error: hero · zamkniety · 1280 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 153.0×51.6 px zamiast 177.0×51.6 px; 1358 różnych pikseli z 9381 (próg 4)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: hero · rozwiniety · 1280 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 153.0×51.6 px zamiast 177.0×51.6 px; 1935 różnych pikseli z 9381 (próg 4)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: hero · rozwiniety · 1280 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×124.4 px zamiast 320.0×172.6 px; 20487 różnych pikseli z 55360 (próg 27)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: hero · po-kopiowaniu · 1280 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 153.0×51.6 px zamiast 177.0×51.6 px; 1358 różnych pikseli z 9381 (próg 4)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: hero · po-kopiowaniu · 1280 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×154.0 px zamiast 320.0×166.8 px; 10964 różnych pikseli z 53760 (próg 26)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · zamkniety · 1280 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 153.0×51.6 px zamiast 177.0×51.6 px; 1408 różnych pikseli z 9434 (próg 4)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · rozwiniety · 1280 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 153.0×51.6 px zamiast 177.0×51.6 px; 1408 różnych pikseli z 9434 (próg 4)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · rozwiniety · 1280 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×124.4 px zamiast 320.0×172.6 px; 20560 różnych pikseli z 55533 (próg 27)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · po-kopiowaniu · 1280 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 153.0×51.6 px zamiast 177.0×51.6 px; 1408 różnych pikseli z 9434 (próg 4)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · po-kopiowaniu · 1280 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×154.0 px zamiast 320.0×166.8 px; 10996 różnych pikseli z 53928 (próg 26)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: hero · zamkniety · 1440 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 153.0×51.6 px zamiast 177.0×51.6 px; 1358 różnych pikseli z 9381 (próg 4)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: hero · rozwiniety · 1440 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 153.0×51.6 px zamiast 177.0×51.6 px; 1935 różnych pikseli z 9381 (próg 4)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: hero · rozwiniety · 1440 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×124.4 px zamiast 320.0×172.6 px; 20837 różnych pikseli z 55680 (próg 27)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: hero · po-kopiowaniu · 1440 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 153.0×51.6 px zamiast 177.0×51.6 px; 1358 różnych pikseli z 9381 (próg 4)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: hero · po-kopiowaniu · 1440 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×154.0 px zamiast 320.0×166.8 px; 10558 różnych pikseli z 53760 (próg 26)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · zamkniety · 1440 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 153.0×51.6 px zamiast 177.0×51.6 px; 1357 różnych pikseli z 9381 (próg 4)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · rozwiniety · 1440 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 153.0×51.6 px zamiast 177.0×51.6 px; 1357 różnych pikseli z 9381 (próg 4)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · rozwiniety · 1440 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×124.4 px zamiast 320.0×172.6 px; 20856 różnych pikseli z 55680 (próg 27)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · po-kopiowaniu · 1440 px · przycisk
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 153.0×51.6 px zamiast 177.0×51.6 px; 1357 różnych pikseli z 9381 (próg 4)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error: dol · po-kopiowaniu · 1440 px · menu
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "zgodny"
+    Received: "rozmiar 320.0×154.0 px zamiast 320.0×166.8 px; 10577 różnych pikseli z 53760 (próg 26)"
+
+      199 |         }
+      200 |         przypadki += 1;
+    > 201 |         expect.soft(problemy.join("; ") || "zgodny", `${miejsce} · ${reszta.join("-")} · ${szerokosc} px · ${element}`).toBe(
+          |                                                                                                                         ^
+      202 |           "zgodny",
+      203 |         );
+      204 |       }
+        at /work/tests/e2e/wyglad-jak-makieta.spec.ts:201:121
+
+    Error Context: node_modules/.cache/playwright-wyniki/wyglad-jak-makieta-krok-10-—-wygląd-jak-makieta-komputer-1280/error-context.md
+
+  4 failed
+    [telefon-360] › tests/e2e/wyglad-jak-makieta.spec.ts:146:3 › krok 4 — wygląd jak makieta ───────
+    [telefon-360] › tests/e2e/wyglad-jak-makieta.spec.ts:146:3 › krok 10 — wygląd jak makieta ──────
+    [komputer-1280] › tests/e2e/wyglad-jak-makieta.spec.ts:146:3 › krok 4 — wygląd jak makieta ─────
+    [komputer-1280] › tests/e2e/wyglad-jak-makieta.spec.ts:146:3 › krok 10 — wygląd jak makieta ────

@@ -93,16 +93,16 @@ Przycisk „Install maestro” w nagłówku, hero i sekcji na dole dostaje ukła
 
 #### Automated
 
-- [x] 1.1 Krok 10: strzałka, ikony, podpisy, wiersz po kopiowaniu i zamykanie poza menu w trzech miejscach
-- [x] 1.2 Krok 4: menu z nagłówka w oknie przy 360 i 390 px
-- [x] 1.3 Krok 13: kontrast menu pod nową klasą
-- [x] 1.4 Sprawdzenie typów
+- [x] 1.1 Krok 10: strzałka, ikony, podpisy, wiersz po kopiowaniu i zamykanie poza menu w trzech miejscach — 87db712
+- [x] 1.2 Krok 4: menu z nagłówka w oknie przy 360 i 390 px — 87db712
+- [x] 1.3 Krok 13: kontrast menu pod nową klasą — 87db712
+- [x] 1.4 Sprawdzenie typów — 87db712
 
 ### Phase 2: Porównanie z makietą i zrzuty
 
 #### Automated
 
-- [ ] 2.1 Testy „wygląd jak makieta” przechodzą przy 1280, 1440, 360 i 390 px
-- [ ] 2.2 Testy „wygląd jak makieta” na kodzie strony z c8aad79 kończą się błędem w każdym przypadku (wyglad-s06.txt)
-- [ ] 2.3 Zrzuty strony i makiety dla każdej kombinacji w zrzuty/
-- [ ] 2.4 Verify, testy kroków 1–15 i zakres plików zmiany
+- [x] 2.1 Testy „wygląd jak makieta” przechodzą przy 1280, 1440, 360 i 390 px
+- [x] 2.2 Testy „wygląd jak makieta” na kodzie strony z c8aad79 kończą się błędem w każdym przypadku (wyglad-s06.txt)
+- [x] 2.3 Zrzuty strony i makiety dla każdej kombinacji w zrzuty/
+- [x] 2.4 Verify, testy kroków 1–15 i zakres plików zmiany
