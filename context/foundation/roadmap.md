@@ -34,7 +34,8 @@ Maestro ma jednostronicową, angielską stronę zapowiedzi, publikowaną automat
 | S-03 | naprawa-listy-oczekujacych | zapis na opublikowanej stronie naprawdę przechodzi: odwiedzający widzi potwierdzenie, właściciel dostaje e-mail, a adres jest w kontaktach Resend | S-02 | FR-014, FR-015, FR-016 | done |
 | S-04 | przebudowa-strony | odwiedzający w kilka minut rozumie wartość Maestro na lekkiej stronie według makiety przyjętej przez człowieka (hero „You bring the idea. Maestro builds it.”, pięć sekcji ze spisem po lewej, porównanie z kreatorami aplikacji z promptu, FAQ) i zapisuje się na listę na końcu strony | S-03 | FR-017, FR-018, FR-019, FR-020, FR-021, FR-022, FR-023, FR-024, FR-009, FR-014 | done |
 | S-05 | poprawki-tresci-strony | odwiedzający czyta poprawione zdania sekcji, porównania i FAQ (zabezpieczenia Maestro, sprawdzanie zmian, powiadomienia, 3 nowe pytania FAQ, „We don’t charge you anything for Maestro.”) | S-04 | FR-009, FR-017, FR-022, FR-023 | done |
-| S-06 | instalacja-przez-agenta | odwiedzający na https://runmaestro.si/ klika „Install maestro” i kopiuje prompt instalacji albo otwiera go w Claude.ai, a Claude czyta instrukcję z https://runmaestro.si/setup.md; strona bez prefiksu `/www-maestro`, bez formularza zapisu, z nowymi tekstami | S-05 | FR-009, FR-017, FR-018, FR-021, FR-025, FR-026, FR-027 | todo |
+| S-06 | instalacja-przez-agenta | odwiedzający na https://runmaestro.si/ klika „Install maestro” i kopiuje prompt instalacji albo otwiera go w Claude.ai, a Claude czyta instrukcję z https://runmaestro.si/setup.md; strona bez prefiksu `/www-maestro`, bez formularza zapisu, z nowymi tekstami | S-05 | FR-009, FR-017, FR-018, FR-021, FR-025, FR-026, FR-027 | done |
+| S-07 | przycisk-instalacji-makieta | odwiedzający widzi i używa przycisku „Install maestro” w nagłówku, w hero i w sekcji na dole tak jak w makiecie v3 przyjętej przez Luke'a 2026-12-02: strzałka ⌄/⌃, opcje z ikonami w ramce, linia i podpis „Or start in your browser”, „Start in Claude.ai” z podpisem i ↗, po kopiowaniu cały wiersz z ptaszkiem i „Prompt copied” przez 2 s, na komputerze i na telefonie | S-06 | FR-025, FR-028 | todo |
 
 ## Baseline
 
@@ -163,6 +164,22 @@ Brak. Narzędzie testów, ustawienia ekranów 360 px i 1280 px oraz podawanie zb
 - **Potrzebuje:** nic
 - **Na żywo:** teksty-sekcji, teksty-porownania, coming-soon, faq-strony (teksty zmienione na nowe), przycisk-instalacji, setup-md (nowe, bo każdy krok scenariusza ma sprawdzenie na opublikowanej stronie); wszystkie czytają tylko stronę
 - **Risk:** przycisk otwiera instalację obcym przed etapem „Pierwsi obcy” strategii; do wdrożenia stara wersja strony pod domeną wyświetla się bez stylów; scalenie na `main` od razu publikuje stronę, więc scalenie czeka na osobne „tak” Luke'a.
+- **Status:** done
+
+### S-07: Przycisk „Install maestro” zgodny z makietą v3
+
+- **Outcome:** odwiedzający widzi przycisk „Install maestro” w nagłówku, w hero i w sekcji na dole tak jak w makiecie v3 (`context/changes/przycisk-instalacji-makieta/makieta/`, kopia z `/var/lib/factory-serwer/skrzynka/makieta-install-maestro-v3/`), w stanach zamknięty, rozwinięty i po kopiowaniu, na komputerze (1280–1440 px) i na telefonie (360–390 px): strzałka ⌄/⌃ na przycisku; opcje z ikonami w ramce (kopiowanie, gwiazdka Claude); linia oddzielająca i podpis „Or start in your browser” przed „Start in Claude.ai”; „Start in Claude.ai” z podpisem „Claude explains everything first” i strzałką ↗; po „Copy setup prompt” cały wiersz opcji zamienia się na zielony ptaszek w ramce i „Prompt copied” na jasnym tle przez 2 s; menu z nagłówka na telefonie wygląda i układa się jak w makiecie. Prompt, adres claude.ai, nowa karta, zamykanie kliknięciem i Escape oraz reszta strony bez zmian.
+- **Change ID:** przycisk-instalacji-makieta
+- **Prośba człowieka:** przycisk „Install maestro” w trzech miejscach (nagłówek, hero, sekcja na dole), jego menu i stany (zamknięte, rozwinięte, po kopiowaniu) mają wyglądać i działać jak w makiecie v3, którą Luke zaakceptował 2026-12-02 (index.html z klasami .inst, .inst-btn, .inst-menu, .inst-top, zasoby/style.css, icon.svg, zrzuty 1440 px), na komputerze i na telefonie, teksty jak w makiecie, „maestro” z małej poza początkiem zdania; test automatyczny porównuje wygląd przycisku i menu na stronie z makietą w każdym stanie przy 1280–1440 px i 360–390 px w trzech miejscach i nie przechodzi na dzisiejszym menu; obecne testy zachowania (schowek, adres, 2 s, Escape) zostają; publikacja dopiero po osobnym „tak” Luke'a. Zgoda człowieka 2026-12-03 na start poprawki: „tak”.
+- **PRD refs:** FR-025, FR-028 (PRD, „Zmiana po przejęciu: przycisk „Install maestro” zgodny z makietą (S-07)”)
+- **Zakres:** przycisk i menu „Install maestro” (`components/interactive.tsx`, `app/globals.css`, ikony przycisku, teksty przycisku w `lib/content.ts`); kopia makiety v3 w `context/changes/przycisk-instalacji-makieta/makieta/`; testy w przeglądarce porównujące wygląd przycisku i menu ze zrzutami makiety w trzech stanach, trzech miejscach i dwóch szerokościach; obecne testy zachowania bez osłabienia.
+- **Prerequisites:** S-06
+- **Parallel with:** —
+- **Blockers:** —
+- **Unknowns:** jak makieta układa menu z nagłówka przy 360–390 px (do odczytania z `index.html` makiety)
+- **Potrzebuje:** nic
+- **Na żywo:** przycisk-instalacji (czyta tylko stronę)
+- **Risk:** porównanie wyglądu zbyt luźne przepuści dzisiejsze menu, zbyt ścisłe zablokuje drobne różnice fontu; test musi nie przejść na dzisiejszym menu. Publikacja czeka na osobne „tak” Luke'a.
 - **Status:** todo
 
 ## Backlog Handoff
@@ -175,6 +192,7 @@ Brak. Narzędzie testów, ustawienia ekranów 360 px i 1280 px oraz podawanie zb
 | S-04       | przebudowa-strony       | Przebudowa treści i układu strony według makiety przyjętej przez człowieka | yes (intencja i makieta zaakceptowane) | Budowa dopiero na słowo człowieka „buduj” |
 | S-05       | poprawki-tresci-strony  | Poprawki treści strony: zabezpieczenia, sprawdzanie zmian, porównanie i 3 nowe pytania FAQ | no (intencja do akceptacji) | Budowa dopiero na słowo człowieka „buduj” |
 | S-06       | instalacja-przez-agenta | Przycisk „Install maestro”, setup.md i strona pod runmaestro.si | yes (akceptacja 2026-12-02) | Scalenie dopiero po osobnym „tak” Luke'a |
+| S-07       | przycisk-instalacji-makieta | Przycisk „Install maestro” zgodny z makietą v3 (wygląd i stany, komputer i telefon) | yes (prośba człowieka 2026-12-03) | Publikacja dopiero po osobnym „tak” Luke'a |
 
 ## Open Roadmap Questions
 

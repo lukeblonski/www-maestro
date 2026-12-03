@@ -193,6 +193,14 @@ Prośba człowieka (2026-12-02, pozycja laboratorium S-90 `instalacja-przez-agen
 
 **Scenariusz po S-06.** Krok 1 sprawdza nowe teksty i brak formularza zapisu; krok 2 linki z FR-018; krok 4 przycisk „Install maestro” w nagłówku; krok 10 zamiast formularza sprawdza przycisk „Install maestro” z FR-025 (rozwinięcie, kopiowanie z ptaszkiem i „Prompt copied” przez 2 s, link do claude.ai w nowej karcie z promptem); krok 9 nowe odpowiedzi FAQ; krok 14 sprawdza stronę zbudowaną bez prefiksu i podaną pod adresem głównym, razem z `/setup.md` równym plikowi laboratorium (FR-026, FR-027); krok 16 dopuszcza pliki tej zmiany. Sprawdzenie każdego kroku: test w przeglądarce na ekranie telefonu i komputera, jak dotąd.
 
+### Zmiana po przejęciu: przycisk „Install maestro” zgodny z makietą (S-07)
+
+Prośba człowieka (2026-12-03): opublikowany w S-06 przycisk „Install maestro” i jego menu nie wyglądają ani nie działają jak makieta v3, którą Luke zaakceptował 2026-12-02; makieta nie trafiła wtedy do Factory, a testy sprawdzały tylko słowa. Wzorem jest kopia makiety w `context/changes/przycisk-instalacji-makieta/makieta/`.
+
+- [new] FR-028: Przycisk „Install maestro” w nagłówku, w hero i w sekcji na dole oraz jego menu wyglądają w stanach zamkniętym, rozwiniętym i po kopiowaniu jak w makiecie v3, na komputerze (1280–1440 px) i na telefonie (360–390 px): strzałka ⌄ na zamkniętym i ⌃ na rozwiniętym przycisku; „Copy setup prompt” z ikoną kopiowania w ramce i opisem „Paste into Claude Desktop → Code tab”; linia oddzielająca i podpis „Or start in your browser”; „Start in Claude.ai” z ikoną Claude w ramce, podpisem „Claude explains everything first” i strzałką ↗; po kopiowaniu cały wiersz opcji przez 2 s pokazuje zielony ptaszek w ramce i „Prompt copied” na jasnym tle, a potem wraca; menu z nagłówka na telefonie ułożone jak w makiecie. Teksty jak w makiecie, „maestro” z małej poza początkiem zdania. Zachowanie z FR-025 (prompt, adres claude.ai w nowej karcie, 2 s) i zamykanie kliknięciem poza menu i klawiszem Escape bez zmian. Priority: must-have
+
+**Scenariusz po S-07.** Kroki 4 i 10 sprawdzają dodatkowo wygląd przycisku i menu: test w przeglądarce porównuje zrzut przycisku i menu na stronie ze zrzutem tego samego elementu makiety w każdym stanie (zamknięty, rozwinięty, po kopiowaniu), w trzech miejscach, przy szerokości komputera i telefonu; porównanie nie przechodzi na wyglądzie z S-06. Krok 16 dopuszcza pliki tej zmiany. Pozostałe kroki bez zmian.
+
 ### Dokładane przez przejęcie
 
 - [new] FR-011: Właściciel (i Factory) uruchamia testy dzisiejszego zachowania strony jednym poleceniem. Priority: must-have
