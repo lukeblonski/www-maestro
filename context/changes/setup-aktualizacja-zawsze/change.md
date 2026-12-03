@@ -23,7 +23,7 @@ archived_at: null
 
 **Scenariusz człowieka.**
 14. Odwiedzający (albo jego Claude) otwiera https://runmaestro.si/setup.md i dostaje instrukcję, która przy serwerze z maestro każe uruchomić instalator także przy najnowszej wersji; strona pod adresem głównym otwiera się dalej z fontami, ikoną i stylami.
-   - Sprawdzenie: setup-md · stan końcowy: opublikowana strona podaje pod `/setup.md` treść równą `public/setup.md` z commitu · sprzątanie: nic nie tworzy
+   - Sprawdzenie: setup-md · stan końcowy: opublikowana strona podaje pod `/setup.md` treść równą `public/setup.md` z commitu, a jej HTML odwołuje się do stylów i skryptów spod `/_next/`, bez prefiksu `/www-maestro` · sprzątanie: nic nie tworzy
 
 **Kogo dotyczy.** Osoby, które drugi raz wklejają prompt instalacji ze strony na serwerze z maestro, i ich Claude; Luke jako właściciel strony.
 
