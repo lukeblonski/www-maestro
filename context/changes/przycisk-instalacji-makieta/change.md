@@ -123,3 +123,4 @@ Blok pozycji z `context/foundation/roadmap.md` (S-07), dosłownie:
 ## Zatrzymania autopilota
 
 - czas: 2026-12-03 06:49 · krok: start · powód: polecenie python3 /home/factory/fabryka/skills/intent/scripts/check_intent.py context/changes/przycisk-instalacji-makieta/change.md; git symbolic-ref --short -q HEAD; git rev-parse --verify -q refs/heads/main; test ! -e context/changes/przycisk-instalacji-makieta/research.md zakończyło się kodem 1:… · zrobiono: — · skutek: —
+- czas: 2026-12-03 07:09 · krok: implement · powód: odmowa uprawnień: Bash: cd /home/factory/fabryka && sed -n '/^## Ścieżki/,/^## [^Ś]/p' docs/zgoda-czlowieka.md | head -40; grep -n -A12 '^6\.' docs/zasady-budowy.md | head -30 · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
