@@ -87,3 +87,4 @@ Blok pozycji z `context/foundation/roadmap.md` (S-08), dosłownie:
 ## Zatrzymania autopilota
 
 - czas: 2026-12-03 09:16 · krok: start · powód: polecenie python3 /home/factory/fabryka/skills/intent/scripts/check_intent.py context/changes/setup-aktualizacja-zawsze/change.md; git symbolic-ref --short -q HEAD; git rev-parse --verify -q refs/heads/main; test ! -e context/changes/setup-aktualizacja-zawsze/research.md zakończyło się kodem 1: / W… · zrobiono: — · skutek: —
+- czas: 2026-12-03 09:17 · krok: start · powód: polecenie python3 /home/factory/fabryka/skills/intent/scripts/check_intent.py context/changes/setup-aktualizacja-zawsze/change.md; git symbolic-ref --short -q HEAD; git rev-parse --verify -q refs/heads/main; test ! -e context/changes/setup-aktualizacja-zawsze/research.md zakończyło się kodem 1: / W… · zrobiono: — · skutek: —
