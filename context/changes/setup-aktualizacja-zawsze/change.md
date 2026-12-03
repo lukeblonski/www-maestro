@@ -88,6 +88,7 @@ Blok pozycji z `context/foundation/roadmap.md` (S-08), dosłownie:
 
 - czas: 2026-12-03 09:16 · krok: start · powód: polecenie python3 /home/factory/fabryka/skills/intent/scripts/check_intent.py context/changes/setup-aktualizacja-zawsze/change.md; git symbolic-ref --short -q HEAD; git rev-parse --verify -q refs/heads/main; test ! -e context/changes/setup-aktualizacja-zawsze/research.md zakończyło się kodem 1: / W… · zrobiono: — · skutek: —
 - czas: 2026-12-03 09:17 · krok: start · powód: polecenie python3 /home/factory/fabryka/skills/intent/scripts/check_intent.py context/changes/setup-aktualizacja-zawsze/change.md; git symbolic-ref --short -q HEAD; git rev-parse --verify -q refs/heads/main; test ! -e context/changes/setup-aktualizacja-zawsze/research.md zakończyło się kodem 1: / W… · zrobiono: — · skutek: —
+- czas: 2026-12-03 09:27 · krok: przygotowanie-wdrozenia · powód: sprawdzenie na żywo nie przeszło (commit a8fae7c): krok 14 (sprawdzenie setup-md): pole stan_koncowy to 'opublikowana strona podaje pod `/setup.md` treść równą `public/setup.md` z commitu, a jej HTML odwołuje się do stylów i skryptów spod `/_next/`, bez prefiksu `/www-maestro`', a stan końcowy z ob… · zrobiono: — · skutek: —
 
 ## Decyzje triage
 
