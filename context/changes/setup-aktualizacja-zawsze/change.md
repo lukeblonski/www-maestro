@@ -1,7 +1,7 @@
 ---
 change_id: setup-aktualizacja-zawsze
 title: setup.md uruchamia instalator także przy najnowszej wersji
-status: implemented
+status: impl_reviewed
 created: 2026-12-03
 updated: 2026-12-03
 archived_at: null
@@ -88,3 +88,8 @@ Blok pozycji z `context/foundation/roadmap.md` (S-08), dosłownie:
 
 - czas: 2026-12-03 09:16 · krok: start · powód: polecenie python3 /home/factory/fabryka/skills/intent/scripts/check_intent.py context/changes/setup-aktualizacja-zawsze/change.md; git symbolic-ref --short -q HEAD; git rev-parse --verify -q refs/heads/main; test ! -e context/changes/setup-aktualizacja-zawsze/research.md zakończyło się kodem 1: / W… · zrobiono: — · skutek: —
 - czas: 2026-12-03 09:17 · krok: start · powód: polecenie python3 /home/factory/fabryka/skills/intent/scripts/check_intent.py context/changes/setup-aktualizacja-zawsze/change.md; git symbolic-ref --short -q HEAD; git rev-parse --verify -q refs/heads/main; test ! -e context/changes/setup-aktualizacja-zawsze/research.md zakończyło się kodem 1: / W… · zrobiono: — · skutek: —
+
+## Decyzje triage
+
+### context/changes/setup-aktualizacja-zawsze/reviews/impl-review.md
+- F1 — Opis testów bez przeglądarki w README nie wymienia nowego testu zdania (OBSERVATION, README.md:41): AUTO-SKIP (styl): Uwaga dotyczy tylko opisu w README, a nie działania strony ani kryterium; dopisanie README złamałoby też C4, które ogranicza zmianę do `public/setup.md`, testu z C2 i plików folderu zmiany.
