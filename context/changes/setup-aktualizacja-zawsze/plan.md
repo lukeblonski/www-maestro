@@ -54,6 +54,6 @@
 
 #### Automated
 
-- [x] 1.1 public/setup.md równy plikowi laboratorium z 13c9c9b6
-- [x] 1.2 Krok 14 w przeglądarce
-- [x] 1.3 Pełne sprawdzenie, testy w przeglądarce i zakres plików
+- [x] 1.1 public/setup.md równy plikowi laboratorium z 13c9c9b6 — 43eb47d
+- [x] 1.2 Krok 14 w przeglądarce — 43eb47d
+- [x] 1.3 Pełne sprawdzenie, testy w przeglądarce i zakres plików — 43eb47d
