@@ -4,14 +4,16 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { dokladnie, poFontach, poHydracji } from "./pomoc";
 
 // Kroki 4 i 10: przycisk „Install maestro” i jego menu wyglądają jak w makiecie v3
-// (context/changes/przycisk-instalacji-makieta/makieta/). Test otwiera stronę i makietę w tym
+// (tests/e2e/makieta-v3/, kopia makiety zaakceptowanej przez Luke'a 2026-12-02). Test otwiera stronę i makietę w tym
 // samym kontekście przeglądarki, przy tej samej szerokości okna, robi zrzut samego przycisku
 // i samego menu w stanach zamknięty, rozwinięty i po kopiowaniu i porównuje je piksel po
 // pikselu. Makietę podaje `page.route` z dysku pod adresem strony, bez sieci.
 
-const ZMIANA = resolve(__dirname, "..", "..", "context", "changes", "przycisk-instalacji-makieta");
-const MAKIETA = resolve(ZMIANA, "makieta");
-const ZRZUTY = resolve(ZMIANA, "zrzuty");
+// Makieta leży przy testach, bo folder zmiany po archiwum przechodzi do context/archive/.
+// Zrzuty z każdego uruchomienia idą do katalogu wyników Playwright (poza gitem); zrzuty z budowy
+// zmiany są w context/archive/2026-12-03-przycisk-instalacji-makieta/zrzuty/.
+const MAKIETA = resolve(__dirname, "makieta-v3");
+const ZRZUTY = resolve(__dirname, "..", "..", "node_modules", ".cache", "playwright-wyniki", "zrzuty-wyglad");
 const PREFIKS_MAKIETY = "/__makieta__/";
 
 // Próg (plan zmiany, „Decyzje planu”): piksel jest różny, gdy któryś kanał RGBA różni się
