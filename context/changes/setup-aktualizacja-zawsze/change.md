@@ -1,7 +1,7 @@
 ---
 change_id: setup-aktualizacja-zawsze
 title: setup.md uruchamia instalator także przy najnowszej wersji
-status: new
+status: planned
 created: 2026-12-03
 updated: 2026-12-03
 archived_at: null
