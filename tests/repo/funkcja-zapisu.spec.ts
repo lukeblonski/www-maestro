@@ -183,9 +183,9 @@ async function poprawnyZapis() {
   const podsluch = NA_USLUDZE ? podsluchajUsluge() : [];
   const env = srodowisko({ RESEND_API_KEY: klucz, OWNER_EMAIL: wlasciciel, ...(NA_USLUDZE ? { RESEND_URL: ADRES_USLUGI } : {}) });
   const odpowiedz = await funkcja.fetch(zapis({ email: ` ${osoba} `, website: "" }), env);
-  const wywolania = (NA_USLUDZE ? podsluch : atrapa.wywolania).filter(
-    (w) => !(w.metoda === "GET" && w.url.startsWith(`${BAZA}/contacts/`)),
-  );
+  const wywolania = NA_USLUDZE
+    ? podsluch.filter((w) => !(w.metoda === "GET" && w.url.startsWith(`${BAZA}/contacts/`)))
+    : atrapa.wywolania;
   return { odpowiedz, wywolania, podsluch, osoba, wlasciciel, klucz };
 }
 
