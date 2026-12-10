@@ -1,7 +1,8 @@
 ---
 change_id: resend-prawdziwe-testy
 title: Testy funkcji zapisu na prawdziwym Resend i atrapie z zapisu
-status: impl_reviewed
+status: archived
+archived_at: 2026-12-10T23:23:39Z
 created: 2026-12-10
 updated: 2026-12-10
 ---
