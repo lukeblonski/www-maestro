@@ -117,6 +117,7 @@ Przykład z opisu Maestro, krok 1 (podziękowanie), usunięty przez Factory: „
 ## Zatrzymania autopilota
 
 - czas: 2026-12-10 23:08 · krok: impl-review · powód: w ## Wymaga Twojej decyzji przybyły wpisy: - **context/changes/resend-prawdziwe-testy/reviews/impl-review.md F1 — poza polityką: poprawka wymaga nowego wywołania prawdziwego Resend (razem z F2)**; Reguła: poza polityką · zrobiono: — · skutek: —
+- czas: 2026-12-10 23:11 · krok: archiwum · powód: polecenie testów projektu commitu ac8f043, który idzie do archiwum i scalenia, nie przeszło: polecenie (npm ci && npm run verify) && (npm run test:e2e) zakończyło się kodem 1; archiwum nie ruszyło i nic nie zostało scalone, log .autopilot-local/resend-prawdziwe-testy/20261210-231108-archiwum.log. P… · zrobiono: — · skutek: —
 
 ## Interwencje
 
