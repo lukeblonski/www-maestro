@@ -82,7 +82,7 @@ Zmienia układ: nie
 
 #### Automated
 
-- [x] 1.1 Typy
-- [x] 1.2 Testy zmienione bez usługi
-- [x] 1.3 Przebieg na wspólnej atrapie
-- [x] 1.4 Pełny zestaw
+- [x] 1.1 Typy — 47021b5
+- [x] 1.2 Testy zmienione bez usługi — 47021b5
+- [x] 1.3 Przebieg na wspólnej atrapie — 47021b5
+- [x] 1.4 Pełny zestaw — 47021b5
