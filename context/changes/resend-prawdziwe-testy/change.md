@@ -119,3 +119,7 @@ Przykład z opisu Maestro, krok 1 (podziękowanie), usunięty przez Factory: „
   - Rekomendacja: przyjąć C1 w tej zmianie bez zapisu kształtu odczytu stanu e-maila (stan „delivered” pokaże bramka na prawdziwym Resend), a poprawę programu sprawdzenia klucza i przepisu (odczyt istniejącego e-maila i kontaktu, klucz testowy, adresy dopasowywane przez atrapę) zrobić osobną zmianą w Factory.
   - Pytanie: Jak postąpić? Odpowiedz „Przyjmuję C1 bez odczytu stanu e-maila; przepis popraw osobno w Factory” — kryterium C1 dostanie nowe brzmienie, a luka trafi do rejestru ograniczeń; albo „Zgoda na jedno wywołanie Resend kluczem testowym po poprawie programu Factory” — zmiana poczeka na poprawę Factory i nowe sprawdzenie.
   - Dowody: context/foundation/zapis-uslug.json ma 3 operacje z 4; change.md:97 (odmowa 422 przy odczycie stanu e-maila); /home/factory/fabryka/scripts/sprawdz_dostep.py: check_access czyta klucz tylko z linii dostępu o nazwie przepisu (`klucz API Resend`), a `{odpowiedz.*}` działa tylko w sprzątaniu, nie między operacjami; plan.md „Decyzje planu” i „What We're NOT Doing” wykluczają wywołania prawdziwego Resend w tej sesji i zmiany w `sprawdzenia-dostepow.json` i `zapis-uslug.json`.
+
+## Zatrzymania autopilota
+
+- czas: 2026-12-10 23:08 · krok: impl-review · powód: w ## Wymaga Twojej decyzji przybyły wpisy: - **context/changes/resend-prawdziwe-testy/reviews/impl-review.md F1 — poza polityką: poprawka wymaga nowego wywołania prawdziwego Resend (razem z F2)**; Reguła: poza polityką · zrobiono: — · skutek: —
