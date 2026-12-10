@@ -77,6 +77,9 @@ Zmienia układ: nie
 - D-013: zostaje, bo kolejność wywołań Resend w `worker/index.ts` się nie zmienia (zmienia się tylko adres bazowy), plan Resend jest ten sam, a testy na prawdziwym Resend wysyłają dwa e-maile na przebieg bramki, w darmowym limicie.
 - D-014: zostaje, bo zmiana nie dotyka odczytu treści żądania (`request.text()` / `JSON.parse`) w `worker/index.ts`.
 - D-016: zostaje, bo sekwencja wywołań Resend w `worker/index.ts` jest ta sama (`POST /contacts`, przy odmowie `GET /contacts/{adres}`, `POST /emails`); zmienia się tylko adres bazowy.
+- D-009: zostaje, bo poprawka 47794e6 dodaje w `scripts/test-e2e.sh` tylko gałąź uruchomienia Playwrighta wprost w kontenerze projektu Factory, a budowa do `out/` dalej kończy się przed startem serwera statycznego i testów, bez budowy równoległej i trybu obserwowania.
+- D-026: zostaje, bo różnica poprawki nie dotyka `context/foundation/sprawdzenia-dostepow.json` ani `zapis-uslug.json`, a program `scripts/sprawdz_dostep.py` Factory nie został zmieniony w tej zmianie.
+- D-027: zostaje, bo różnica poprawki nie dotyka zapisu kształtu ani przepisu i nie dodaje testu ani przebiegu na wspólnej atrapie z ponownym zapisem (`GET /contacts/{adres}` po odmowie `POST /contacts`).
 
 ## Plan Changes
 

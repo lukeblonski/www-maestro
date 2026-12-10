@@ -112,6 +112,11 @@ Przykład z opisu Maestro, krok 1 (podziękowanie), usunięty przez Factory: „
 - F2 — Atrapa nigdy nie użyje wpisu „odczyt kontaktu” ani przyszłego „odczyt stanu e-maila” (OBSERVATION, context/foundation/zapis-uslug.json:20): ACCEPTED: razem z F1; przepis odczytów poprawi osobna pozycja w Factory (było: AUTO-ESCALATE (poza polityką)) · D-027
 - F3 — Filtr `GET /contacts/` działa też bez `RESEND_URL` (OBSERVATION, tests/repo/funkcja-zapisu.spec.ts:186-188): AUTO-FIX (da się mniej): filtr `GET …/contacts/` jest potrzebny tylko przy `NA_USLUDZE`, a ograniczenie go do tego trybu przywraca dokładną listę wywołań na atrapie projektu „jak dziś” z planu. · commit 48e8bef
 
+### context/changes/resend-prawdziwe-testy/reviews/impl-review-2.md
+- F1 — Plan testów nie opisuje trzeciej drogi uruchomienia testów przeglądarki (OBSERVATION, context/foundation/test-plan.md:133): AUTO-SKIP (styl): Uwaga dotyczy tylko opisu w planie testów (§6.1 nie wymienia trzeciej drogi uruchomienia testów przeglądarki, a linia była nieaktualna już przed poprawką), nie ma w niej błędu przy normalnym używaniu, ataku z „Chroni przed” ani kodu zmiany, który da się usunąć albo uprościć.
+- F2 — Odpowiedź D-008 w planie jest nieaktualna po poprawce (OBSERVATION, context/changes/resend-prawdziwe-testy/plan.md:76): AUTO-SKIP (styl): Odpowiedź D-008 „zostaje” dalej jest prawdziwa, bo poprawka nie zmienia liczenia testów ani `--project readme "$@"`, a nieaktualny jest tylko jej powód, więc to sprawa opisu, a nie błąd przy normalnym używaniu ani złamane kryterium akceptacji.
+- F3 — Nowa gałąź nie odcina sieci sama i może się włączyć poza kontenerem Factory (OBSERVATION, scripts/test-e2e.sh:44-47): AUTO-SKIP (przypadek szczególny): Komputer bez `docker`, ale z `PLAYWRIGHT_BROWSERS_PATH` wskazującym istniejący katalog, to przypadek wymyślony spoza scenariusza człowieka i spoza „Chroni przed” (zmiana nie opisuje modelu zagrożenia, więc przyjęto „przypadkowy błąd agenta, nie celowe obejście”), skutkiem byłby tylko mniej czytelny błąd, bramka i tak uruchamia kontener z `--network none`, a krok 11 łapie każde żądanie poza adres strony; nowej gałęzi nie da się usunąć, bo bez niej testy przeglądarki nie przechodzą w bramce przed scaleniem.
+
 ## Wymaga Twojej decyzji
 
 ## Zatrzymania autopilota
