@@ -11,6 +11,8 @@
 // Każda odmowa Resend i każdy wyjątek sieci przy wywołaniu Resend zostawia jeden wpis
 // `console.error` (Workers Logs) ze ścieżką, statusem i błędem Resend, bez klucza i adresów.
 // Klucz Resend i adres odbiorcy pochodzą tylko z sekretów funkcji (`env`), nigdy z kodu.
+// Adres Resend to `env.RESEND_URL`, gdy jest ustawiony (testy przed scaleniem: prawdziwy Resend albo
+// atrapa usług Factory), a bez niego `https://api.resend.com`; w Cloudflare ta zmienna nie jest ustawiona.
 //
 // Plik nie importuje `cloudflare:workers`, bo testy (`tests/repo/funkcja-zapisu.spec.ts`)
 // uruchamiają go w Node; typy wiązań Cloudflare są więc zdefiniowane tutaj.
@@ -60,6 +62,7 @@ export type Env = {
   RESEND_API_KEY: string;
   OWNER_EMAIL: string;
   LIMIT: PrzestrzenLimitu;
+  RESEND_URL?: string;
 };
 
 // Durable Object: znaczniki czasu zapisów z ostatniej doby dla jednego klucza.
@@ -158,11 +161,22 @@ function odpowiedz(status: number, ok: boolean, cors: Record<string, string>): R
 // albo wyjątek sieci z nazwą błędu.
 type WynikResend = { status: number; ok: boolean; dane: unknown; tekst: string } | { blad: string };
 
-async function wywolajResend(metoda: string, sciezka: string, klucz: string, tresc?: unknown): Promise<WynikResend> {
+// Adres Resend z ustawień funkcji bez końcowego `/`, albo `https://api.resend.com`.
+function adresResend(env: Env): string {
+  return (env.RESEND_URL?.trim() || RESEND).replace(/\/+$/, "");
+}
+
+async function wywolajResend(
+  baza: string,
+  metoda: string,
+  sciezka: string,
+  klucz: string,
+  tresc?: unknown,
+): Promise<WynikResend> {
   const naglowki: Record<string, string> = { Authorization: `Bearer ${klucz}`, "User-Agent": USER_AGENT };
   if (tresc !== undefined) naglowki["Content-Type"] = "application/json";
   try {
-    const odpowiedzResend = await fetch(`${RESEND}${sciezka}`, {
+    const odpowiedzResend = await fetch(`${baza}${sciezka}`, {
       method: metoda,
       headers: naglowki,
       body: tresc === undefined ? undefined : JSON.stringify(tresc),
@@ -217,8 +231,8 @@ function zalogujOdmowe(sciezka: string, wynik: WynikResend, klucz: string, adres
 
 // Po nieudanym `POST /contacts`: kontakt istnieje tylko przy 200 z tym samym adresem
 // (bez rozróżniania wielkości liter), bez względu na to, jak Resend odmówił dodania.
-async function kontaktIstnieje(adres: string, klucz: string): Promise<boolean> {
-  const wynik = await wywolajResend("GET", `/contacts/${encodeURIComponent(adres)}`, klucz);
+async function kontaktIstnieje(baza: string, adres: string, klucz: string): Promise<boolean> {
+  const wynik = await wywolajResend(baza, "GET", `/contacts/${encodeURIComponent(adres)}`, klucz);
   if ("blad" in wynik || wynik.status !== 200) return false;
   const email = (typeof wynik.dane === "object" && wynik.dane !== null ? wynik.dane : {}) as { email?: unknown };
   return typeof email.email === "string" && email.email.toLowerCase() === adres.toLowerCase();
@@ -264,19 +278,20 @@ export default {
     }
 
     const kluczResend = env.RESEND_API_KEY;
+    const baza = adresResend(env);
     const znaneAdresy = [adres, env.OWNER_EMAIL];
-    const kontakt = await wywolajResend("POST", "/contacts", kluczResend, { email: adres });
+    const kontakt = await wywolajResend(baza, "POST", "/contacts", kluczResend, { email: adres });
     if ("blad" in kontakt) {
       zalogujOdmowe("/contacts", kontakt, kluczResend, znaneAdresy);
       return odpowiedz(502, false, cors);
     }
     // Ponowny zapis: odmowa dodania istniejącego kontaktu nie jest niepowodzeniem zapisu.
-    if (!kontakt.ok && !(await kontaktIstnieje(adres, kluczResend))) {
+    if (!kontakt.ok && !(await kontaktIstnieje(baza, adres, kluczResend))) {
       zalogujOdmowe("/contacts", kontakt, kluczResend, znaneAdresy);
       return odpowiedz(502, false, cors);
     }
 
-    const powiadomienie = await wywolajResend("POST", "/emails", kluczResend, {
+    const powiadomienie = await wywolajResend(baza, "POST", "/emails", kluczResend, {
       from: NADAWCA,
       to: [env.OWNER_EMAIL],
       subject: TEMAT,

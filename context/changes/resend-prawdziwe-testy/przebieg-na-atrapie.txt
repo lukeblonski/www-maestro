@@ -1,0 +1,49 @@
+# Przebieg testów funkcji zapisu na wspólnej atrapie usług Factory
+
+- zapis kształtu: context/foundation/zapis-uslug.json
+- RESEND_URL: http://127.0.0.1:42853/klucz%20API%20Resend
+- polecenie: npx playwright test -c playwright.bez-przegladarki.config.ts --project=repo tests/repo/funkcja-zapisu.spec.ts
+- kod wyjścia testów: 0
+
+## Wynik testów
+
+```
+
+Running 15 tests using 1 worker
+
+atrapa usług (http://127.0.0.1:42853/klucz%20API%20Resend): e-mail atrapa, odczyt stanu: odmowa atrapy, HTTP 501
+  ✓   1 [repo] › tests/repo/funkcja-zapisu.spec.ts:192:1 › funkcja zapisu — poprawny zapis dodaje kontakt i wysyła e-mail właścicielowi (1.2s)
+  ✓   2 [repo] › tests/repo/funkcja-zapisu.spec.ts:214:1 › funkcja zapisu — inny Origin, brak Origin i błędny adres dają odmowę bez Resend (16ms)
+  ✓   3 [repo] › tests/repo/funkcja-zapisu.spec.ts:232:1 › funkcja zapisu — wypełnione pole-pułapka daje sukces bez Resend (3ms)
+  ✓   4 [repo] › tests/repo/funkcja-zapisu.spec.ts:240:1 › funkcja zapisu — szósty zapis z jednego IP w minucie dostaje 429 bez Resend (4ms)
+  ✓   5 [repo] › tests/repo/funkcja-zapisu.spec.ts:254:1 › funkcja zapisu — sześć adresów IPv6 z jednej sieci /64 dzieli limit (6ms)
+  ✓   6 [repo] › tests/repo/funkcja-zapisu.spec.ts:271:1 › funkcja zapisu — adres IPv4 zapisany jako IPv6 dzieli limit z tym adresem IPv4 (17ms)
+  ✓   7 [repo] › tests/repo/funkcja-zapisu.spec.ts:280:1 › funkcja zapisu — jedenasty zapis z jednego IP w dobie i 91. zapis doby dostają 429 bez Resend (39ms)
+  ✓   8 [repo] › tests/repo/funkcja-zapisu.spec.ts:310:1 › funkcja zapisu — błąd obiektu limitu daje 500 z nagłówkiem CORS bez Resend (2ms)
+Resend odmówił: /contacts 500 : atrapa błędu
+Resend odmówił: /emails 500 : atrapa błędu
+Resend niedostępny: /contacts TypeError
+  ✓   9 [repo] › tests/repo/funkcja-zapisu.spec.ts:327:1 › funkcja zapisu — błąd Resend daje 5xx (4ms)
+  ✓  10 [repo] › tests/repo/funkcja-zapisu.spec.ts:345:1 › funkcja zapisu — brak ustawień funkcji daje 500 bez Resend (1ms)
+  ✓  11 [repo] › tests/repo/funkcja-zapisu.spec.ts:390:1 › funkcja zapisu — odmowa Resend na /contacts i /emails daje 502 i jeden wpis logu bez klucza i adresów (10ms)
+  ✓  12 [repo] › tests/repo/funkcja-zapisu.spec.ts:436:1 › funkcja zapisu — wpis logu ukrywa dokładny adres odwiedzającego, którego ogólny wzorzec nie obejmuje (2ms)
+  ✓  13 [repo] › tests/repo/funkcja-zapisu.spec.ts:460:1 › funkcja zapisu — wyjątek sieci przy Resend daje 502 i jeden wpis logu z rodzajem błędu (4ms)
+  ✓  14 [repo] › tests/repo/funkcja-zapisu.spec.ts:488:1 › funkcja zapisu — ponowny zapis istniejącego kontaktu wysyła e-mail i daje 200 (4ms)
+atrapa usług (http://127.0.0.1:42853/klucz%20API%20Resend): e-mail atrapa, odczyt stanu: odmowa atrapy, HTTP 501
+  ✓  15 [repo] › tests/repo/funkcja-zapisu.spec.ts:534:1 › funkcja zapisu — oba wywołania Resend mają nagłówek User-Agent (1.2s)
+
+  15 passed (3.1s)
+```
+
+## Dziennik wywołań atrapy
+
+- POST /contacts (klucz API Resend): 201 z zapisu
+- POST /emails (klucz API Resend): 200 z zapisu
+- GET /emails/atrapa (klucz API Resend): 501 odmowa atrapy
+- POST /contacts (klucz API Resend): 201 z zapisu
+- POST /emails (klucz API Resend): 200 z zapisu
+- GET /emails/atrapa (klucz API Resend): 501 odmowa atrapy
+
+## Niesprawdzone na żywo
+
+- niesprawdzone na żywo: klucz API Resend GET /emails/atrapa, bo brak zapisu

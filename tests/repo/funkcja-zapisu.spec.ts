@@ -1,8 +1,15 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import funkcja, { LimitZapisow, type Env, type StanObiektuLimitu } from "../../worker/index";
 
 // Funkcja zapisu (worker/index.ts) bez sieci: Resend to atrapa globalnego `fetch`,
 // a limit z jednego IP to prawdziwa klasa `LimitZapisow` na pamięci (`Map`).
+//
+// Wyjątek: testy bez limitów i odmów („poprawny zapis” i „User-Agent”) biegną na usłudze spod
+// `RESEND_URL`, gdy bramka przed scaleniem ją poda: z plikiem klucza testowego w `RESEND_KLUCZ_TESTOWY_PLIK`
+// na prawdziwym Resend (adresy testowe Resend jako osoba zapisana i właściciel; test czeka na stan
+// „delivered” każdego wysłanego e-maila), bez niego na wspólnej atrapie usług Factory (stan e-maila odczytany
+// raz). Bez `RESEND_URL` biegną jak pozostałe, na atrapie `fetch`.
 
 const ORIGIN_STRONY = "https://lukeblonski.github.io";
 const ADRES_FUNKCJI = "https://maestro-waitlist.atrapa.invalid/";
@@ -13,6 +20,90 @@ type Atrapa = { wywolania: Wywolanie[]; odpowiedz: (url: string, metoda: string)
 
 const oryginalnyFetch = globalThis.fetch;
 let atrapa: Atrapa;
+
+const ADRES_USLUGI = (process.env.RESEND_URL ?? "").trim().replace(/\/+$/, "");
+const PLIK_KLUCZA = (process.env.RESEND_KLUCZ_TESTOWY_PLIK ?? "").trim();
+const NA_USLUDZE = ADRES_USLUGI !== "";
+const PRAWDZIWY_RESEND = NA_USLUDZE && PLIK_KLUCZA !== "";
+const BAZA = NA_USLUDZE ? ADRES_USLUGI : "https://api.resend.com";
+// Adresy testowe Resend: nadawca `onboarding@resend.dev` dostarcza tylko na nie (albo na adres konta).
+const WLASCICIEL_TESTOWY = "delivered@resend.dev";
+const OSOBA_TESTOWA = "delivered+zapis@resend.dev";
+// Najgorszy przypadek limitu Resend: 2 żądania na sekundę.
+const ODSTEP_MS = 600;
+const CZEKANIE_NA_DOSTARCZENIE_MS = 90_000;
+
+type Podsluch = { metoda: string; url: string; naglowki: Headers; tresc: Record<string, unknown>; status: number; dane: unknown };
+
+const czekaj = (ms: number) => new Promise((gotowe) => setTimeout(gotowe, ms));
+
+function kluczUslugi(): string {
+  return PRAWDZIWY_RESEND ? readFileSync(PLIK_KLUCZA, "utf8").trim() : "klucz-atrapy";
+}
+
+// Zamiast atrapy: prawdziwy `fetch` tylko pod `RESEND_URL`, co najmniej ODSTEP_MS między wywołaniami,
+// a każde wywołanie z odpowiedzią trafia do zwróconej listy. Inny adres to wyjątek, więc klucz nie wyjdzie
+// na żaden inny host.
+function podsluchajUsluge(): Podsluch[] {
+  const lista: Podsluch[] = [];
+  let ostatnie = 0;
+  globalThis.fetch = (async (wejscie: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(wejscie instanceof Request ? wejscie.url : wejscie);
+    if (!url.startsWith(`${ADRES_USLUGI}/`)) throw new Error(`żądanie poza RESEND_URL: ${new URL(url).host}`);
+    await czekaj(Math.max(0, ostatnie + ODSTEP_MS - Date.now()));
+    ostatnie = Date.now();
+    const odpowiedz = await oryginalnyFetch(wejscie, init);
+    const tekst = await odpowiedz.clone().text();
+    let dane: unknown = null;
+    try {
+      dane = JSON.parse(tekst);
+    } catch {
+      dane = null;
+    }
+    lista.push({
+      metoda: init?.method ?? "GET",
+      url,
+      naglowki: new Headers(init?.headers),
+      tresc: JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>,
+      status: odpowiedz.status,
+      dane,
+    });
+    return odpowiedz;
+  }) as typeof fetch;
+  return lista;
+}
+
+// Identyfikator każdego e-maila wysłanego przez funkcję i jego stan z usługi: na prawdziwym Resend
+// odpytywanie do „delivered” (najwyżej CZEKANIE_NA_DOSTARCZENIE_MS), na atrapie usług jeden odczyt.
+async function sprawdzEmaile(wywolania: Podsluch[], klucz: string): Promise<void> {
+  const wyslane = wywolania.filter((w) => w.metoda === "POST" && w.url === `${BAZA}/emails`);
+  expect(wyslane.length).toBeGreaterThan(0);
+  for (const w of wyslane) {
+    const id = (w.dane as { id?: unknown } | null)?.id;
+    expect(typeof id, "identyfikator e-maila w odpowiedzi usługi").toBe("string");
+    const adres = `${BAZA}/emails/${encodeURIComponent(String(id))}`;
+    const koniec = Date.now() + CZEKANIE_NA_DOSTARCZENIE_MS;
+    let stan = "brak";
+    for (;;) {
+      await czekaj(ODSTEP_MS);
+      const odpowiedz = await oryginalnyFetch(adres, {
+        headers: { Authorization: `Bearer ${klucz}`, "User-Agent": "maestro-waitlist-testy/1.0" },
+      });
+      const dane = (await odpowiedz.json().catch(() => null)) as { last_event?: unknown } | null;
+      stan = typeof dane?.last_event === "string" ? dane.last_event : `HTTP ${odpowiedz.status}`;
+      if (!PRAWDZIWY_RESEND) {
+        console.log(`atrapa usług (${BAZA}): e-mail ${String(id)}, odczyt stanu: ${odpowiedz.ok ? stan : `odmowa atrapy, HTTP ${odpowiedz.status}`}`);
+        break;
+      }
+      if (stan === "delivered" || Date.now() > koniec) break;
+      await czekaj(2_000);
+    }
+    if (PRAWDZIWY_RESEND) {
+      console.log(`prawdziwy Resend (${BAZA}): e-mail ${String(id)} stan ${stan}`);
+      expect(stan, `stan e-maila ${String(id)} w Resend`).toBe("delivered");
+    }
+  }
+}
 
 test.beforeEach(() => {
   atrapa = { wywolania: [], odpowiedz: () => Response.json({ id: "atrapa" }) };
@@ -81,26 +172,43 @@ function zapis(
   });
 }
 
+// Zapis jednym adresem: na usłudze spod RESEND_URL (adresy testowe Resend, klucz testowy albo klucz atrapy)
+// z podsłuchem, bez niej na atrapie `fetch`. Zwraca odpowiedź funkcji, wywołania Resend z wyjątkiem
+// sprawdzenia istniejącego kontaktu (`GET /contacts/{adres}` przy ponownym zapisie na usłudze), adres
+// osoby, adres właściciela i klucz.
+async function poprawnyZapis() {
+  const klucz = NA_USLUDZE ? kluczUslugi() : "klucz-atrapy";
+  const osoba = NA_USLUDZE ? OSOBA_TESTOWA : ADRES;
+  const wlasciciel = NA_USLUDZE ? WLASCICIEL_TESTOWY : "wlasciciel@example.com";
+  const podsluch = NA_USLUDZE ? podsluchajUsluge() : [];
+  const env = srodowisko({ RESEND_API_KEY: klucz, OWNER_EMAIL: wlasciciel, ...(NA_USLUDZE ? { RESEND_URL: ADRES_USLUGI } : {}) });
+  const odpowiedz = await funkcja.fetch(zapis({ email: ` ${osoba} `, website: "" }), env);
+  const wywolania = (NA_USLUDZE ? podsluch : atrapa.wywolania).filter(
+    (w) => !(w.metoda === "GET" && w.url.startsWith(`${BAZA}/contacts/`)),
+  );
+  return { odpowiedz, wywolania, podsluch, osoba, wlasciciel, klucz };
+}
+
 test("funkcja zapisu — poprawny zapis dodaje kontakt i wysyła e-mail właścicielowi", async () => {
-  const odpowiedz = await funkcja.fetch(zapis({ email: ` ${ADRES} `, website: "" }), srodowisko());
+  test.setTimeout(NA_USLUDZE ? 150_000 : 30_000);
+  const { odpowiedz, wywolania, podsluch, osoba, wlasciciel, klucz } = await poprawnyZapis();
 
   expect(odpowiedz.status).toBe(200);
   expect(await odpowiedz.json()).toEqual({ ok: true });
   expect(odpowiedz.headers.get("Access-Control-Allow-Origin")).toBe(ORIGIN_STRONY);
   expect(odpowiedz.headers.get("Vary")).toBe("Origin");
 
-  expect(atrapa.wywolania.map((w) => w.url)).toEqual([
-    "https://api.resend.com/contacts",
-    "https://api.resend.com/emails",
-  ]);
-  const [kontakt, email] = atrapa.wywolania;
-  expect(kontakt.tresc).toEqual({ email: ADRES });
-  expect(email.tresc.to).toEqual(["wlasciciel@example.com"]);
-  expect(String(email.tresc.text)).toContain(ADRES);
-  for (const w of atrapa.wywolania) {
-    expect(w.naglowki.get("Authorization")).toBe("Bearer klucz-atrapy");
+  expect(wywolania.map((w) => w.url)).toEqual([`${BAZA}/contacts`, `${BAZA}/emails`]);
+  const [kontakt, email] = wywolania;
+  expect(kontakt.tresc).toEqual({ email: osoba });
+  expect(email.tresc.to).toEqual([wlasciciel]);
+  expect(String(email.tresc.text)).toContain(osoba);
+  for (const w of wywolania) {
+    // Porównanie bez wypisania klucza w komunikacie porażki.
+    expect(w.naglowki.get("Authorization") === `Bearer ${klucz}`, `${w.metoda} ${w.url}: nagłówek Authorization`).toBe(true);
     expect(w.naglowki.get("Content-Type")).toBe("application/json");
   }
+  if (NA_USLUDZE) await sprawdzEmaile(podsluch, klucz);
 });
 
 test("funkcja zapisu — inny Origin, brak Origin i błędny adres dają odmowę bez Resend", async () => {
@@ -424,9 +532,11 @@ test("funkcja zapisu — ponowny zapis istniejącego kontaktu wysyła e-mail i d
 });
 
 test("funkcja zapisu — oba wywołania Resend mają nagłówek User-Agent", async () => {
-  const odpowiedz = await funkcja.fetch(zapis({ email: ADRES, website: "" }), srodowisko());
+  test.setTimeout(NA_USLUDZE ? 150_000 : 30_000);
+  const { odpowiedz, wywolania, podsluch, klucz } = await poprawnyZapis();
 
   expect(odpowiedz.status).toBe(200);
-  expect(atrapa.wywolania).toHaveLength(2);
-  for (const w of atrapa.wywolania) expect(w.naglowki.get("User-Agent"), w.url).toBe("maestro-waitlist/1.0");
+  expect(wywolania).toHaveLength(2);
+  for (const w of wywolania) expect(w.naglowki.get("User-Agent"), w.url).toBe("maestro-waitlist/1.0");
+  if (NA_USLUDZE) await sprawdzEmaile(podsluch, klucz);
 });
