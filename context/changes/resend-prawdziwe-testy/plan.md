@@ -70,6 +70,14 @@ Zmienia układ: nie
 - [ ] Przebieg na wspólnej atrapie: `bash scripts/przebieg-na-atrapie.sh context/changes/resend-prawdziwe-testy/przebieg-na-atrapie.txt`
 - [ ] Pełny zestaw: `npm ci && npm run verify`
 
+## Odłożone sprawy
+
+- D-006: zostaje, bo zmiana nie dodaje nowego testu w `tests/repo/` (zmienia dwa istniejące testy funkcji zapisu), a żadne kryterium nie wybiera testu projektu `repo` przez `npm run test:e2e -- --grep`.
+- D-008: zostaje, bo zmiana nie dotyka `scripts/test-e2e.sh`, a plan i `CLAUDE.md` nie każą uruchamiać `npm run test:e2e` ze ścieżką pliku ani z `--project`.
+- D-013: zostaje, bo kolejność wywołań Resend w `worker/index.ts` się nie zmienia (zmienia się tylko adres bazowy), plan Resend jest ten sam, a testy na prawdziwym Resend wysyłają dwa e-maile na przebieg bramki, w darmowym limicie.
+- D-014: zostaje, bo zmiana nie dotyka odczytu treści żądania (`request.text()` / `JSON.parse`) w `worker/index.ts`.
+- D-016: zostaje, bo sekwencja wywołań Resend w `worker/index.ts` jest ta sama (`POST /contacts`, przy odmowie `GET /contacts/{adres}`, `POST /emails`); zmienia się tylko adres bazowy.
+
 ## Plan Changes
 
 > Append-only. One entry per departure from the plan, written in the same commit as the phase. See `references/progress-format.md`.
