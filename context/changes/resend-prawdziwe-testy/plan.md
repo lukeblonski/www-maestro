@@ -82,6 +82,11 @@ Zmienia układ: nie
 
 > Append-only. One entry per departure from the plan, written in the same commit as the phase. See `references/progress-format.md`.
 
+- **PC1 (Phase 1)**: poprawka po nieudanym sprawdzeniu na commicie ac8f043dc113326524ef06caad145d53d1ea8129
+  - **Why**: bramka przed scaleniem uruchamia testy przeglądarki w kontenerze projektu Factory bez Dockera, a skrypt zakładał Dockera poza CI
+  - **Criteria**: C1, C2, C3, C4, C5
+  - **Files**: `scripts/test-e2e.sh`
+
 ## Progress
 
 > Convention: `- [ ]` pending, `- [x]` done. Append ` — <commit sha>` when a step lands. Do not rename step titles.
