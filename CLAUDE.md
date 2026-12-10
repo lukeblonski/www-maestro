@@ -51,9 +51,10 @@ Skrypt `scripts/przejscie-na-zywo.mjs` bierze nazwę sprawdzenia z `$NA_ZYWO_SCI
 
 ## Dostępy
 
-Ścieżki do plików z sekretami, poza repo. Kroki i sesja nie czytają tych plików i nie wypisują ich treści. Czyta je tylko polecenie z `## Uruchomienie lokalne`, polecenie ścieżki z `## Sprawdzenie na żywo`, które uruchamia tylko skrypt autopilota, i krok autopilota `przygotowanie-wdrozenia`, który podaje wartość na wejście polecenia z `## Wdrożenie` i jej nie wypisuje. Testy używają atrapy usługi.
+Ścieżki do plików z sekretami, poza repo. Kroki i sesja nie czytają tych plików i nie wypisują ich treści. Czyta je tylko polecenie z `## Uruchomienie lokalne`, polecenie ścieżki z `## Sprawdzenie na żywo`, które uruchamia tylko skrypt autopilota, krok autopilota `przygotowanie-wdrozenia`, który podaje wartość na wejście polecenia z `## Wdrożenie` i jej nie wypisuje, i program sprawdzenia klucza Factory, który wysyła klucz tylko na host z pola `host:` i ukrywa go w wyniku. Testy: `tryb_testowy` przepisu albo atrapa z zapisu.
 
-- klucz API Resend: /home/factory/.secrets/www-maestro/resend-api-key
+- klucz API Resend: /home/factory/.secrets/www-maestro/resend-api-key · host: api.resend.com
+- klucz testowy Resend: /home/factory/.secrets/www-maestro/resend-api-key-test
 - token API Cloudflare: /home/factory/.secrets/www-maestro/cloudflare-api-token
 - adres e-mail właściciela: /home/factory/.secrets/www-maestro/owner-email
 
