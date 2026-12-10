@@ -220,3 +220,23 @@
 ## D-025 Ograniczenie: funkcja zapisu dalej publikowana, choć strona jej nie woła
 - Co odłożone: workflow publikacji (`.github/workflows/pages.yml`, job `worker`) dalej publikuje funkcję zapisu z `worker/` z sekretami `RESEND_API_KEY` i `OWNER_EMAIL`, a budowa strony dalej wymaga jej adresu (krok `Check sign-up function address`), choć strona po zmianie instalacja-przez-agenta jej nie woła. Funkcja sprawdza `Origin` starej strony (`https://lukeblonski.github.io`), który klient spoza przeglądarki może podać sam, więc dalej przyjmuje zapisy do kontaktów Resend i wysyła e-maile właścicielowi, w granicach limitów (5 na minutę i 10 na dobę z jednego IP, 90 na dobę wszystkich) i bez zwracania danych. Przejście c01146a..c410673 jej nie zmienia: usunięcie joba nie wyłącza już opublikowanej funkcji, a jej skasowanie w Cloudflare jest trudne do cofnięcia poza repo.
 - Kiedy wrócić: gdy właściciel zamówi usunięcie funkcji zapisu (job `worker` i krok adresu w `pages.yml`, linie `- sekret:` w `## Wdrożenie`, sama funkcja w Cloudflare) albo nową listę zapisów na stronie.
+
+## D-026 Ograniczenie: Zapis kształtu Resend bez operacji „odczyt stanu e-maila”
+- Pytanie: czy naprawić teraz brak zapisu kształtu odczytu stanu e-maila w `context/foundation/zapis-uslug.json`, przez który atrapa usług Factory odmawia `GET /emails/{id}`, a sprawdzenie klucza dało przy tej operacji odmowę 422?
+- Wybór: nie; ograniczenie zostaje. Naprawa wymaga nowego wywołania prawdziwego Resend i poprawy programu sprawdzenia klucza Factory (klucz testowy, odczyt e-maila wysłanego chwilę wcześniej), więc idzie osobną pozycją w laboratorium Factory; stan „delivered” pokazuje bramka przed scaleniem na prawdziwym Resend.
+- Kto zdecydował: człowiek
+- Podstawa: „Przyjmuję C1 bez odczytu stanu e-maila; przepis popraw osobno w Factory”
+- Kiedy wrócić: program `scripts/sprawdz_dostep.py` Factory umie sprawdzić operację kluczem testowym i odczytać obiekt utworzony przez wcześniejszą operację, albo zmiana dotyka `context/foundation/sprawdzenia-dostepow.json` lub `context/foundation/zapis-uslug.json`.
+- Źródło: resend-prawdziwe-testy — `context/changes/resend-prawdziwe-testy/reviews/impl-review.md` F1
+- Status: obowiązuje
+- Zmiana: resend-prawdziwe-testy
+
+## D-027 Ograniczenie: Atrapa nigdy nie użyje wpisu „odczyt kontaktu” ani przyszłego „odczyt stanu e-maila”
+- Pytanie: czy naprawić teraz przepis odczytów Resend, którego adresy (`/contacts/maestro-test-{losowe}@example.com`, `/emails/00000000-0000-4000-8000-{losowe}`) atrapa usług Factory nigdy nie dopasuje do żądania i który zapisuje tylko kształt błędu 404?
+- Wybór: nie; ograniczenie zostaje. Poprawa przepisu (całe segmenty zastępcze, odczyt istniejącego kontaktu i e-maila z oczekiwanym 200) zależy od tej samej poprawy programu sprawdzenia klucza Factory co D-026 i idzie z nią osobną pozycją w laboratorium Factory.
+- Kto zdecydował: człowiek
+- Podstawa: „Przyjmuję C1 bez odczytu stanu e-maila; przepis popraw osobno w Factory”
+- Kiedy wrócić: test albo przebieg na wspólnej atrapie robi ponowny zapis (`GET /contacts/{adres}` po odmowie `POST /contacts`) i dostaje 501 atrapy, albo zmiana dotyka `context/foundation/sprawdzenia-dostepow.json` lub `context/foundation/zapis-uslug.json`.
+- Źródło: resend-prawdziwe-testy — `context/changes/resend-prawdziwe-testy/reviews/impl-review.md` F2
+- Status: obowiązuje
+- Zmiana: resend-prawdziwe-testy

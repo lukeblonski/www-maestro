@@ -29,7 +29,7 @@ Kryteria: C1 niespełnione (F1). C2 — kod testów czeka na „delivered” i w
   - Intent: within
 - **Fix B**: Zapytać człowieka o przyjęcie C1 bez tej operacji i przepisać kryterium C1.
   - Intent: changes C1
-- **Decision**: AUTO-ESCALATE (poza polityką: poprawka wymaga nowego wywołania prawdziwego Resend i zmian, których plan i program Factory nie dopuszczają) (było: AUTO-FIX (normalne używanie): C1 jest złamane przy zwykłej ścieżce, bo zapis kształtu nie ma operacji „odczyt stanu e-maila”, a sprawdzenie klucza dało odmowę 422; Fix A mieści się w intencji, nie rusza klucza produkcji, a Fix B zmienia C1, czyli trafia na bramkę 1.)
+- **Decision**: ACCEPTED: człowiek przyjął C1 bez zapisu kształtu odczytu stanu e-maila; przepis poprawi osobna pozycja w Factory · D-026 (było: AUTO-ESCALATE (poza polityką))
 
 ### F2 — Atrapa nigdy nie użyje wpisu „odczyt kontaktu” ani przyszłego „odczyt stanu e-maila”
 
@@ -37,7 +37,7 @@ Kryteria: C1 niespełnione (F1). C2 — kod testów czeka na „delivered” i w
 - **Location**: context/foundation/zapis-uslug.json:20, context/foundation/sprawdzenia-dostepow.json:31,50
 - **Detail**: Ścieżki `/contacts/maestro-test-{losowe}@example.com` i `/emails/00000000-0000-4000-8000-{losowe}` mają symbol zastępczy w środku segmentu, a `find()` atrapy (`/home/factory/fabryka/scripts/atrapa_uslug.py:102-110`) traktuje jako dowolny tylko cały segment `{…}`, więc żadne żądanie do nich nie pasuje. Obie operacje przepisu oczekują 404, więc zapisują tylko kształt błędu, bez pól, które czyta kod (`email` w `kontaktIstnieje`, `last_event` w `sprawdzEmaile`). Ponowny zapis na wspólnej atrapie dałby `GET /contacts/x` → 501 → funkcja 502; dziś przebieg tego nie dotyka, bo `POST /contacts` dostaje 201.
 - **Fix**: W przepisie użyć całych segmentów zastępczych (`/contacts/{email}`, `/emails/{id}`) i odczytywać istniejący kontakt i wysłany e-mail z oczekiwanym 200.
-- **Decision**: AUTO-ESCALATE (poza polityką: poprawka wymaga nowego wywołania prawdziwego Resend i zmian, których plan i program Factory nie dopuszczają) (było: AUTO-FIX (normalne używanie): razem z F1: poprawa przepisu ma te same miejsca i jest warunkiem Fix A z F1.)
+- **Decision**: ACCEPTED: razem z F1; przepis odczytów poprawi osobna pozycja w Factory · D-027 (było: AUTO-ESCALATE (poza polityką))
 
 ### F3 — Filtr `GET /contacts/` działa też bez `RESEND_URL`
 
