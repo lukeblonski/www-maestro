@@ -15,7 +15,7 @@ Plik pisze tylko autopilot (scripts/autopilot.py) przy każdym scaleniu do wersj
 
 ## Czeka w próbnej
 
-Brak.
+- resend-prawdziwe-testy · Testy funkcji zapisu na prawdziwym Resend i atrapie z zapisu · commit 1f8166028a0babb8d8e29c59e21f110ab44c78a3
 
 ## Poprawka czeka na wdrożenie
 
