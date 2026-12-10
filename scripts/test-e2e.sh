@@ -3,7 +3,8 @@
 #   npm run test:e2e [-- <argumenty Playwright, np. --grep "krok 6\b">]
 # Strona jest budowana na komputerze bez prefiksu, pod adres główny. Lokalnie testy
 # przeglądarki idą w obrazie Dockera Playwright bez sieci (komputer fabryki nie ma bibliotek
-# systemowych przeglądarki), w CI (zmienna CI) wprost, po instalacji Chromium.
+# systemowych przeglądarki), w CI (zmienna CI) wprost, po instalacji Chromium, a w kontenerze projektu
+# Factory (bez Dockera, z przeglądarkami w PLAYWRIGHT_BROWSERS_PATH) wprost, bez instalacji.
 set -euo pipefail
 shopt -s inherit_errexit
 
@@ -39,6 +40,10 @@ if [ "$testy_przegladarki" -gt 0 ]; then
 
   if [ -n "${CI:-}" ]; then
     npx playwright install --with-deps chromium
+    npx playwright test -c "$KONFIG_PRZEGLADARKI" --pass-with-no-tests "$@"
+  elif ! command -v docker >/dev/null 2>&1 && [ -d "${PLAYWRIGHT_BROWSERS_PATH:-}" ]; then
+    # W kontenerze projektu Factory (bramka przed scaleniem): obraz Playwright ma już przeglądarki,
+    # a Dockera w środku nie ma, więc testy biegną wprost.
     npx playwright test -c "$KONFIG_PRZEGLADARKI" --pass-with-no-tests "$@"
   else
     wersja=$(node -p "require('@playwright/test/package.json').version")
