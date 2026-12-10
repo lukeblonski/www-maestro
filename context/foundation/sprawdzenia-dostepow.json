@@ -1,0 +1,58 @@
+{
+  "dostepy": {
+    "klucz API Resend": {
+      "host": "api.resend.com",
+      "zmienna_adresu": "RESEND_URL",
+      "tryb_testowy": {
+        "host": "api.resend.com",
+        "dostep": "klucz testowy Resend",
+        "zmienna": "RESEND_KLUCZ_TESTOWY_PLIK"
+      },
+      "operacje": [
+        {
+          "nazwa": "dodanie kontaktu",
+          "wywolanie": {
+            "metoda": "POST",
+            "adres": "https://api.resend.com/contacts",
+            "naglowki": {"Authorization": "Bearer {klucz}"},
+            "tresc": {"email": "maestro-test-{losowe}@example.com"}
+          },
+          "oczekiwany_status": 201,
+          "sprzatanie": {
+            "metoda": "DELETE",
+            "adres": "https://api.resend.com/contacts/{odpowiedz.id}",
+            "naglowki": {"Authorization": "Bearer {klucz}"}
+          }
+        },
+        {
+          "nazwa": "odczyt kontaktu",
+          "wywolanie": {
+            "metoda": "GET",
+            "adres": "https://api.resend.com/contacts/maestro-test-{losowe}@example.com",
+            "naglowki": {"Authorization": "Bearer {klucz}"}
+          },
+          "oczekiwany_status": 404
+        },
+        {
+          "nazwa": "wysłanie e-maila",
+          "wywolanie": {
+            "metoda": "POST",
+            "adres": "https://api.resend.com/emails",
+            "naglowki": {"Authorization": "Bearer {klucz}"},
+            "tresc": {"from": "Maestro waitlist <onboarding@resend.dev>", "to": ["delivered@resend.dev"], "subject": "Factory key check {losowe}", "text": "Factory key check"}
+          },
+          "oczekiwany_status": 200
+        },
+        {
+          "nazwa": "odczyt stanu e-maila",
+          "wywolanie": {
+            "metoda": "GET",
+            "adres": "https://api.resend.com/emails/00000000-0000-4000-8000-{losowe}",
+            "naglowki": {"Authorization": "Bearer {klucz}"}
+          },
+          "oczekiwany_status": 404
+        }
+      ]
+    }
+  }
+}

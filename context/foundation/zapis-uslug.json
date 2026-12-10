@@ -1,0 +1,43 @@
+{
+  "wywolania": [
+    {
+      "usluga": "klucz API Resend",
+      "operacja": "dodanie kontaktu",
+      "metoda": "POST",
+      "sciezka": "/contacts",
+      "status": 201,
+      "ksztalt": {
+        "object": "str",
+        "id": "str"
+      },
+      "data": "2026-12-10",
+      "zrodlo": "sprawdz_dostep.py"
+    },
+    {
+      "usluga": "klucz API Resend",
+      "operacja": "odczyt kontaktu",
+      "metoda": "GET",
+      "sciezka": "/contacts/maestro-test-{losowe}@example.com",
+      "status": 404,
+      "ksztalt": {
+        "statusCode": "number",
+        "message": "str",
+        "name": "str"
+      },
+      "data": "2026-12-10",
+      "zrodlo": "sprawdz_dostep.py"
+    },
+    {
+      "usluga": "klucz API Resend",
+      "operacja": "wysłanie e-maila",
+      "metoda": "POST",
+      "sciezka": "/emails",
+      "status": 200,
+      "ksztalt": {
+        "id": "str"
+      },
+      "data": "2026-12-10",
+      "zrodlo": "sprawdz_dostep.py"
+    }
+  ]
+}
